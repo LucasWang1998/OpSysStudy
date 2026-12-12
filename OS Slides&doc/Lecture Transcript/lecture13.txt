@@ -1,0 +1,5554 @@
+WEBVTT
+
+1
+00:00:16.730 --> 00:00:24.280
+Omar Mansour: All right, good evening, everyone. Good evening. This is our final lecture this semester.
+
+2
+00:00:25.500 --> 00:00:31.539
+Omar Mansour: And then… In a couple weeks, actually.
+
+3
+00:00:32.820 --> 00:00:40.210
+Omar Mansour: Actually, we'll be having our final exam next Wednesday. It is on December 16.
+
+4
+00:00:41.020 --> 00:00:45.110
+Omar Mansour: right here, at 6 p.m.
+
+5
+00:00:46.010 --> 00:00:50.990
+Omar Mansour: And it's gonna be a 2-hour exam. It follows the same exact format as the midterm.
+
+6
+00:00:53.560 --> 00:01:06.690
+Omar Mansour: The programming problem includes everything, includes every assignment we have done. A programming problem may pertain to creating a pipe, may pertain to creating a process tree.
+
+7
+00:01:06.850 --> 00:01:12.540
+Omar Mansour: We pertain to creating threads, I can pick anything. A device driver, anything.
+
+8
+00:01:12.660 --> 00:01:19.329
+Omar Mansour: And everything is included in the programming property. The multiple choice questions are mostly going to be
+
+9
+00:01:19.510 --> 00:01:24.120
+Omar Mansour: explicit questions from everything starting from Lecture 7.
+
+10
+00:01:25.170 --> 00:01:30.909
+Omar Mansour: However, There might be also implicit questions from the first six lectures.
+
+11
+00:01:31.670 --> 00:01:34.299
+Omar Mansour: Implicit meaning, not a direct question, but…
+
+12
+00:01:35.040 --> 00:01:37.120
+Omar Mansour: You need to know what a process is.
+
+13
+00:01:37.380 --> 00:01:44.240
+Omar Mansour: You'll need to know that, you know, architecture of the operating systems, what is the system called, all of that stuff.
+
+14
+00:01:45.910 --> 00:02:04.140
+Omar Mansour: Okay, so let's get started. Today is our final lecture. We are going to be talking today… oh, by the way, one thing I want to mention also, next Monday at 6 p.m, we're going to have a review session. The review session is a questions and answers session. It's going to be via Zoom. I'm going to post the announcement tonight.
+
+15
+00:02:04.320 --> 00:02:12.810
+Omar Mansour: Or maybe actually tonight or on Friday. But there it is. It is going to be next Monday, two days before your final
+
+16
+00:02:12.960 --> 00:02:16.449
+Omar Mansour: And it's gonna be a Q&A session, so at this point.
+
+17
+00:02:16.550 --> 00:02:22.549
+Omar Mansour: I would have expected every one of you to have done the studying, the reviewing, and is ready for the exam.
+
+18
+00:02:23.090 --> 00:02:26.630
+Omar Mansour: So then we can have a fruitful Q&A session.
+
+19
+00:02:27.420 --> 00:02:34.990
+Omar Mansour: It's gonna be in Zoom, so I'm gonna be posting the Zoom link prior to, of course, the Q&A session.
+
+20
+00:02:35.560 --> 00:02:37.160
+Omar Mansour: And, of course.
+
+21
+00:02:38.590 --> 00:02:43.930
+Omar Mansour: I'm not gonna be… I mean, if there are no questions, then I'm gonna keep waiting and waiting.
+
+22
+00:02:44.170 --> 00:02:49.670
+Omar Mansour: 5 or 6 minutes, no questions, then we're gonna terminate the session. So you have to come up with some question, okay?
+
+23
+00:02:51.140 --> 00:02:56.709
+Omar Mansour: Alright, let's get started. Today, we're going to be talking about…
+
+24
+00:02:57.130 --> 00:03:00.800
+Omar Mansour: A few things. We're gonna be talking about storage devices briefly.
+
+25
+00:03:01.040 --> 00:03:03.260
+Omar Mansour: We're gonna be talking about scheduling.
+
+26
+00:03:04.590 --> 00:03:08.610
+Omar Mansour: For storage devices, this pretty much happens inside the device driver.
+
+27
+00:03:09.180 --> 00:03:16.089
+Omar Mansour: Or a storage device, and then we are also finally going to be talking about file systems, how they're organized.
+
+28
+00:03:17.840 --> 00:03:24.899
+Omar Mansour: First things first, I want to talk about storage devices. So the first storage device I'm going to be talking about, I'm going to be talking about 3 of them today.
+
+29
+00:03:25.470 --> 00:03:28.579
+Omar Mansour: Three that are the most interesting I'm going to be talking about.
+
+30
+00:03:29.290 --> 00:03:33.039
+Omar Mansour: Magnetic discs, often referred to as hard disks.
+
+31
+00:03:34.640 --> 00:03:39.910
+Omar Mansour: What are magnetic discs? They look… Similar to this.
+
+32
+00:03:40.250 --> 00:03:41.470
+Omar Mansour: Pictorially.
+
+33
+00:03:41.960 --> 00:03:45.589
+Omar Mansour: in a bunch of platters. Each one is a disc in its own right.
+
+34
+00:03:45.740 --> 00:03:47.609
+Omar Mansour: And they have multiple heads.
+
+35
+00:03:49.690 --> 00:03:51.989
+Omar Mansour: And the organization here.
+
+36
+00:03:52.410 --> 00:03:58.479
+Omar Mansour: is that we have a cylinder shown here in dotted lines. You can see the dotted lines here.
+
+37
+00:03:59.190 --> 00:04:05.349
+Omar Mansour: And you see those lines there. And in each cylinder, a cylinder, of course, is going to span multiple platters.
+
+38
+00:04:06.320 --> 00:04:09.700
+Omar Mansour: And the cylinder is going to contain a bunch of tracks.
+
+39
+00:04:11.200 --> 00:04:22.790
+Omar Mansour: Okay? So we can go inwards to the innermost track, or outwards to the outermost track, and the cylinder contains a bunch of tracks, one track from each platter.
+
+40
+00:04:24.960 --> 00:04:34.629
+Omar Mansour: Cylinder 0 is the outermost, cylinder N minus 1 is the innermost, or n is the total number of cylinders that we have on this magnetic device.
+
+41
+00:04:37.140 --> 00:04:54.940
+Omar Mansour: Very good. So every cylinder contains a bunch of tracks. It has one track in every one of those platters. Every cylinder contains a bunch of tracks from tracks 0 on the top all the way to track T-1, where T is the total number of tracks per cylinder.
+
+42
+00:04:55.220 --> 00:05:00.760
+Omar Mansour: And then… Within each track, you have a bunch of sectors.
+
+43
+00:05:00.940 --> 00:05:04.880
+Omar Mansour: Not here as those, they've heard of rectangled.
+
+44
+00:05:05.170 --> 00:05:06.620
+Omar Mansour: Lloyd's, I guess?
+
+45
+00:05:08.680 --> 00:05:12.200
+Omar Mansour: We have a bunch of sectors in each one of the tracks.
+
+46
+00:05:14.030 --> 00:05:18.390
+Omar Mansour: I think, just by looking at this diagram, you can easily observe
+
+47
+00:05:20.030 --> 00:05:24.260
+Omar Mansour: That, clearly, the circumference of the outer circle is…
+
+48
+00:05:24.390 --> 00:05:28.840
+Omar Mansour: much larger than the circumference of the inner circle. So this tells you
+
+49
+00:05:29.030 --> 00:05:32.550
+Omar Mansour: If the data has the same density, that…
+
+50
+00:05:33.550 --> 00:05:36.090
+Omar Mansour: A track on the outer cylinder.
+
+51
+00:05:36.840 --> 00:05:43.229
+Omar Mansour: is going to have more sectors than attracting the inner cylinder, so keep that in mind, please. A sector is typically
+
+52
+00:05:43.420 --> 00:05:48.769
+Omar Mansour: A typical value for the sector is that it has 512 bytes.
+
+53
+00:05:49.470 --> 00:05:53.399
+Omar Mansour: It could range anywhere from 32 to maybe 2,000 bytes.
+
+54
+00:05:54.330 --> 00:05:59.779
+Omar Mansour: But typical value for a sector is 512 bytes. That is actually a very typical value for a sector.
+
+55
+00:06:00.100 --> 00:06:05.450
+Omar Mansour: 512 bytes in each one of those very small rectangular-shaped sectors.
+
+56
+00:06:07.210 --> 00:06:21.369
+Omar Mansour: Now, in order to read the data from a sector, you have to place the head. This is a magnetic head, and the data here is magnetization. If you have magnetization, then it's a 1. If you don't have magnetization, then it's a 0.
+
+57
+00:06:21.530 --> 00:06:26.189
+Omar Mansour: And you have 512 of them, 512 bytes.
+
+58
+00:06:26.400 --> 00:06:28.479
+Omar Mansour: Each byte is 8 bits.
+
+59
+00:06:29.630 --> 00:06:38.879
+Omar Mansour: in each one of those sectors. So you have to first place the head on the top at the beginning of the sector, and then you can read the entirety of the sector.
+
+60
+00:06:40.640 --> 00:06:44.420
+Omar Mansour: So what happens if you're trying to read from a sector
+
+61
+00:06:44.660 --> 00:06:52.930
+Omar Mansour: That is the outermost, whereas your head is sitting at the innermost, track. So clearly, you have to move to the cylinder.
+
+62
+00:06:54.390 --> 00:07:11.080
+Omar Mansour: That is the outermost cylinder first. And the motion of the head inwards and outwards to cover different cylinders, we're gonna call that a seek time. This is the time it takes to position the magnetic head over the desired cylinder. And of course, we have multiple heads.
+
+63
+00:07:14.040 --> 00:07:16.910
+Omar Mansour: To… to span the entire cylinder.
+
+64
+00:07:17.320 --> 00:07:29.590
+Omar Mansour: After we have positioned on the correct cylinder, it is very possible that the sector of interest is not directly underneath the head. It is very possible that we might have to rotate
+
+65
+00:07:30.540 --> 00:07:34.420
+Omar Mansour: Until we can reach the desired Secretary.
+
+66
+00:07:35.250 --> 00:07:51.010
+Omar Mansour: So now we have another time that has to happen, another latency, in order to… just to start reading. I mean, we haven't read anything yet, we just have to position the head just to get to start reading, and then we're going to have a transfer rate where we can actually start reading one bit at a time.
+
+67
+00:07:51.690 --> 00:07:53.830
+Omar Mansour: Okay, so how do we…
+
+68
+00:07:54.080 --> 00:08:02.490
+Omar Mansour: compute the time. Well, the time here is the time it takes to rotate the spindle, to rotate it around until you get to the desired sector.
+
+69
+00:08:03.160 --> 00:08:12.310
+Omar Mansour: So now we're gonna look at some statistical values. We are not gonna be… what we are interested in is the average values. The average time it takes
+
+70
+00:08:12.620 --> 00:08:22.010
+Omar Mansour: For example, to position the head, that is, the average peak time is what we're interested in. We also are interested in the average rotational latency.
+
+71
+00:08:25.970 --> 00:08:35.449
+Omar Mansour: Okay, so let's move on and try to compute the averages, but before I do that, I want to cover a few, very, quick things. First of all, disks.
+
+72
+00:08:35.809 --> 00:08:42.679
+Omar Mansour: would be… Fixed, or actually, removable.
+
+73
+00:08:42.880 --> 00:08:46.670
+Omar Mansour: Most of you are familiar with both, because you have a fixed
+
+74
+00:08:46.870 --> 00:08:53.650
+Omar Mansour: Typically it's actually a flash disk as opposed to a magnetic disc, is what you have in your laptops, although I would reckon
+
+75
+00:08:53.770 --> 00:09:01.519
+Omar Mansour: Maybe some older laptops might still have magnetic discs. However, I presume most of you have bought an external
+
+76
+00:09:01.880 --> 00:09:08.560
+Omar Mansour: 4TB or 5TB, external magnetic disc that is USB-C or something.
+
+77
+00:09:08.900 --> 00:09:18.860
+Omar Mansour: And in that case, then you have experience with both, a fixed as well as a removable disk. Your fixed disk on your laptops is probably going to be a flash disk, which we're going to cover.
+
+78
+00:09:19.370 --> 00:09:20.540
+Omar Mansour: Very soon.
+
+79
+00:09:20.780 --> 00:09:23.889
+Omar Mansour: Or it could actually be,
+
+80
+00:09:25.510 --> 00:09:32.420
+Omar Mansour: Not a flash disk, but it could actually be an actual magnetic disc that is removable, which we're covering now.
+
+81
+00:09:34.490 --> 00:09:35.540
+Omar Mansour: Okay.
+
+82
+00:09:36.560 --> 00:09:40.279
+Omar Mansour: Typically, the unit of transfer is not a sector.
+
+83
+00:09:41.340 --> 00:09:50.830
+Omar Mansour: The typical, number of bytes in a sector is 512, but you typically do not transfer a sector. Typically, you transfer an entire block of data.
+
+84
+00:09:51.370 --> 00:10:00.470
+Omar Mansour: What is the size of a block? It could be any number of sectors, but the typical value is that a block would have 8 sectors.
+
+85
+00:10:00.820 --> 00:10:05.679
+Omar Mansour: of typical 512 bytes. So a block is typically
+
+86
+00:10:06.380 --> 00:10:11.130
+Omar Mansour: 4 kilobytes. That is the typical value, that is the value you would see, most likely.
+
+87
+00:10:12.380 --> 00:10:19.970
+Omar Mansour: All right, so now let's talk about some speeds. If any of you… who has ever bought an external drive?
+
+88
+00:10:20.330 --> 00:10:22.280
+Omar Mansour: Who has an external drive?
+
+89
+00:10:22.410 --> 00:10:23.750
+Omar Mansour: A few of you, okay?
+
+90
+00:10:24.490 --> 00:10:25.729
+Omar Mansour: When you go.
+
+91
+00:10:26.100 --> 00:10:36.820
+Omar Mansour: That's my experience, at least. When I go to Best Buy, or any store, to buy an external drive, I look at some specs. Some of them are how fast that drive is.
+
+92
+00:10:37.140 --> 00:10:42.719
+Omar Mansour: They measure the speed in revolutions per minute. Not per second, but rather per minute.
+
+93
+00:10:42.840 --> 00:10:48.609
+Omar Mansour: These are the typical… as a matter of fact, these are not the… these are all the speeds that you might be seeing.
+
+94
+00:10:49.410 --> 00:10:53.730
+Omar Mansour: For me, my experience is that there's one of them that is more typical.
+
+95
+00:10:53.830 --> 00:10:56.799
+Omar Mansour: Actually, there are two of them that are very typical speeds.
+
+96
+00:10:57.330 --> 00:11:02.690
+Omar Mansour: You look like you've bought a hard drive. What was the typical speed, the RPM of your external hard drive?
+
+97
+00:11:02.880 --> 00:11:08.639
+Omar Mansour: The weird look. The one I bought, if I remember, is 54. 5400.
+
+98
+00:11:08.870 --> 00:11:16.079
+Omar Mansour: Yeah, that is actually more typical. What about yours? Yours was $7,200, okay. Anybody else?
+
+99
+00:11:16.890 --> 00:11:19.810
+Omar Mansour: Anybody else? Nobody has an external hard drive?
+
+100
+00:11:20.780 --> 00:11:23.810
+Omar Mansour: Where do you save your information? SSD.
+
+101
+00:11:24.680 --> 00:11:33.709
+Omar Mansour: Yeah, but that's not big enough. Mostly Google Drive now, to be honest. Mostly Google Drive now. Google Drive, yeah, but still, I mean, sometimes you just want to have something
+
+102
+00:11:34.070 --> 00:11:47.070
+Omar Mansour: tangible. I feel like I want to have something tangible, especially if I'm saving terabytes. I mean, I don't know about you, but my Google Drive is free, and it's only 15 gigabytes, it doesn't save a lot, but I have a lot of,
+
+103
+00:11:47.360 --> 00:11:49.210
+Omar Mansour: I mean, just my virtual machine.
+
+104
+00:11:49.890 --> 00:11:55.939
+Omar Mansour: A few virtual machines themselves can easily hit a terabyte. But okay, anyways,
+
+105
+00:11:57.790 --> 00:12:01.370
+Omar Mansour: Maybe you're not interested in saving your virtual machines.
+
+106
+00:12:02.210 --> 00:12:05.950
+Omar Mansour: I would have hoped you would, but…
+
+107
+00:12:06.860 --> 00:12:15.139
+Omar Mansour: The most typical is correctly, as you mentioned, somewhere between 5400 or 7200. So let's examine the 7200 RPM.
+
+108
+00:12:15.720 --> 00:12:25.979
+Omar Mansour: I need to collect, or actually compute, how many revolutions per second, not how many revolutions per minute. How would I compute that? What would be the revolutions per second?
+
+109
+00:12:27.260 --> 00:12:30.850
+Omar Mansour: 60… Divide by 60. What is 7200 by 60?
+
+110
+00:12:31.760 --> 00:12:37.559
+Omar Mansour: Let's divide by… let's take a look at, you know, let's cross the zero of the 60, that becomes 720.
+
+111
+00:12:38.000 --> 00:12:45.599
+Omar Mansour: And 72 divided by 6 is 12, so it's 120, okay? So it is 120 revolutions per second.
+
+112
+00:12:46.120 --> 00:13:04.050
+Omar Mansour: So now I guess we can get the reciprocal of that, and that will tell me how much time it takes for every revolution. Every time this disk rotates, a full cycle takes some amount of time. It is the reciprocal of the revolutions per second, which we just talked about, and it is 120.
+
+113
+00:13:04.140 --> 00:13:08.309
+Omar Mansour: revolutions per second. So what would that be? What is the reciprocal
+
+114
+00:13:08.670 --> 00:13:12.560
+Omar Mansour: We're gonna get a value that's in milliseconds. What is the reciprocal of
+
+115
+00:13:12.970 --> 00:13:16.499
+Omar Mansour: 700… oh, sorry, of 120 revolutions per second.
+
+116
+00:13:17.460 --> 00:13:21.760
+Omar Mansour: It's 8 and a third, because I know that 8x120 is 960.
+
+117
+00:13:21.890 --> 00:13:28.349
+Omar Mansour: The remainder is 40, so it's 960, so it's really 8, and then 40 over 120, so it's 8 and a third.
+
+118
+00:13:28.720 --> 00:13:32.119
+Omar Mansour: I'm not gonna say 8 and a third, I'm gonna say 8.33, okay?
+
+119
+00:13:33.650 --> 00:13:38.740
+Omar Mansour: Now, here's the deal. I care more than most about the average, and I know
+
+120
+00:13:39.550 --> 00:13:41.919
+Omar Mansour: Yeah, because we're talking about statistics.
+
+121
+00:13:42.400 --> 00:13:45.660
+Omar Mansour: that if I'm trying to read a sector.
+
+122
+00:13:46.340 --> 00:13:52.049
+Omar Mansour: trying to position above a sector so I can read a block, I have to position the head above a certain sector.
+
+123
+00:13:52.280 --> 00:13:56.889
+Omar Mansour: Best case condition is… The time it takes to position
+
+124
+00:13:57.880 --> 00:14:02.060
+Omar Mansour: Meaning the rotational latency, the minimum rotational latency.
+
+125
+00:14:05.590 --> 00:14:13.750
+Omar Mansour: is going to be zero. That is, if I'm so lucky that the head already was right above the head of interest.
+
+126
+00:14:19.660 --> 00:14:23.989
+Omar Mansour: Bear with me for a second, I just want to make sure that the camera It's well set up.
+
+127
+00:14:52.080 --> 00:14:54.789
+Omar Mansour: The camera is not well set up, so let us…
+
+128
+00:15:00.600 --> 00:15:02.230
+Omar Mansour: Do some of the presets.
+
+129
+00:15:29.520 --> 00:15:31.120
+Omar Mansour: Okay, that should be good.
+
+130
+00:15:51.090 --> 00:15:54.020
+Omar Mansour: Okay, so back to the topic here.
+
+131
+00:15:54.310 --> 00:16:00.890
+Omar Mansour: I know the minimum rotational latency is going to be, if I'm so lucky, that the sector
+
+132
+00:16:01.240 --> 00:16:06.060
+Omar Mansour: That's being requested is right underneath the magnetic head.
+
+133
+00:16:06.500 --> 00:16:14.410
+Omar Mansour: Okay, so that would be a rotational latency 0, or 0, that is the minimum. So what is the maximum rotational latency I'm ever going to have?
+
+134
+00:16:19.150 --> 00:16:20.970
+Omar Mansour: If, if actually…
+
+135
+00:16:21.090 --> 00:16:26.239
+Omar Mansour: Well, by the way, let me give you a hint. This thing rotates only in one direction.
+
+136
+00:16:27.820 --> 00:16:31.370
+Omar Mansour: But what is… the worst case…
+
+137
+00:16:31.660 --> 00:16:35.319
+Omar Mansour: rotation and latency, given your 7200 RPM disk.
+
+138
+00:16:36.580 --> 00:16:43.330
+Omar Mansour: 8.33. 8.33, because I have to… if I'm so unlucky, that is the worst case.
+
+139
+00:16:43.440 --> 00:16:55.660
+Omar Mansour: To the extent that it's right behind me, and I have to rotate only in the opposite direction, so I have to rotate a full cycle to bring the sector of interest just underneath the head. So I'm gonna say…
+
+140
+00:16:55.920 --> 00:17:03.740
+Omar Mansour: That is probably, 1 over… Revolutions per second, okay?
+
+141
+00:17:05.520 --> 00:17:17.859
+Omar Mansour: That is the maximum. Now, gladly for all of us, we care more about averaging, and a sector really is equally likely to be annual here. So that's a uniform probability distribution.
+
+142
+00:17:20.380 --> 00:17:24.790
+Omar Mansour: Thus, the average is… The midpoint, which is…
+
+143
+00:17:25.089 --> 00:17:33.279
+Omar Mansour: 1 over 2 multiplied by the revolutions per second, so in this case, it's going to be 4.17
+
+144
+00:17:34.880 --> 00:17:38.110
+Omar Mansour: milliseconds, okay? That is the average.
+
+145
+00:17:38.660 --> 00:17:47.169
+Omar Mansour: The average always assumes, in this particular case, a uniform distribution, and it takes the worst case and the best case, and it takes the middle point.
+
+146
+00:17:47.560 --> 00:17:55.390
+Omar Mansour: Now, unfortunately, because we need to also compute, we have two timings here, We need to bring, indeed.
+
+147
+00:17:55.660 --> 00:17:58.079
+Omar Mansour: The sector, right underneath the head.
+
+148
+00:17:58.530 --> 00:18:07.089
+Omar Mansour: However, that is not the only timing. We might also have a seek time. Now, the seek time is not a uniform distribution, because we have to bring the head
+
+149
+00:18:07.290 --> 00:18:17.859
+Omar Mansour: above or to the cylinder of interest. Now, because there is more data on the outermost cylinder than there is in the innermost cylinder, and everything in between, there's more data, because
+
+150
+00:18:18.390 --> 00:18:19.600
+Omar Mansour: the size…
+
+151
+00:18:20.030 --> 00:18:31.019
+Omar Mansour: Of the cylinder is different, because clearly the circumference of the circle, of the inner circle, is a lot smaller than the circumference of the outer circle, so there are more sectors in the outer circle.
+
+152
+00:18:31.480 --> 00:18:34.850
+Omar Mansour: So more data in the outer circle, so more likelihood
+
+153
+00:18:35.640 --> 00:18:40.849
+Omar Mansour: It's actually… in fact, it is proportional to the size of the circle, so it's proportional to the radius.
+
+154
+00:18:41.660 --> 00:18:47.709
+Omar Mansour: So then, really, the average is going to be 1 third, as opposed to 1 half.
+
+155
+00:18:54.060 --> 00:19:00.960
+Omar Mansour: So it's going to be one-third of the total time it takes to traverse from the outermost to the innermost.
+
+156
+00:19:01.680 --> 00:19:07.440
+Omar Mansour: Okay, that is what we have to look at here when we take the averages.
+
+157
+00:19:07.610 --> 00:19:23.890
+Omar Mansour: Now, we are interested in computing the total time for reading an entire block. Let's say, even though I may have faster speeds, a typical speed is a gigabit per second for moving the data. But before I start moving the data, I have to suffer
+
+158
+00:19:23.890 --> 00:19:35.450
+Omar Mansour: from an average seek time, suffer from an average latency, and sum them both, and atypical, meaning the average, is 9 milliseconds for the seek time.
+
+159
+00:19:35.750 --> 00:19:41.999
+Omar Mansour: And probably 5.6… 5.6, assuming we're taking a 5400 RPM.
+
+160
+00:19:42.900 --> 00:19:44.560
+Omar Mansour: Then, really, the total
+
+161
+00:19:44.930 --> 00:19:57.809
+Omar Mansour: Average access time is 14.56, and then I'm going to be adding a 4K block of data that now I need to transfer. So I positioned the head, now I need to transfer. So I'm going to take, the speed.
+
+162
+00:19:58.410 --> 00:20:16.090
+Omar Mansour: It's 1 gigabits per second, so it's nanosecond for each bit. 4 kilobytes is actually 4 multiplied by 8 bits per byte, so I need 4 by month, you know, 4,000, meaning 4 by 1024 by 8. It's actually 32, 7, 60,
+
+163
+00:20:17.670 --> 00:20:22.030
+Omar Mansour: 32767. Was it 767 or 768?
+
+164
+00:20:25.860 --> 00:20:30.240
+Omar Mansour: I think it has to be 768, I think. 1024,
+
+165
+00:20:30.550 --> 00:20:33.980
+Omar Mansour: by 4, it's probably 716. It's 32, 716.
+
+166
+00:20:35.630 --> 00:20:41.129
+Omar Mansour: Multiplot by a nanosecond, so it's about 0.033 milliseconds for the transfer time.
+
+167
+00:20:41.490 --> 00:20:45.579
+Omar Mansour: The total time is 9.303 milliseconds.
+
+168
+00:20:45.910 --> 00:20:50.089
+Omar Mansour: To move a block of 4 kilobytes From the disk.
+
+169
+00:20:50.410 --> 00:20:53.099
+Omar Mansour: We have established, a long time ago.
+
+170
+00:20:53.350 --> 00:20:57.380
+Omar Mansour: that the CPU, which is the most important piece
+
+171
+00:20:58.040 --> 00:21:03.209
+Omar Mansour: In our computer system, the most important resource is the CPU. It does all the computations.
+
+172
+00:21:04.400 --> 00:21:12.769
+Omar Mansour: The CPU needs to be managed efficiently, because the goal of having an operating system is providing an environment for applications
+
+173
+00:21:12.940 --> 00:21:15.139
+Omar Mansour: managing resources.
+
+174
+00:21:15.740 --> 00:21:26.270
+Omar Mansour: efficiently and securely, resources could be hardware resources, like a CPU or a memory, could be software resources, like a pipe. It could also be a semaphore, or a mutex lock, or what have you.
+
+175
+00:21:26.310 --> 00:21:41.370
+Omar Mansour: all of the resources in the system, whether they're resources provided by the kernel, like a semaphore, or a pipe, or what have you, or hardware resources, all of them can't be managed efficiently, and the CPU is not going to be held waiting for 9 milliseconds.
+
+176
+00:21:41.670 --> 00:21:48.559
+Omar Mansour: A very slow CPU today is gonna be running at a gigahertz, which means a billion instructions in every second.
+
+177
+00:21:48.830 --> 00:21:52.050
+Omar Mansour: In a millisecond, I would have finished a million instructions.
+
+178
+00:21:52.470 --> 00:22:07.970
+Omar Mansour: So, 9 milliseconds is 9 million instructions. You could have executed a whole program in that time. We're not going to keep the CPU idle for 9 milliseconds. We could have done… we could have done 9 million machine instructions.
+
+179
+00:22:08.390 --> 00:22:12.670
+Omar Mansour: That's a lot of subroutines that could have executed. We are not gonna allow that to happen.
+
+180
+00:22:12.950 --> 00:22:17.869
+Omar Mansour: So what do we do? Well, it's the whole idea of this course. We do scheduling.
+
+181
+00:22:19.080 --> 00:22:24.410
+Omar Mansour: the process will be blocked. The moment a process requests an IO operation that we know.
+
+182
+00:22:24.530 --> 00:22:36.659
+Omar Mansour: is at least going to be moving 4 kilobytes of data or something similar, at least we know most of the latency is not because of the transfer, most of the latency is to position the head. So we know for a fact
+
+183
+00:22:36.760 --> 00:22:46.940
+Omar Mansour: We have a minimum of 9.27 milliseconds of wait time. We're not gonna keep the CPU idle. We're going to immediately… the moment a request like this is seen by the kernel.
+
+184
+00:22:47.110 --> 00:22:48.300
+Omar Mansour: the process…
+
+185
+00:22:48.490 --> 00:22:57.649
+Omar Mansour: doing this system call for this I.O. request will be immediately blocked, meaning it's going to be moved into a wait queue, a special wait queue called a device queue.
+
+186
+00:22:57.780 --> 00:22:59.880
+Omar Mansour: for that request. And…
+
+187
+00:23:00.240 --> 00:23:12.129
+Omar Mansour: the state of the process will be blocked waiting, and the scheduler will be invoked to select another process, and then the dispatcher will be invoked to take that selected process and load it into the CPU.
+
+188
+00:23:12.870 --> 00:23:14.150
+Omar Mansour: Any questions?
+
+189
+00:23:15.720 --> 00:23:18.129
+Omar Mansour: Very good. So now, solid-state disks.
+
+190
+00:23:19.460 --> 00:23:25.360
+Omar Mansour: But before I move on, I want to emphasize that accessing data requires a three-dimensional address.
+
+191
+00:23:26.160 --> 00:23:43.110
+Omar Mansour: A cylinder number, we have to know whether it's the outermost or the innermost or anywhere in between. A cylinder number, a track number, going from top to bottom, 0 to T minus 1, a cylinder number, a track number, and the third component is a sector number, okay? We need three components.
+
+192
+00:23:43.110 --> 00:23:50.119
+Omar Mansour: to be able to access a block of data. And the unit of transfer is typically a block of data, typically 4 kilobytes.
+
+193
+00:23:50.300 --> 00:23:55.240
+Omar Mansour: Now, This is the most generic approach.
+
+194
+00:23:55.900 --> 00:23:57.240
+Omar Mansour: flash disks.
+
+195
+00:23:58.530 --> 00:24:08.490
+Omar Mansour: do not have three-dimensional addresses, but they have two-dimensional addresses, because a flash memory is typically divided into segments and sectors, a typical scenario. Also.
+
+196
+00:24:08.490 --> 00:24:19.789
+Omar Mansour: is that you don't move a single byte, you don't read a single byte from your flash, you still have to read a block of data, typically also a large number of bytes. Now.
+
+197
+00:24:21.500 --> 00:24:34.809
+Omar Mansour: Reading from the flash is very quickly, but you still have to suffer from some latency. It is still going through USB. There's still some latency. Writing to the flash actually takes just as long, possibly even longer, than writing to
+
+198
+00:24:35.440 --> 00:24:43.149
+Omar Mansour: A hard drive. Why is that? The flash memory, actually, in order to write a single byte, you just want to change a single byte.
+
+199
+00:24:43.770 --> 00:24:45.009
+Omar Mansour: You can undo it.
+
+200
+00:24:45.160 --> 00:24:51.430
+Omar Mansour: You actually have to read An entire block of data, or an entire sector in the flash.
+
+201
+00:24:51.580 --> 00:24:53.819
+Omar Mansour: Once you're at that sector at the flash.
+
+202
+00:24:54.550 --> 00:25:01.500
+Omar Mansour: detector of the flash, you have to read it into the main memory, modify the byte of interest, then you have to flash
+
+203
+00:25:02.350 --> 00:25:08.739
+Omar Mansour: Which means delete the entire sector, and then you have to write back the entire sector again with the modified bytes.
+
+204
+00:25:09.460 --> 00:25:12.349
+Omar Mansour: Writing an entire sector with the modified byte.
+
+205
+00:25:13.080 --> 00:25:15.110
+Omar Mansour: Actually, it takes a long time.
+
+206
+00:25:16.380 --> 00:25:23.710
+Omar Mansour: Why? Because, apparently, flash memories… now, I'm not really 100% familiar with the intricacies, but it requires
+
+207
+00:25:24.290 --> 00:25:31.940
+Omar Mansour: something called a charge pump, and they have to crank up the current in order to be able to delete or erase the data. So it does take time.
+
+208
+00:25:32.050 --> 00:25:37.490
+Omar Mansour: In the range of milliseconds, again. So we're still talking about milliseconds, again.
+
+209
+00:25:38.840 --> 00:25:42.930
+Omar Mansour: Okay, very good. So, why use flash memory?
+
+210
+00:25:43.140 --> 00:25:48.410
+Omar Mansour: The reads are faster, but the writes are slower, so on average, it ends up being just as… just as bad.
+
+211
+00:25:49.090 --> 00:26:03.889
+Omar Mansour: They have a shorter lifespan, but they're more reliable. They have a shorter lifespan, because now the number of writes I can have on a flash memory is limited, typically somewhere between 10,000, some of them would have 100,000 writes, if they're good.
+
+212
+00:26:06.310 --> 00:26:08.420
+Omar Mansour: However, so do you have less?
+
+213
+00:26:08.550 --> 00:26:17.930
+Omar Mansour: lifespan. More expensive per megabytes, typically don't go as big as traditional hard drives, like magnetic, drives.
+
+214
+00:26:19.110 --> 00:26:21.899
+Omar Mansour: Why do you want to happen? They're more reliable.
+
+215
+00:26:22.330 --> 00:26:31.919
+Omar Mansour: Why? Because they have no moving parts. So they are more reliable, They are smaller, And lighter in weight.
+
+216
+00:26:32.600 --> 00:26:38.140
+Omar Mansour: They are always implemented in either a NOR technology, a NOR flash, or an AND flash.
+
+217
+00:26:38.710 --> 00:26:47.360
+Omar Mansour: The third type of a storage device we're going to be talking about today, the third and the final, is a magnetic tape. Who has seen a magnetic tape before?
+
+218
+00:26:47.720 --> 00:26:53.680
+Omar Mansour: One person. Why is that? Why nobody? Oh, a few. A couple, actually. Well, three. Okay, that's good.
+
+219
+00:26:53.890 --> 00:26:54.990
+Omar Mansour: Anybody else?
+
+220
+00:26:55.700 --> 00:26:56.520
+Omar Mansour: Okay.
+
+221
+00:26:56.670 --> 00:27:02.020
+Omar Mansour: You say, okay, a magnetic tape is actually another Method of storing data.
+
+222
+00:27:02.380 --> 00:27:03.700
+Omar Mansour: And…
+
+223
+00:27:04.340 --> 00:27:16.869
+Omar Mansour: It is true that very few… I expected very few to have seen it ever before, and the reason why is because it's not that common. It is actually very uncommon, but it's still in use today because of some of its characteristics.
+
+224
+00:27:19.120 --> 00:27:20.940
+Omar Mansour: Okay,
+
+225
+00:27:21.350 --> 00:27:28.910
+Omar Mansour: what is the most or the biggest advantage of having magnetic tape is that the data lasts a lot longer. Believe it or not.
+
+226
+00:27:29.270 --> 00:27:36.530
+Omar Mansour: Yes, flashes have a limited number of writes. Hard drives still cannot keep data for a long time. If I store my data.
+
+227
+00:27:37.350 --> 00:27:48.109
+Omar Mansour: in my external hard drive, that USB-C hard drive that is 5TB, where I'm storing all my virtual machine. If I keep the data, and I have a lot of backups, lots of files.
+
+228
+00:27:48.650 --> 00:27:54.440
+Omar Mansour: I actually consume, you know, a lot of the, you know, a lot… a large portion of the 5TB.
+
+229
+00:27:54.980 --> 00:28:01.319
+Omar Mansour: for backups, really, is what I use it for. So if I do backup my files, and I leave them there for 5 years.
+
+230
+00:28:01.620 --> 00:28:19.999
+Omar Mansour: I may come back and start reading my files again, and find that some of them have been corrupted, have some corrupted bits. Some of the bits would have flipped from 0 to 1, others might have flipped from 1 to 0. So really, after 5 years, I may start losing data on my hard drive. Now, that is not the case with a magnetic tape.
+
+231
+00:28:20.660 --> 00:28:24.240
+Omar Mansour: in a magnetic tape, I can leave the data for 20 years.
+
+232
+00:28:25.070 --> 00:28:26.669
+Omar Mansour: And it would stay there.
+
+233
+00:28:27.230 --> 00:28:31.810
+Omar Mansour: Bits are not gonna flip. So I'm hoping you can see the big advantage in that.
+
+234
+00:28:32.470 --> 00:28:46.570
+Omar Mansour: That's why they're typically used in financial institutes, because they need to keep data for a long time, legally. I think in New York, they have to keep it for 7 years, all the financial transactions. I think in some states it's 12 years, in other countries it's more.
+
+235
+00:28:46.690 --> 00:28:50.690
+Omar Mansour: Typically, financial institutes try to keep them for 12 years.
+
+236
+00:28:51.350 --> 00:29:02.239
+Omar Mansour: So they need something that is better than a hard drive, something that is better than a flash disk, and clearly flash disks are also expensive. So they actually keep them in tapes. That is the reason why they have them.
+
+237
+00:29:02.700 --> 00:29:06.659
+Omar Mansour: So they actually back up transactions, financial transactions.
+
+238
+00:29:06.940 --> 00:29:12.929
+Omar Mansour: Some of them back… do the backups every week, others do the backups every month. And then they…
+
+239
+00:29:13.060 --> 00:29:20.019
+Omar Mansour: have, like, a storage facility somewhere in New Jersey, where storage facilities are nice and cheap, big and cheap.
+
+240
+00:29:20.150 --> 00:29:24.580
+Omar Mansour: And they send them… for storage in New Jersey somewhere, in a warehouse.
+
+241
+00:29:25.170 --> 00:29:35.809
+Omar Mansour: Until they suffer from a lawsuit, and then they get a subpoena, and then they have to provide all the transactions, then they obtain the relevant tapes, and then they can send the transactions.
+
+242
+00:29:37.550 --> 00:29:41.909
+Omar Mansour: So these are relatively permanent. 20 years is a good number, okay?
+
+243
+00:29:42.560 --> 00:29:46.240
+Omar Mansour: Still holds a large quantity of data. They could go into a few terabytes.
+
+244
+00:29:46.440 --> 00:29:47.829
+Omar Mansour: But they're very slow.
+
+245
+00:29:48.170 --> 00:29:51.020
+Omar Mansour: Very slow is the price you pay.
+
+246
+00:29:51.250 --> 00:29:58.830
+Omar Mansour: We're getting a large… A large number… amount of time for storing of data, for storage of data.
+
+247
+00:30:00.440 --> 00:30:04.590
+Omar Mansour: Okay, what we are into… so that was just an introduction to storage devices.
+
+248
+00:30:05.410 --> 00:30:15.940
+Omar Mansour: But that's not the goal for this course. The goal of this course is not to learn about storage devices, it is to learn about operating systems. So, this is where operating systems come in.
+
+249
+00:30:16.790 --> 00:30:19.220
+Omar Mansour: They come in disk scheduling.
+
+250
+00:30:19.590 --> 00:30:34.869
+Omar Mansour: Now, as I mentioned, and we're not going to repeat that today, we're not going to repeat the picture, or the diagram, but there was a diagram that we talked about at the beginning of this course, in which we stated that every device in the system, a keyboard device.
+
+251
+00:30:36.220 --> 00:30:40.539
+Omar Mansour: a storage device, A display device, a mouse.
+
+252
+00:30:40.800 --> 00:30:46.679
+Omar Mansour: which is an input device, or an output device, a printer, like an output device. Every device you have in the system
+
+253
+00:30:47.110 --> 00:30:53.079
+Omar Mansour: has a couple of things. Every device has a device controller, so a device is a piece of hardware.
+
+254
+00:30:53.260 --> 00:30:56.300
+Omar Mansour: It has a device controller, that's another piece of hardware.
+
+255
+00:30:56.990 --> 00:31:01.790
+Omar Mansour: That has the job of interfacing this device into the CPU.
+
+256
+00:31:02.100 --> 00:31:05.849
+Omar Mansour: And then for us, The operating system guys.
+
+257
+00:31:06.450 --> 00:31:12.810
+Omar Mansour: we are interested in a component of the operating system that's called a device driver. So the device driver.
+
+258
+00:31:13.000 --> 00:31:16.679
+Omar Mansour: Is the component of the operating system that deals with devices.
+
+259
+00:31:18.540 --> 00:31:24.100
+Omar Mansour: And we are interested in scheduling, which is the job of the device driver.
+
+260
+00:31:24.650 --> 00:31:30.110
+Omar Mansour: Because every device might have a device queue where all the requests are being stored.
+
+261
+00:31:31.260 --> 00:31:40.249
+Omar Mansour: And the device driver needs to have a scheduler, because it may be receiving a lot more requests than it can handle, so it's gonna have to keep them in a queue.
+
+262
+00:31:41.880 --> 00:31:45.140
+Omar Mansour: So… operating system.
+
+263
+00:31:46.930 --> 00:31:52.109
+Omar Mansour: Which means a component of the printing system, and the component of interest is the device driver.
+
+264
+00:31:53.470 --> 00:31:55.569
+Omar Mansour: It's gonna keep a queue of requests.
+
+265
+00:31:56.520 --> 00:32:01.739
+Omar Mansour: Because while the disk is reading in a particular location for one process.
+
+266
+00:32:02.230 --> 00:32:08.320
+Omar Mansour: we may receive a request from another process. So we can have requests from the kernel.
+
+267
+00:32:08.480 --> 00:32:15.079
+Omar Mansour: Because the kernel itself is also using the secondary storage. We have… the kernel has used the secondary storage.
+
+268
+00:32:15.460 --> 00:32:17.439
+Omar Mansour: For paging, if you recall.
+
+269
+00:32:18.170 --> 00:32:24.959
+Omar Mansour: In order to use a paging system, we would have had to use a swap space, and that swap space is in secondary storage.
+
+270
+00:32:25.730 --> 00:32:35.100
+Omar Mansour: So, the kernel itself may be making a request to the device driver. Then we have system processes. These are part of the operating system.
+
+271
+00:32:35.350 --> 00:32:43.819
+Omar Mansour: that are running in user mode, and then we have user processes that are also running in user mode. Any of these three can make a request to the device driver.
+
+272
+00:32:44.610 --> 00:32:47.250
+Omar Mansour: Now, how does that request look like?
+
+273
+00:32:47.450 --> 00:32:49.040
+Omar Mansour: It's a request.
+
+274
+00:32:49.180 --> 00:32:50.340
+Omar Mansour: to read.
+
+275
+00:32:50.640 --> 00:32:57.099
+Omar Mansour: from that device, or maybe to write them to that device. So the first thing we have to specify, I think it makes perfect common sense.
+
+276
+00:32:57.360 --> 00:33:05.909
+Omar Mansour: whether I wish to read, or whether I wish to write, the mode of accessing that device, read or write. That is the first parameter. Then.
+
+277
+00:33:07.540 --> 00:33:17.279
+Omar Mansour: A request will need to specify a three-dimensional address, this is just the most generic. Could have been a flash disk with only a two-dimensional address. Let's say a three-dimensional address.
+
+278
+00:33:17.550 --> 00:33:20.919
+Omar Mansour: The request will have to specify the three-dimensional address.
+
+279
+00:33:21.960 --> 00:33:24.309
+Omar Mansour: The cylinder, the track, and the sector.
+
+280
+00:33:24.590 --> 00:33:33.609
+Omar Mansour: And not only that, the request will have to specify a memory address. It has to provide a pointer. Why do you think the request has to specify a memory address?
+
+281
+00:33:34.320 --> 00:33:40.039
+Omar Mansour: Requests to a storage device must have a memory address. Now, why is that?
+
+282
+00:33:41.830 --> 00:33:45.249
+Omar Mansour: Because I don't remember, so maybe one of you guys can help me figure it out.
+
+283
+00:33:45.600 --> 00:33:50.239
+Omar Mansour: Why would the request Has to include a memory address.
+
+284
+00:33:51.150 --> 00:33:54.069
+Omar Mansour: I think if we think about it hard enough, we can figure it out.
+
+285
+00:33:58.630 --> 00:34:05.429
+Omar Mansour: We provide an address that makes sense. We provide a three-dimensional address, because we wish to access some data on the drive.
+
+286
+00:34:05.540 --> 00:34:17.039
+Omar Mansour: And that data is on some sector, so I have to specify the cylinder where the sector exists, the track where the sector exists, and then the sector number. That makes sense. I have to provide that, else, you know.
+
+287
+00:34:17.120 --> 00:34:29.049
+Omar Mansour: where would I get that data from? So I have to specify that. I have to specify which… whether I wish to read data or write data. Makes perfect sense. Why do I need to have to… why do I need to give a memory address?
+
+288
+00:34:33.020 --> 00:34:35.319
+Omar Mansour: Because whether it's a read or a write.
+
+289
+00:34:36.620 --> 00:34:38.949
+Omar Mansour: I need to provide a location
+
+290
+00:34:39.790 --> 00:34:42.740
+Omar Mansour: Where reading the data is gonna go to.
+
+291
+00:34:43.389 --> 00:34:54.689
+Omar Mansour: And if I'm writing, I still need to provide a location so the data can be taken from that memory area and be written into the secondary storage device. So at the end of the day.
+
+292
+00:34:55.270 --> 00:35:05.779
+Omar Mansour: I need to provide two locations, one in the main memory, and one in the secondary storage, because we have to transfer data between the two. That is the job of the device driver, is to transfer data between the two.
+
+293
+00:35:06.420 --> 00:35:09.300
+Omar Mansour: That is what I have to provide to the driver.
+
+294
+00:35:10.320 --> 00:35:22.329
+Omar Mansour: Not only that, finally, I need to provide the number of blocks. So the unit of transfer here is a block, which is typically 4 kilobytes. So clearly, if I'm requesting a transfer of…
+
+295
+00:35:22.510 --> 00:35:27.900
+Omar Mansour: three blocks, if I'm requesting reading of 3 blocks, then this means
+
+296
+00:35:27.970 --> 00:35:46.009
+Omar Mansour: the memory address that I'm providing better be pointing at some memory that is dynamically allocated, or statically allocated, I don't care, at some memory that has available space to hold the three blocks that I'm requesting to read. So what happens if I'm only allocated memory for two blocks?
+
+297
+00:35:46.040 --> 00:35:51.190
+Omar Mansour: And I initiated a read of 4 blocks. What is gonna happen?
+
+298
+00:35:53.650 --> 00:35:56.880
+Omar Mansour: Huh? What kind of an overflow?
+
+299
+00:35:57.340 --> 00:36:05.709
+Omar Mansour: What do we call that? There's a term that we use. A buffer overflow. We end up with a buffer overflow. If I allocated memory for two blocks.
+
+300
+00:36:06.380 --> 00:36:10.940
+Omar Mansour: uninitiated a transfer from the disk that is 4 blocks.
+
+301
+00:36:11.430 --> 00:36:19.239
+Omar Mansour: then the memory is 2, I'm transferring 4, so clearly, I'm gonna have a buffer overflow, and that's not a good idea, not a good thing to do.
+
+302
+00:36:20.790 --> 00:36:22.729
+Omar Mansour: Okay, very good.
+
+303
+00:36:25.970 --> 00:36:29.210
+Omar Mansour: So, now that we have a queue of requests.
+
+304
+00:36:29.820 --> 00:36:33.939
+Omar Mansour: This then explains to us that we have to
+
+305
+00:36:34.160 --> 00:36:42.189
+Omar Mansour: do scheduling, because now I have a queue of requests. In fact, let us take the example of no scheduling at all. Let's say I have a queue of requests.
+
+306
+00:36:42.770 --> 00:36:47.889
+Omar Mansour: And we are going to be interested the most on the… in the cylinder number.
+
+307
+00:36:48.550 --> 00:36:51.320
+Omar Mansour: Because that is the thing that we can really optimize.
+
+308
+00:36:51.710 --> 00:37:00.929
+Omar Mansour: So let's take a look at this example in which I don't have any disk scheduling. And keep in mind, that this is a very important task.
+
+309
+00:37:02.220 --> 00:37:14.009
+Omar Mansour: So if I have a request, again, to a three-dimensional address, but the most important one is the cylinder number. I have a request to read or write, I don't care what the request type is.
+
+310
+00:37:14.880 --> 00:37:19.630
+Omar Mansour: Reading or writing, it doesn't matter. It's a request from cylinder 98.
+
+311
+00:37:19.800 --> 00:37:33.230
+Omar Mansour: Followed by a request from cylinder 183, followed by a request to read or write from cylinder 37, and so on, until the end of the request queue that we're talking about, that we're talking about.
+
+312
+00:37:34.520 --> 00:37:42.130
+Omar Mansour: Assuming no scheduling at all, I'm just going to use the request queue, and with no scheduling, it means I'm going to first come, first serve.
+
+313
+00:37:42.270 --> 00:37:44.209
+Omar Mansour: That is what no scheduling means.
+
+314
+00:37:44.590 --> 00:37:52.469
+Omar Mansour: The first entry that came to the queue is the first entry that is going to be served. A request to read or write from cylinder 98,
+
+315
+00:37:52.900 --> 00:38:04.720
+Omar Mansour: Followed by a request to read or write from cylinder 183, assuming I started with the head at location meaning at cylinder 53, so that is my starting point.
+
+316
+00:38:05.140 --> 00:38:09.099
+Omar Mansour: Then I would have to move the head into cylinder number 98,
+
+317
+00:38:09.310 --> 00:38:15.049
+Omar Mansour: So that means I'm moving away from zero. Zero is the outermost, so I'm moving inwards.
+
+318
+00:38:15.320 --> 00:38:23.680
+Omar Mansour: And then I have to also move inward to cylinder 183, assuming I only have 200 cylinders, this particular example.
+
+319
+00:38:24.070 --> 00:38:37.800
+Omar Mansour: And all of a sudden, I encounter a request from Sundar37, so now I have to move outwards all the way to Sundar37, and then 122, and then 14, then 124, then 65, and then 67.
+
+320
+00:38:38.790 --> 00:38:45.899
+Omar Mansour: So the cylinder head… The head has moved across many, many cylinders, and every movement takes time.
+
+321
+00:38:47.380 --> 00:38:57.519
+Omar Mansour: Okay, so the seek time is proportional to the distance that the head has to travel, and of course, it's multiplied by the velocity, so it really is proportional to the distance.
+
+322
+00:38:57.800 --> 00:39:02.350
+Omar Mansour: So the seek time, We're interested in is not just
+
+323
+00:39:03.200 --> 00:39:07.230
+Omar Mansour: The instantaneous seek time, but really the average seek time.
+
+324
+00:39:08.550 --> 00:39:19.750
+Omar Mansour: Which is proportional to the distance traveled. So, to get the average teak time, I'm going to have to compute this teak time, that teak time, get the summation of all of them, which is really the total distance traveled.
+
+325
+00:39:22.300 --> 00:39:25.360
+Omar Mansour: What is the total distance traveled by the hand?
+
+326
+00:39:25.700 --> 00:39:33.289
+Omar Mansour: traveled across… from cylinder 53 to cylinder 98, from 98 to 183. If I compute all the distances.
+
+327
+00:39:33.530 --> 00:39:38.190
+Omar Mansour: I would have… I would find that I've traveled to 640 cylinders.
+
+328
+00:39:39.050 --> 00:39:42.870
+Omar Mansour: 640 cylinders that we have traveled through.
+
+329
+00:39:43.880 --> 00:39:49.669
+Omar Mansour: That is with no scheduling, meaning first request that comes in is the first request that's going to be served.
+
+330
+00:39:50.590 --> 00:39:56.490
+Omar Mansour: What happens if we… Try to do some scheduling, and try to optimize the seek time.
+
+331
+00:39:57.140 --> 00:39:59.260
+Omar Mansour: We try to optimize the seek time.
+
+332
+00:39:59.610 --> 00:40:05.899
+Omar Mansour: by trying to minimize the total distance traveled. Can I minimize the distance traveled here?
+
+333
+00:40:06.320 --> 00:40:09.810
+Omar Mansour: I say, yes, I can. How do I minimize the distance traveled?
+
+334
+00:40:10.060 --> 00:40:18.260
+Omar Mansour: well, maybe I don't have to do a first-come, first-served. Maybe a request that came in first doesn't have to be served first.
+
+335
+00:40:18.560 --> 00:40:21.570
+Omar Mansour: Yes, I'm gonna be serving requests out of order.
+
+336
+00:40:21.850 --> 00:40:22.940
+Omar Mansour: That's fine.
+
+337
+00:40:23.820 --> 00:40:25.449
+Omar Mansour: That is completely fine.
+
+338
+00:40:26.830 --> 00:40:39.779
+Omar Mansour: Because I'm trying to actually optimize the disk performance, not really trying to optimize… I mean, every process is going to be blocked waiting anyways. The moment a process makes a request means a process is going to be blocked waiting.
+
+339
+00:40:40.140 --> 00:40:46.400
+Omar Mansour: So at this point, our process is not running. I really want to optimize the bandwidth
+
+340
+00:40:46.610 --> 00:40:53.799
+Omar Mansour: Oh, you know, and the bandwidth is really hit by the initial overhead of seek time and rotational latency.
+
+341
+00:40:55.130 --> 00:41:00.970
+Omar Mansour: Don't optimize this, so I'm gonna take another approach. I'm gonna use the shortest seek time first.
+
+342
+00:41:01.340 --> 00:41:09.110
+Omar Mansour: because I want to minimize the seek time, then whenever… wherever my current position is, I'm going to take the request that is closest.
+
+343
+00:41:09.500 --> 00:41:18.130
+Omar Mansour: So this means I'm taking the shortest seek time first. Again, the same exact Example, the same exact queue.
+
+344
+00:41:18.290 --> 00:41:22.990
+Omar Mansour: Except that now it's a different algorithm for scheduling the requests.
+
+345
+00:41:24.000 --> 00:41:28.620
+Omar Mansour: Inside the device driver, So, in this particular case.
+
+346
+00:41:28.900 --> 00:41:34.019
+Omar Mansour: We're dealing with the disk scheduler that's going to be used by the device driver, so in this case.
+
+347
+00:41:34.650 --> 00:41:46.240
+Omar Mansour: We start at location 53, just like we did, and I'm gonna find the request with the shortest seek time. So what is the closest distance toilet number 53?
+
+348
+00:41:46.640 --> 00:41:57.279
+Omar Mansour: 14… 14 is far away. Oh, 65 seems to be only 12 cylinders away, so we're gonna be picking 65. And once I am in 65,
+
+349
+00:41:57.840 --> 00:42:01.360
+Omar Mansour: From the current position, you look for the shortest seek time.
+
+350
+00:42:02.580 --> 00:42:13.649
+Omar Mansour: While in position 65, the closest request is at location 67. If I'm in 67, then the closest request is 37, then 14, then 98,
+
+351
+00:42:13.960 --> 00:42:27.829
+Omar Mansour: then 122, then 124, and finally 183. If I take a look at this, I can see that I avoided the zigzag, and every one of those zigzags means I'm traveling more distance, I'm traveling
+
+352
+00:42:28.000 --> 00:42:31.110
+Omar Mansour: I'm spanning, I'm traversing more cylinders.
+
+353
+00:42:31.570 --> 00:42:35.400
+Omar Mansour: So now… The cylinders I'm traversing is a lot less.
+
+354
+00:42:35.830 --> 00:42:38.559
+Omar Mansour: It has dropped from 640 cylinders.
+
+355
+00:42:39.150 --> 00:42:44.350
+Omar Mansour: Into 236 cylinders, so we really have improved things quite a bit.
+
+356
+00:42:51.390 --> 00:42:54.500
+Omar Mansour: But there's a problem here. The problem here is…
+
+357
+00:42:55.170 --> 00:43:00.799
+Omar Mansour: requests, or the request queue is not always stationary. What does that mean?
+
+358
+00:43:00.970 --> 00:43:05.319
+Omar Mansour: When I'm servicing one request, requests may be still arriving.
+
+359
+00:43:05.590 --> 00:43:07.980
+Omar Mansour: And arriving, and arriving, and arriving.
+
+360
+00:43:08.230 --> 00:43:12.210
+Omar Mansour: If I'm going to be serving the furthest away request
+
+361
+00:43:12.740 --> 00:43:16.420
+Omar Mansour: Which was to Location 183 at the end.
+
+362
+00:43:17.240 --> 00:43:22.420
+Omar Mansour: It may be that more requests keep arriving close to this neighborhood.
+
+363
+00:43:22.700 --> 00:43:25.009
+Omar Mansour: Close to those requests from those cylinders.
+
+364
+00:43:25.770 --> 00:43:27.850
+Omar Mansour: So, starving may happen.
+
+365
+00:43:27.900 --> 00:43:33.819
+Omar Mansour: starving may happen for requests that are far away from my current head position. So when that happens.
+
+366
+00:43:33.840 --> 00:43:53.769
+Omar Mansour: it's not a good thing, so we need to avoid starvation. Now, we can go with some tricks like we've done before with process schedulers. We can say, okay, if the request has been sitting there for a long time, then maybe I need to change, I can create something like we did before, I can create something like maybe a virtual
+
+367
+00:43:53.830 --> 00:43:59.150
+Omar Mansour: Cylinder, or a virtual, you know,
+
+368
+00:43:59.580 --> 00:44:12.820
+Omar Mansour: distance, and I can then shrink the virtual distance the more the weight of a particular request. But we're not going to do that. We're actually just gonna move into a more efficient algorithm, which is called a scan algorithm.
+
+369
+00:44:12.990 --> 00:44:17.420
+Omar Mansour: Which also is alternatively referred to as the elevator algorithm.
+
+370
+00:44:18.710 --> 00:44:21.970
+Omar Mansour: So what is the elevator algorithm? It actually mimics the elevator.
+
+371
+00:44:22.330 --> 00:44:24.220
+Omar Mansour: And all of us have used it.
+
+372
+00:44:24.430 --> 00:44:26.879
+Omar Mansour: All of us have had a bad experience with that.
+
+373
+00:44:27.620 --> 00:44:34.129
+Omar Mansour: For example, Sometimes you miss the elevator, it just went past you.
+
+374
+00:44:34.750 --> 00:44:39.739
+Omar Mansour: And now you have to wait for it to go all the way up and back down again for you.
+
+375
+00:44:39.970 --> 00:44:44.869
+Omar Mansour: I have witnessed, especially in this building, For some reason.
+
+376
+00:44:45.230 --> 00:44:50.790
+Omar Mansour: You miss the elevator, and it takes an awfully long of time to go all the way to the top and back to the bottom.
+
+377
+00:44:52.690 --> 00:44:55.959
+Omar Mansour: Okay, so what is this algorithm? Well…
+
+378
+00:44:56.800 --> 00:45:03.500
+Omar Mansour: The disc head, just like the elevator, so the analogy here is the disc head is the elevator that requests
+
+379
+00:45:03.730 --> 00:45:06.969
+Omar Mansour: Are coming, not from cylinders, but from floors.
+
+380
+00:45:07.080 --> 00:45:12.070
+Omar Mansour: So, analogy here is a cylinder is a floor, the disc head is the elevator.
+
+381
+00:45:13.170 --> 00:45:20.259
+Omar Mansour: So the disc head, or the elevator, maybe starting at some position, It's gonna surface the request.
+
+382
+00:45:21.370 --> 00:45:22.650
+Omar Mansour: In one direction.
+
+383
+00:45:22.990 --> 00:45:29.820
+Omar Mansour: Now, it is in one position, it's moving outwards towards cylinder 0, which is outer bolts. We're moving outwards.
+
+384
+00:45:29.930 --> 00:45:31.589
+Omar Mansour: I'm not gonna change direction.
+
+385
+00:45:31.910 --> 00:45:37.990
+Omar Mansour: Even though we have a request from cylinder 65, we're moving outwards, we are not going to be changing direction.
+
+386
+00:45:38.120 --> 00:45:48.610
+Omar Mansour: We're going to continue with that direction, service all the requests, service all the people waiting on the 37th floor, the 14th floor, and the
+
+387
+00:45:49.060 --> 00:45:50.910
+Omar Mansour: First floor, which is floor zero.
+
+388
+00:45:52.610 --> 00:45:53.670
+Omar Mansour: Okay.
+
+389
+00:45:54.350 --> 00:46:01.129
+Omar Mansour: And when we're done with that, so we still have to go to floor zero, even though, actually, I don't have any requests
+
+390
+00:46:01.450 --> 00:46:02.679
+Omar Mansour: From Floor Zero.
+
+391
+00:46:02.910 --> 00:46:04.450
+Omar Mansour: Or cylinder zero.
+
+392
+00:46:04.880 --> 00:46:06.390
+Omar Mansour: If I remove that out.
+
+393
+00:46:07.240 --> 00:46:11.300
+Omar Mansour: I still go to cylinder zero, even though there are no requests at cylinder zero.
+
+394
+00:46:12.180 --> 00:46:15.930
+Omar Mansour: And the ones up there, I'm gonna flip direction.
+
+395
+00:46:17.050 --> 00:46:24.060
+Omar Mansour: I'm gonna go… I'm gonna be going inwards, and when I'm going inwards, I'm gonna be servicing the remaining of the requests.
+
+396
+00:46:25.160 --> 00:46:29.369
+Omar Mansour: Okay? Just like the elevator does. Now, you can see here.
+
+397
+00:46:29.920 --> 00:46:31.940
+Omar Mansour: Well, I don't know if you can see it.
+
+398
+00:46:32.260 --> 00:46:38.129
+Omar Mansour: But maybe you can actually try to recall your own experience. I don't know about you, but my experience is that
+
+399
+00:46:38.320 --> 00:46:46.090
+Omar Mansour: If I'm waiting on the first floor, it's always the longest wait, but if I'm waiting on the middle floors, it's always a smaller wait.
+
+400
+00:46:46.430 --> 00:46:48.240
+Omar Mansour: Has anyone noticed that before?
+
+401
+00:46:49.350 --> 00:46:57.800
+Omar Mansour: Nobody knows that? Well, try to notice it next time. This course has to be practical. Let's notice that next time, okay? We are in the fourth floor.
+
+402
+00:46:58.530 --> 00:46:59.730
+Omar Mansour: right here.
+
+403
+00:47:00.660 --> 00:47:08.419
+Omar Mansour: And in a busy day, not when we're leaving, because that's not a busy time, because when we're leaving, we're not… we're the only ones leaving. In a busy day.
+
+404
+00:47:09.500 --> 00:47:15.359
+Omar Mansour: I want you to start taking the average time you had to wait for, Always at rush time.
+
+405
+00:47:15.710 --> 00:47:17.199
+Omar Mansour: That's rush hours.
+
+406
+00:47:18.220 --> 00:47:30.209
+Omar Mansour: Take the average time you've waited for the elevator when you were in the middle floor, like in this building, the fourth, versus the average time you had to wait for the elevator if you were in the first floor. You're gonna see that the middle floors are always favored.
+
+407
+00:47:30.430 --> 00:47:34.620
+Omar Mansour: Statistically. I mean, not every time statistically, and because of this reason.
+
+408
+00:47:35.800 --> 00:47:39.040
+Omar Mansour: So this is the, you know, the downside of this algorithm
+
+409
+00:47:39.330 --> 00:47:44.590
+Omar Mansour: cylinders at either side of the disk wait the longest. So this algorithm favors
+
+410
+00:47:44.990 --> 00:47:54.170
+Omar Mansour: In terms of wait time, in terms of the wait time, it favors requests from the middle. Now, why is that? Pictorially, let's take a look at it.
+
+411
+00:47:54.940 --> 00:48:01.589
+Omar Mansour: If you're making a request, again, the analogy is the request is the floor, the cylinder number is the floor.
+
+412
+00:48:01.830 --> 00:48:06.870
+Omar Mansour: So, if you're on the middle floor, this is the middle floors, and you're making a request.
+
+413
+00:48:07.040 --> 00:48:13.239
+Omar Mansour: The best case is… the elevator, It's about to hit you.
+
+414
+00:48:13.380 --> 00:48:18.139
+Omar Mansour: Once the elevator is about to hit you, then the wait time is the best-case wait time, which is zero.
+
+415
+00:48:18.770 --> 00:48:29.259
+Omar Mansour: The worst case wait time is if you arrived after just missing the elevator, meaning the head has just missed, the request arrived.
+
+416
+00:48:30.580 --> 00:48:34.780
+Omar Mansour: Requesting a cylinder in the middle, but the head has just went past it.
+
+417
+00:48:35.060 --> 00:48:41.140
+Omar Mansour: So now I have to wait for the head, or the elevator, to go all the way fledge.
+
+418
+00:48:41.520 --> 00:48:50.410
+Omar Mansour: and back again. If the total distance is D, then it has to go for D over 2, and then D over 2, it has to go for a distance of D. So the worst case.
+
+419
+00:48:50.580 --> 00:48:55.040
+Omar Mansour: Because time is proportional to the distance, so the worst case weight is D.
+
+420
+00:48:55.190 --> 00:49:06.789
+Omar Mansour: And the average is half of that, that is D over 2, because, you know, because the position of the elevator, we're going to assume that the position of the elevator is equally likely to be anywhere when I arrive.
+
+421
+00:49:07.090 --> 00:49:11.570
+Omar Mansour: If I'm randomly arriving at any time, then the elevator could have been anywhere.
+
+422
+00:49:13.190 --> 00:49:14.210
+Omar Mansour: Okay.
+
+423
+00:49:16.230 --> 00:49:24.040
+Omar Mansour: In the other case, if the request is from the address, Best case is… The request arrived.
+
+424
+00:49:24.500 --> 00:49:42.160
+Omar Mansour: cylinder's at the edge, the head was right there, so the wait time is zero. Worst case is, the request arrived, the cylinder's in the edge, but it just missed the elevator. So the elevator has to travel all the way to the other edge, that is a distance of D, and back again, that is the worst case time of 2D, so really.
+
+425
+00:49:42.940 --> 00:49:46.149
+Omar Mansour: This means the wait time, the average wait time.
+
+426
+00:49:46.430 --> 00:49:53.219
+Omar Mansour: requests in the middle is half the average wait time for requests on the address. So, that's not a good thing.
+
+427
+00:49:54.260 --> 00:49:55.969
+Omar Mansour: How do we fix this problem?
+
+428
+00:49:56.350 --> 00:50:04.330
+Omar Mansour: Well, we fixed this problem by recognizing that The seek time is… Looking for a particular head.
+
+429
+00:50:05.330 --> 00:50:10.089
+Omar Mansour: The seek time pertains for trying to position the head at some cylinder.
+
+430
+00:50:12.100 --> 00:50:24.319
+Omar Mansour: So how do you position the head at some cylinder? Well, you have to note that between every track and the adjacent track on the next cylinder, there's an empty area that is not magnetized.
+
+431
+00:50:25.360 --> 00:50:26.729
+Omar Mansour: And the head…
+
+432
+00:50:27.250 --> 00:50:33.800
+Omar Mansour: Has to move, and it has to be reading the magnetization to know the boundary of the track, or the boundary of the cylinder.
+
+433
+00:50:34.300 --> 00:50:45.150
+Omar Mansour: And then it can recognize the adjacent cylinder, and so on. And it keeps counting until it reaches the proper cylinder of interest. So it's always reading the magnetization.
+
+434
+00:50:45.470 --> 00:50:47.180
+Omar Mansour: looking at…
+
+435
+00:50:47.280 --> 00:51:01.209
+Omar Mansour: The, the border between two cylinders, in which you have zero magnetization, and once it finds that border, it knows that it's crossed into the adjacent cylinder, and then it can traverse and count how many cylinders it traversed, and so on.
+
+436
+00:51:01.770 --> 00:51:05.459
+Omar Mansour: So it takes time. It takes time to do that. Now.
+
+437
+00:51:05.880 --> 00:51:12.160
+Omar Mansour: It's a hell of a lot quicker if you just want to reset the head position to the beginning.
+
+438
+00:51:13.020 --> 00:51:18.980
+Omar Mansour: the outermost. So if you just want to reset the head position to the outermost position, there's no seek.
+
+439
+00:51:19.150 --> 00:51:23.939
+Omar Mansour: You're not looking at the border between the cylinders, or between the tracks.
+
+440
+00:51:24.050 --> 00:51:38.220
+Omar Mansour: There's no read of the magnetization. The reset happens almost in zero time. It's not zero time, but in negligible amount of time compared to the seek time. So that's what we're going to be taking advantage of. We're going to say.
+
+441
+00:51:40.480 --> 00:51:47.490
+Omar Mansour: We're gonna take another algorithm that is called the C-Scan, in which I can reset the head.
+
+442
+00:51:48.130 --> 00:51:59.010
+Omar Mansour: from the innermost all the way to the outermost cylinder in a negligible amount of time, because I'm not looking for a certain cylinder, it's merely a reset operation.
+
+443
+00:52:00.650 --> 00:52:07.370
+Omar Mansour: No seeking happens, it's really just going To the outermost, cylinder.
+
+444
+00:52:08.320 --> 00:52:16.289
+Omar Mansour: If that takes no time, then really, if I service the request, In a circular manner.
+
+445
+00:52:16.400 --> 00:52:26.950
+Omar Mansour: circular manner, meaning I use modular arithmetic. I'm going to service the requests in one direction, and then I wrap back, and I still continue with the same direction, but I'm going to continue
+
+446
+00:52:26.950 --> 00:52:37.930
+Omar Mansour: From the beginning. It's kind of like a circular buffer, like we have done many, many, many times before. A circular buffer is physically an array of memory.
+
+447
+00:52:37.960 --> 00:52:55.299
+Omar Mansour: However, logically, it appears circular, because once we reach the end, we immediately go back to the beginning, so it appears as if the end is tied up to the beginning, as if this really is kind of folded into a circle from a logical point of view.
+
+448
+00:52:55.750 --> 00:53:05.849
+Omar Mansour: So after you moved into position, with a cylinder number one behind the innermost, all of a sudden, in zero time, you're at position zero.
+
+449
+00:53:06.900 --> 00:53:11.140
+Omar Mansour: as if I have folded this straight line, I made it into a circle.
+
+450
+00:53:11.260 --> 00:53:17.229
+Omar Mansour: So logically, it's a circular movement, but physically, it still is a linear movement with every cent.
+
+451
+00:53:18.180 --> 00:53:19.449
+Omar Mansour: In that case.
+
+452
+00:53:19.590 --> 00:53:35.770
+Omar Mansour: Then, really, because it's logically a circular movement, in a circle, there's no such a thing as at the middle of the circumference. The circumference of the circle, every point is in the middle. Now there's no favoritism between requests
+
+453
+00:53:35.910 --> 00:53:49.079
+Omar Mansour: as we had before, that are in the middle, versus requests that are at the address. So in this case, no favoritism, and all requests are the same. Not only that, but we have also optimized
+
+454
+00:53:49.110 --> 00:54:01.009
+Omar Mansour: Indeed, we have reduced the total number of cylinders reversed from 236 down into 183, because we're going in one direction, and then all of a sudden, we're going, from the beginning again.
+
+455
+00:54:05.950 --> 00:54:08.479
+Omar Mansour: Now, there's one little downside.
+
+456
+00:54:09.070 --> 00:54:14.919
+Omar Mansour: This algorithm that we can also optimize to, and this is the final optimization we're doing here.
+
+457
+00:54:14.920 --> 00:54:31.400
+Omar Mansour: And we're gonna use another algorithm that's called SkLook that is not available for every piece of hardware. It's available in some hardware that allows a reset, not to go to the outermost cylinder, but actually to go to a particular cylinder, still in a very small amount of time.
+
+458
+00:54:31.620 --> 00:54:44.219
+Omar Mansour: This requires special implementations, and in this case, we can actually reset, not down to zero, but down to some request that is close to zero, like, for example, a request from cylinder 14, and then
+
+459
+00:54:44.500 --> 00:54:45.780
+Omar Mansour: It's still…
+
+460
+00:54:46.090 --> 00:54:57.330
+Omar Mansour: doesn't have the favoritism to the middle requests. All requests have similar wait times, similar average wait times, but it still has an advantage, because we don't have to go all the way to a zero.
+
+461
+00:54:57.490 --> 00:55:04.840
+Omar Mansour: And then back into this, that's actually 28 more, traversals that we have avoided
+
+462
+00:55:08.580 --> 00:55:16.240
+Omar Mansour: Okay, a 28th in this direction, and actually, another,
+
+463
+00:55:17.370 --> 00:55:21.379
+Omar Mansour: From 183 to 199, another more in the other direction.
+
+464
+00:55:24.410 --> 00:55:25.530
+Omar Mansour: Very good.
+
+465
+00:55:26.390 --> 00:55:30.749
+Omar Mansour: Okay, so this concludes our discussion of scheduling.
+
+466
+00:55:30.880 --> 00:55:34.969
+Omar Mansour: So, just to recap, we've talked about 3 types of storage devices.
+
+467
+00:55:35.000 --> 00:55:50.539
+Omar Mansour: Then we talked about the fact that a storage device is always connected to a device controller, which is another piece of hardware, and every device needs to have a device driver inside the kernel, and every device driver needs to implement
+
+468
+00:55:50.540 --> 00:56:00.039
+Omar Mansour: We'll need to accept requests, and we know how those requests look like. Needs to put those requests in a queue, and it needs to optimize the seek time
+
+469
+00:56:00.360 --> 00:56:19.729
+Omar Mansour: And it optimizes this by taking or servicing requests out of order from that queue based on some algorithm. And the most common algorithm, actually, is the C scan. This is a very common algorithm, that you can use that optimizes a lot of things without any… with any generic piece of hardware.
+
+470
+00:56:20.480 --> 00:56:22.210
+Omar Mansour: Or a storage device, that is.
+
+471
+00:56:22.380 --> 00:56:33.840
+Omar Mansour: It optimizes the wait time, the average wait time is uniform, it optimizes the, the total number of cylinders traveled, so it free to optimizes the seek time. Seek time, as well as the wait time.
+
+472
+00:56:35.230 --> 00:56:43.830
+Omar Mansour: So now, the next topic we wish to talk about, which is a very important talking, which is a very important topic, is file systems.
+
+473
+00:56:45.120 --> 00:57:00.870
+Omar Mansour: So far, we've talked about storage devices as devices that can store… that can save data, or store data, and the data is organized into cylinders, tracks, and sectors, even if it's a flash device, organized into segments and sectors.
+
+474
+00:57:01.410 --> 00:57:04.120
+Omar Mansour: Typical unit of transfer of 4 kilobytes.
+
+475
+00:57:05.030 --> 00:57:12.669
+Omar Mansour: That is fantastic, but we said at the beginning of this course that the reason why you wish to have an operating system
+
+476
+00:57:12.750 --> 00:57:24.550
+Omar Mansour: is to achieve two goals. One of them is providing an environment for applications, the other one is managing resources efficiently and securely. So now I'm going to go back to the first goal, which is providing an environment for applications.
+
+477
+00:57:24.550 --> 00:57:33.870
+Omar Mansour: Now, the last thing an application wants to know is the geometry of a storage device. The application doesn't want to know how many cylinders you have in your storage device.
+
+478
+00:57:34.230 --> 00:57:40.020
+Omar Mansour: It doesn't want to know how many tracks you have. It doesn't want to know how to access them.
+
+479
+00:57:40.240 --> 00:57:42.619
+Omar Mansour: So the application wants to see
+
+480
+00:57:42.750 --> 00:57:53.979
+Omar Mansour: the storage device at some more abstract view, like what? The application, and we have to provide an environment for applications, doesn't want to have to be rewritten
+
+481
+00:57:54.350 --> 00:58:11.149
+Omar Mansour: If it has to work with another type of a device for storage, a flash disk would have a two-dimensional address, a hard disk would have a three-dimensional address, a tape is different. The hard disk may have different geometries. One hard disk might have 200 cylinders, another one might have 500 cylinders.
+
+482
+00:58:11.820 --> 00:58:15.489
+Omar Mansour: The application doesn't want to be involved with that at all.
+
+483
+00:58:16.140 --> 00:58:17.670
+Omar Mansour: It wants to see…
+
+484
+00:58:19.270 --> 00:58:32.279
+Omar Mansour: storage devices as organized, or the data as storage devices. It wants to see them organized into a root directory, subdirectories, and finally, files that it can access
+
+485
+00:58:32.720 --> 00:58:44.439
+Omar Mansour: by just providing the name of the directory all the way, and subdirectory and sub-subdirectory all the way until we reach the file. So, applications just want to provide a path name, followed by a file name.
+
+486
+00:58:45.240 --> 00:58:53.290
+Omar Mansour: That is the abstraction we wish to provide. So for that, we are going to have to organize the data inside the storage device.
+
+487
+00:58:53.500 --> 00:58:57.199
+Omar Mansour: into… directories and files.
+
+488
+00:58:58.380 --> 00:59:01.029
+Omar Mansour: So we're gonna be formatting the data.
+
+489
+00:59:01.660 --> 00:59:07.130
+Omar Mansour: a bunch of blocks that you have. We're gonna have to format them, Into…
+
+490
+00:59:07.440 --> 00:59:14.700
+Omar Mansour: A file system. So the file system resides on the secondary storage device, and it is a formatting specification.
+
+491
+00:59:14.890 --> 00:59:21.429
+Omar Mansour: For how to find the data, and the abstract data, and that abstracted data is files and directives.
+
+492
+00:59:22.550 --> 00:59:27.320
+Omar Mansour: It provides a user interface to storage. It abstracts the storage device.
+
+493
+00:59:28.210 --> 00:59:32.660
+Omar Mansour: maps a logical view, so in fact, maybe I should move this bullet.
+
+494
+00:59:33.970 --> 00:59:35.079
+Omar Mansour: If I would.
+
+495
+00:59:38.040 --> 00:59:39.740
+Omar Mansour: Let me just move this bullet.
+
+496
+00:59:42.400 --> 00:59:43.230
+Omar Mansour: Bob.
+
+497
+00:59:51.470 --> 00:59:53.010
+Omar Mansour: Yeah, makes more sense.
+
+498
+00:59:59.630 --> 01:00:05.729
+Omar Mansour: it maps… Logical view to a physical… to the physical medium.
+
+499
+01:00:09.750 --> 01:00:11.470
+Omar Mansour: What is the logical view?
+
+500
+01:00:11.970 --> 01:00:14.000
+Omar Mansour: Files and directories.
+
+501
+01:00:14.270 --> 01:00:21.640
+Omar Mansour: What is a physical medium, a disk, or flash, or even a network storage, organized into cylinders, racks, and sectors?
+
+502
+01:00:22.100 --> 01:00:26.089
+Omar Mansour: So how does that happen? It has to define a directory structure.
+
+503
+01:00:26.630 --> 01:00:30.410
+Omar Mansour: it has to define a bunch of files. Files have data.
+
+504
+01:00:31.360 --> 01:00:38.479
+Omar Mansour: And the data is the actual payload of the file, whatever information that is being stored in the file, and then
+
+505
+01:00:38.700 --> 01:00:41.510
+Omar Mansour: We have some overhead data called metadata.
+
+506
+01:00:41.640 --> 01:00:47.799
+Omar Mansour: Metadata is information about where the data is being stored. For example.
+
+507
+01:00:48.010 --> 01:00:51.130
+Omar Mansour: If I have a file that is 16 kilobytes.
+
+508
+01:00:51.760 --> 01:00:58.620
+Omar Mansour: then I wish to store that file and transfer the file as 4 blocks into the secondary storage.
+
+509
+01:00:59.020 --> 01:01:02.650
+Omar Mansour: Because 4 blocks, 4 kilobytes each.
+
+510
+01:01:03.130 --> 01:01:12.189
+Omar Mansour: For a file of 16 kilobytes. So the data inside the file are 16 kilobytes, but the metadata is where the location of the blocks are.
+
+511
+01:01:12.530 --> 01:01:15.089
+Omar Mansour: And a block is typically 8 sectors.
+
+512
+01:01:16.380 --> 01:01:30.360
+Omar Mansour: What does that mean? Well, not every… well, first of all, the actual storage, the physical storage of the data, is going to be non-contiguous, and it's going to be scattered all over my secondary storage device.
+
+513
+01:01:31.730 --> 01:01:33.190
+Omar Mansour: So, pictorially.
+
+514
+01:01:40.650 --> 01:01:43.330
+Omar Mansour: I may have a secondary storage device.
+
+515
+01:01:46.380 --> 01:01:48.529
+Omar Mansour: That's not a good circle.
+
+516
+01:01:51.190 --> 01:01:53.030
+Omar Mansour: Looking at it from an angle.
+
+517
+01:01:57.050 --> 01:01:59.039
+Omar Mansour: And it had a bunch of…
+
+518
+01:02:01.390 --> 01:02:04.790
+Omar Mansour: like I mentioned, a bunch of ladders. So, one block.
+
+519
+01:02:05.580 --> 01:02:09.429
+Omar Mansour: of the file is 4 kilobytes might be at the top.
+
+520
+01:02:09.590 --> 01:02:16.070
+Omar Mansour: track… Another one might be on the second track, another… a third one might be…
+
+521
+01:02:17.260 --> 01:02:26.520
+Omar Mansour: in some other track, and maybe this is the fourth block. 4 kilobytes each, For a file, 16 kilobytes.
+
+522
+01:02:26.690 --> 01:02:32.660
+Omar Mansour: The blocks of data of the file may be scattered, Not contiguous.
+
+523
+01:02:33.850 --> 01:02:39.919
+Omar Mansour: Not… Starting at location zero, but they're going to be scattered all over the secondary storage device.
+
+524
+01:02:40.080 --> 01:02:51.759
+Omar Mansour: How do you know where they are? We know where they are by keeping not only the data on the secondary storage, but also metadata, information about where the data blocks resides.
+
+525
+01:02:52.260 --> 01:02:58.220
+Omar Mansour: Not only that, But metadata can also include who owns the file.
+
+526
+01:02:58.860 --> 01:03:01.509
+Omar Mansour: What access rights do they have?
+
+527
+01:03:02.150 --> 01:03:06.959
+Omar Mansour: Everyone who owns the file may have read access, write access.
+
+528
+01:03:07.230 --> 01:03:10.349
+Omar Mansour: Maybe having read, handwrite, and execute access.
+
+529
+01:03:10.760 --> 01:03:28.869
+Omar Mansour: Not only that, we can keep also some metadata about when the last time was the file written into, meaning modified. We can keep the modified time. Some actual file systems keep the modify time, the creation time, and even the access time.
+
+530
+01:03:29.230 --> 01:03:44.150
+Omar Mansour: So all of these… all of that information is not the actual data that you typed inside the file. Imagine this is a document, a plain text, or a TXT document, containing a bunch of bytes. Every byte is an ASCII encoded
+
+531
+01:03:44.440 --> 01:03:45.550
+Omar Mansour: character.
+
+532
+01:03:45.720 --> 01:03:50.950
+Omar Mansour: That is your data, but there's metadata. Metadata is also stored in the file system.
+
+533
+01:03:51.150 --> 01:03:55.469
+Omar Mansour: It tells you where the data blocks are, it tells you who owns it.
+
+534
+01:03:56.030 --> 01:04:05.239
+Omar Mansour: What access rights does the owner have? The group, and everybody else? Can everybody else read the file, or no access at all? Also, it tells you
+
+535
+01:04:05.620 --> 01:04:10.189
+Omar Mansour: The status. When was it last modified? When was it created? And so on.
+
+536
+01:04:10.520 --> 01:04:16.790
+Omar Mansour: That is not just a file system. The file system contains a directory structure, I'm going to explain how that's formatted.
+
+537
+01:04:17.510 --> 01:04:23.310
+Omar Mansour: Files, as well as a bunch of operations that you can do on files and directors.
+
+538
+01:04:25.010 --> 01:04:26.150
+Omar Mansour: Okay.
+
+539
+01:04:27.540 --> 01:04:32.980
+Omar Mansour: Operations you can do on files could be… reading, I can read…
+
+540
+01:04:33.090 --> 01:04:42.000
+Omar Mansour: data from the file, I can write data from the file, I can reposition, I can do lots of operations. Maybe I can copy, all kinds of operations.
+
+541
+01:04:43.050 --> 01:04:48.470
+Omar Mansour: Directories, I can do other operations on directories. In a directory, I can create a new node, a new file.
+
+542
+01:04:48.810 --> 01:04:50.839
+Omar Mansour: I can actually rename a file.
+
+543
+01:04:51.250 --> 01:04:55.929
+Omar Mansour: Directory operations could be to traverse into a subdirectory, and so on.
+
+544
+01:04:56.930 --> 01:04:58.470
+Omar Mansour: So what are files, then?
+
+545
+01:04:58.920 --> 01:05:00.989
+Omar Mansour: They are logical storage units.
+
+546
+01:05:01.860 --> 01:05:03.530
+Omar Mansour: They're not physical.
+
+547
+01:05:04.230 --> 01:05:07.460
+Omar Mansour: blocks of data. They are a logical storage unit.
+
+548
+01:05:08.440 --> 01:05:10.820
+Omar Mansour: They represent a logical view.
+
+549
+01:05:12.210 --> 01:05:15.110
+Omar Mansour: to file, why? Because we want to provide
+
+550
+01:05:15.190 --> 01:05:22.729
+Omar Mansour: an abstract environment for applications that is uniform, no matter what storage device you have. Whether you have a flash disk.
+
+551
+01:05:22.800 --> 01:05:40.330
+Omar Mansour: For a hard disk, it doesn't matter. Or even a network storage, it doesn't matter. Whether you have a big disk with 500 cylinders, or a smaller disk with 100 cylinders, it doesn't matter either. That's what I mean by providing an environment, an abstract environment for applications. So it has to be rewritten
+
+552
+01:05:40.330 --> 01:05:53.079
+Omar Mansour: to worry about where the blocks are. An application doesn't really want to know that the file is scattered into multiple blocks, and that it has to actually collect them to be able to read from the stupid file. It just wants to read.
+
+553
+01:05:53.880 --> 01:06:02.290
+Omar Mansour: So the application sees the file, logically, as 60 kilobytes in this particular example.
+
+554
+01:06:02.850 --> 01:06:04.130
+Omar Mansour: AICs.
+
+555
+01:06:04.420 --> 01:06:06.799
+Omar Mansour: that the file, it doesn't know
+
+556
+01:06:06.930 --> 01:06:15.449
+Omar Mansour: And it's not its job to know where the data blocks are. The application only sees a file logically as contiguous.
+
+557
+01:06:15.880 --> 01:06:17.000
+Omar Mansour: chunk of data.
+
+558
+01:06:18.720 --> 01:06:25.640
+Omar Mansour: And the metadata of the file is kept in an object that is called File Control Block.
+
+559
+01:06:25.850 --> 01:06:31.499
+Omar Mansour: Mmm, this is similar to some name that we've dealt with before. It is similar to the process control block.
+
+560
+01:06:31.740 --> 01:06:36.550
+Omar Mansour: So it contained, it's not the process itself, but I say, Margaret, this is not the file itself.
+
+561
+01:06:36.580 --> 01:06:52.010
+Omar Mansour: This is an object containing the metadata of the file, which we have already explained. This is a theoretical name. So just like we did before, we had a process control block that's a theoretical name. We have an actual name in Linux, and it's called inode.
+
+562
+01:06:52.590 --> 01:06:56.990
+Omar Mansour: So what is the actual name of the process control block in Linux? Who remembers?
+
+563
+01:07:03.420 --> 01:07:05.979
+Omar Mansour: Task underscore underscore struct.
+
+564
+01:07:06.380 --> 01:07:14.420
+Omar Mansour: So the process control block is a theoretical name, the actual name is task underscore struct. That is the actual name in Linux. In here.
+
+565
+01:07:15.110 --> 01:07:19.800
+Omar Mansour: In a similar manner, the actual name is an inode that is
+
+566
+01:07:21.320 --> 01:07:28.359
+Omar Mansour: an instance of a struct, an inode, and the theoretical name is the task… sorry, the theoretical name is the file control block.
+
+567
+01:07:29.450 --> 01:07:35.100
+Omar Mansour: Very good. So how is this data organized on the disk? How do we organize this data on the disk? Well.
+
+568
+01:07:35.370 --> 01:07:40.180
+Omar Mansour: The disc is gonna actually start… by some blocks.
+
+569
+01:07:41.000 --> 01:07:46.509
+Omar Mansour: some data at the beginning, right there at the beginning. Let's say if this is the beginning.
+
+570
+01:07:48.170 --> 01:07:53.830
+Omar Mansour: This is the beginning of my disk. We're gonna start… some blocks.
+
+571
+01:07:56.260 --> 01:08:00.280
+Omar Mansour: Actually, Possibly one block that is called a partition tape.
+
+572
+01:08:01.220 --> 01:08:02.950
+Omar Mansour: What is the partition table?
+
+573
+01:08:05.800 --> 01:08:08.930
+Omar Mansour: Every storage device must have a partition table.
+
+574
+01:08:09.050 --> 01:08:14.600
+Omar Mansour: In the partition table, it could be in different formats, meaning different data organizations.
+
+575
+01:08:15.320 --> 01:08:19.729
+Omar Mansour: Different standards for organizing the data of the partition table.
+
+576
+01:08:20.310 --> 01:08:24.619
+Omar Mansour: One standard is called the MBR, the Master Boot Record Used in Windows.
+
+577
+01:08:24.760 --> 01:08:32.580
+Omar Mansour: Typically. Another one called, UEFI. These are two different, organizations of the partition team.
+
+578
+01:08:32.899 --> 01:08:36.070
+Omar Mansour: What does it contain? It contains information
+
+579
+01:08:36.359 --> 01:08:43.460
+Omar Mansour: About how this physical, single physical device can be organized To look like separate devices.
+
+580
+01:08:44.010 --> 01:09:02.700
+Omar Mansour: So, if I had 200 partitions… sorry, 200 cylinders in my solar device, it is very possible to have a partition table that assigns the first 50 cylinders as partition 0, and then the remaining 150 cylinders as partition 1. So I can partition my device.
+
+581
+01:09:02.710 --> 01:09:04.040
+Omar Mansour: Into two partitions.
+
+582
+01:09:06.050 --> 01:09:13.340
+Omar Mansour: Following the partition table, Now, immediately after that, We're gonna have two partitions.
+
+583
+01:09:16.640 --> 01:09:23.240
+Omar Mansour: Or, sorry, one or more partitions. I can have one partition, 2 partitions, three partitions, or 10 partitions.
+
+584
+01:09:23.710 --> 01:09:34.149
+Omar Mansour: Maybe I can have 200 cylinders, I can divide it to 10 partitions, such that each partition has 20 cylinders, because 20 by 10 is 200, okay?
+
+585
+01:09:34.260 --> 01:09:36.659
+Omar Mansour: That's very possible. You don't see…
+
+586
+01:09:36.859 --> 01:09:41.500
+Omar Mansour: people organizing into 10 partitions. You see, like, maybe 3 or 4 at the moment.
+
+587
+01:09:41.850 --> 01:09:46.529
+Omar Mansour: In all cases, Then, in every partition.
+
+588
+01:09:47.640 --> 01:09:50.619
+Omar Mansour: I can have either a volume or a raw partition.
+
+589
+01:09:50.740 --> 01:09:59.179
+Omar Mansour: A volume, so a partition is always going to be referred to as a volume if that partition is formatted with a file system.
+
+590
+01:10:00.160 --> 01:10:06.310
+Omar Mansour: It's going to be referred to as a raw partition, or sometimes it's called an uncooked partition.
+
+591
+01:10:06.540 --> 01:10:14.829
+Omar Mansour: If it doesn't have, or it's not organized as files and directors. If it's organized as raw blocks.
+
+592
+01:10:15.110 --> 01:10:34.269
+Omar Mansour: like this, then it's called a raw partition. Now there's no files, there are no, directories, and some applications like that. Some applications prefer that approach. For example, heavyweight database systems do not want to deal with files, do not want to deal with directories.
+
+593
+01:10:34.570 --> 01:10:42.059
+Omar Mansour: Heavyweight database systems do not want to have the database scattered in blocks all over the drive. It slows down the performance.
+
+594
+01:10:42.200 --> 01:10:46.479
+Omar Mansour: It doesn't allow the database system to optimize the performance either.
+
+595
+01:10:47.670 --> 01:10:58.640
+Omar Mansour: So database systems actually would like to have a, like, heavyweight database system, not just any database system. Heavyweight database systems would like to work with a raw partition.
+
+596
+01:11:00.350 --> 01:11:01.669
+Omar Mansour: Not only that.
+
+597
+01:11:02.170 --> 01:11:13.990
+Omar Mansour: The memory manager component, which we have been studying for the past few lectures, the memory manager component would like to have a partition of its own used for swap space.
+
+598
+01:11:14.340 --> 01:11:16.069
+Omar Mansour: And I think we all recall.
+
+599
+01:11:16.280 --> 01:11:20.580
+Omar Mansour: The swap space is then partition, typically a row partition.
+
+600
+01:11:20.770 --> 01:11:27.139
+Omar Mansour: Because it makes it a lot faster. And beautifully, in Linux, the page size is 4 kilobytes.
+
+601
+01:11:27.260 --> 01:11:45.669
+Omar Mansour: And the typical block size in a storage device is also 4 kilobytes, so they match very well. So really, we just want to use, or actually, the memory manager would like to be having a raw partition formed of a bunch of blocks, and it can store a page in each one of those blocks.
+
+602
+01:11:45.920 --> 01:11:55.479
+Omar Mansour: Why? Because, again, it doesn't want to have a swap file with blocks scattered all over the place. It wants to have a contiguous set of blocks used as a swap space.
+
+603
+01:11:57.470 --> 01:12:06.450
+Omar Mansour: Everybody else possibly wants to use a volume. A volume is a partition organized into directories and files.
+
+604
+01:12:07.160 --> 01:12:09.130
+Omar Mansour: So what do we have in a volume?
+
+605
+01:12:09.760 --> 01:12:15.799
+Omar Mansour: The first thing we have in a volume, the first thing we hit, so let's say we have a volume.
+
+606
+01:12:16.900 --> 01:12:21.709
+Omar Mansour: Let's say we only have a… to make our example a lot easier, let's say…
+
+607
+01:12:21.930 --> 01:12:29.489
+Omar Mansour: we have a volume, we have one partition, and that partition is a volume. If that single partition is a volume, then this means…
+
+608
+01:12:38.030 --> 01:12:40.949
+Omar Mansour: The first information we have in the volume
+
+609
+01:12:47.570 --> 01:12:50.910
+Omar Mansour: Just say this is the first walk.
+
+610
+01:12:55.180 --> 01:12:58.539
+Omar Mansour: It's going to be called the boot control block.
+
+611
+01:12:59.060 --> 01:13:00.400
+Omar Mansour: And what is it?
+
+612
+01:13:00.550 --> 01:13:05.230
+Omar Mansour: Well, first of all, it contains a boot routine.
+
+613
+01:13:06.260 --> 01:13:09.279
+Omar Mansour: What is that boot routine? It's called a secondary bootloader.
+
+614
+01:13:10.890 --> 01:13:14.160
+Omar Mansour: But this is only… And…
+
+615
+01:13:14.900 --> 01:13:24.390
+Omar Mansour: Volumes, and again, a volume is a formatted partition, a partition formatted with a file system, meaning data is organized in the manner I'm describing right now.
+
+616
+01:13:25.710 --> 01:13:30.659
+Omar Mansour: If the volume… Only if the volume has an operating system.
+
+617
+01:13:35.150 --> 01:13:38.090
+Omar Mansour: Then it means it must have also
+
+618
+01:13:38.930 --> 01:13:42.540
+Omar Mansour: A boot control block, and then it must have a second bootcore.
+
+619
+01:13:42.890 --> 01:13:44.699
+Omar Mansour: Do I lose the gold block.
+
+620
+01:13:50.740 --> 01:13:52.400
+Omar Mansour: Must have a booth order.
+
+621
+01:13:58.430 --> 01:13:59.450
+Omar Mansour: Batman.
+
+622
+01:13:59.890 --> 01:14:00.930
+Omar Mansour: And…
+
+623
+01:14:04.420 --> 01:14:11.590
+Omar Mansour: It also knows that there is a file that contains the operating system somewhere.
+
+624
+01:14:12.030 --> 01:14:17.180
+Omar Mansour: So it knows that there's a file, somewhere.
+
+625
+01:14:30.100 --> 01:14:32.859
+Omar Mansour: Here's a file that contains no printing system currently.
+
+626
+01:14:34.660 --> 01:14:36.340
+Omar Mansour: You're gonna load that file.
+
+627
+01:14:37.460 --> 01:14:42.599
+Omar Mansour: That is what the secondary post order does. It's gonna load that file, and then it's gonna start executing the curl.
+
+628
+01:14:43.350 --> 01:14:44.320
+Omar Mansour: Okay?
+
+629
+01:14:47.560 --> 01:14:50.560
+Omar Mansour: A boot control block is a theoretical name.
+
+630
+01:14:51.520 --> 01:14:55.260
+Omar Mansour: in a UNIX file system, It's called Boot Block.
+
+631
+01:14:56.020 --> 01:14:58.500
+Omar Mansour: And NTFS.
+
+632
+01:14:59.240 --> 01:15:02.049
+Omar Mansour: New technology file system, this is the Windows version.
+
+633
+01:15:02.350 --> 01:15:04.279
+Omar Mansour: It's called Partition Boot Sector.
+
+634
+01:15:05.930 --> 01:15:11.009
+Omar Mansour: In Windows, actually, the part, you know, you would have a partitioned boot sector.
+
+635
+01:15:11.350 --> 01:15:15.360
+Omar Mansour: which is the secondary bootloader, and in Windows, you would have a ternary bootloader.
+
+636
+01:15:16.990 --> 01:15:30.410
+Omar Mansour: Because in Windows, this is in the first sector, and it may not fit, it may not be able to take the size of an entire secondary bootloader, so maybe you then have a ternary bootloader that then loads the operating system.
+
+637
+01:15:31.290 --> 01:15:32.210
+Omar Mansour: Okay.
+
+638
+01:15:32.980 --> 01:15:49.610
+Omar Mansour: What is the next piece of data that we encounter? So the first piece of data is the boot control block. That is only applicable to bootable disks, or bootable partitions, or bootable volumes. A bootable volume is a volume that has a secondary bootloader.
+
+639
+01:15:49.820 --> 01:15:51.730
+Omar Mansour: As well as an operating system.
+
+640
+01:15:52.080 --> 01:16:05.400
+Omar Mansour: Let's say we don't have that. Let's say I plugged in a secondary storage device, an external secondary storage device, that 5TB, 7200 RPM that you bought from Best Buy, I plugged it in.
+
+641
+01:16:05.630 --> 01:16:13.359
+Omar Mansour: My system is not going to be booting from there, possibly. I mean, I can make it, but typically it's not a bootable, partition.
+
+642
+01:16:13.530 --> 01:16:17.889
+Omar Mansour: So instead, I would then encounter the volume control block.
+
+643
+01:16:19.230 --> 01:16:23.980
+Omar Mansour: Or I can have… A boot control block, followed by a volume control block.
+
+644
+01:16:30.220 --> 01:16:32.219
+Omar Mansour: What is the volume control block?
+
+645
+01:16:32.650 --> 01:16:39.520
+Omar Mansour: That's actually not one block, it's a bunch of sectors, a bunch of blocks at the beginning. Many, many, many blocks, actually.
+
+646
+01:16:40.020 --> 01:16:42.289
+Omar Mansour: It contains a lot of information.
+
+647
+01:16:47.810 --> 01:16:49.280
+Omar Mansour: What is that information?
+
+648
+01:16:52.090 --> 01:16:53.910
+Omar Mansour: That information is…
+
+649
+01:16:59.170 --> 01:17:07.030
+Omar Mansour: disk geometry, Followed by… File control blocks.
+
+650
+01:17:07.130 --> 01:17:08.729
+Omar Mansour: Meaning, a bunch of them.
+
+651
+01:17:11.610 --> 01:17:13.270
+Omar Mansour: Many of them, that is.
+
+652
+01:17:24.210 --> 01:17:27.639
+Omar Mansour: And followed by that, we have 3.
+
+653
+01:17:29.550 --> 01:17:31.700
+Omar Mansour: Lock locations.
+
+654
+01:17:34.630 --> 01:17:37.270
+Omar Mansour: Or locations of free blogs.
+
+655
+01:17:38.010 --> 01:17:39.020
+Omar Mansour: Okay.
+
+656
+01:17:40.290 --> 01:17:41.500
+Omar Mansour: Here's the deal.
+
+657
+01:17:42.840 --> 01:17:46.049
+Omar Mansour: The geometry has to be specified
+
+658
+01:17:46.240 --> 01:17:51.389
+Omar Mansour: in the volume control block. The geometry tells you how many cylinders do you have.
+
+659
+01:17:53.520 --> 01:17:56.499
+Omar Mansour: How many tracks do you have within each cylinder?
+
+660
+01:17:58.020 --> 01:18:03.499
+Omar Mansour: And then, how many sectors do you have in each one of those cylinders?
+
+661
+01:18:03.790 --> 01:18:06.020
+Omar Mansour: Because, like I said, the outermost
+
+662
+01:18:06.410 --> 01:18:16.679
+Omar Mansour: The outermost cylinder has a bigger circumference, it's a bigger circle, it has more sectors than the innermost. All of that geometry has to be at the beginning.
+
+663
+01:18:16.940 --> 01:18:22.849
+Omar Mansour: of the volume control block. This is not just a single block, this is a good number of blocks.
+
+664
+01:18:23.830 --> 01:18:24.770
+Omar Mansour: Okay.
+
+665
+01:18:24.900 --> 01:18:40.530
+Omar Mansour: Depending on the file system, I'm actually describing things in a generic manner. Every file system must have that. So that is actually a generic name, a theoretical name, but every file system gives it every different name. In Unix file system, it is called SuperBlock.
+
+666
+01:18:41.670 --> 01:18:47.709
+Omar Mansour: In Windows, new technology file system, it is called Master File Table.
+
+667
+01:18:47.860 --> 01:18:51.210
+Omar Mansour: Different names for very similar things.
+
+668
+01:18:51.590 --> 01:18:52.770
+Omar Mansour: after…
+
+669
+01:18:52.920 --> 01:19:01.610
+Omar Mansour: We have information about the disk geometry. Then we have file control… file control blocks. Not just one block, ALL.
+
+670
+01:19:01.760 --> 01:19:08.100
+Omar Mansour: of the file control blocks, all of the inodes, Every file control block.
+
+671
+01:19:08.490 --> 01:19:13.829
+Omar Mansour: which is also referred to as inode in Linux, has a unique identifier.
+
+672
+01:19:14.540 --> 01:19:16.730
+Omar Mansour: What is that unique identifier just a number?
+
+673
+01:19:17.540 --> 01:19:25.900
+Omar Mansour: They could be organized depending on the file system. This may be an array of objects. Every object is an inode. Could be an array of objects.
+
+674
+01:19:26.760 --> 01:19:29.950
+Omar Mansour: It could be. It doesn't have to be. It could be a list.
+
+675
+01:19:32.250 --> 01:19:34.800
+Omar Mansour: In fact, it's actually a table
+
+676
+01:19:36.580 --> 01:19:45.890
+Omar Mansour: followed by a list, so it's, you know, it's a very different setup. So, okay, no matter what it is, you can have different organizations, different data structures.
+
+677
+01:19:46.050 --> 01:19:50.819
+Omar Mansour: For having a bunch of objects called file control blocks.
+
+678
+01:19:51.780 --> 01:19:54.809
+Omar Mansour: After that, we need to keep track of
+
+679
+01:19:55.200 --> 01:19:57.850
+Omar Mansour: Blocks in my file system that are not being used.
+
+680
+01:19:58.770 --> 01:20:03.880
+Omar Mansour: Why is that? I have 5 terabytes, In my, storage device.
+
+681
+01:20:04.510 --> 01:20:21.410
+Omar Mansour: Not all 5 terabytes are being used. Some files occupy some data blocks, other files occupy other data blocks, but there are lots and lots of data blocks that are not being used. I want to keep track of all the data blocks, all of the free, unused blocks.
+
+682
+01:20:21.730 --> 01:20:27.330
+Omar Mansour: I want to know where they are. I can keep a bitmap, of unused blocks.
+
+683
+01:20:27.500 --> 01:20:32.269
+Omar Mansour: Or, I can actually use pointers. Maybe I can use a linked list.
+
+684
+01:20:32.890 --> 01:20:36.769
+Omar Mansour: To keep track of the unused blocks.
+
+685
+01:20:36.970 --> 01:20:47.720
+Omar Mansour: depending on the file system, they choose whichever method they use. But all file systems have these three components. Followed by that, a very important component
+
+686
+01:20:48.020 --> 01:20:51.029
+Omar Mansour: At the beginning. All of that is at the beginning.
+
+687
+01:20:52.420 --> 01:20:54.100
+Omar Mansour: In a contiguous…
+
+688
+01:20:57.340 --> 01:21:05.049
+Omar Mansour: set of blocks. All of that is contiguous, nothing is scattered at this point. Followed by that, immediately following that, we have…
+
+689
+01:21:05.960 --> 01:21:07.820
+Omar Mansour: A device directory.
+
+690
+01:21:07.950 --> 01:21:14.959
+Omar Mansour: a volume table of contents. In Linux, it's called root de-entry. Root directory entry.
+
+691
+01:21:25.450 --> 01:21:29.950
+Omar Mansour: So for Linux, this is… A very important piece of information.
+
+692
+01:21:31.080 --> 01:21:35.759
+Omar Mansour: root directory entry. For Linux, the root is clearly a very important thing.
+
+693
+01:21:36.430 --> 01:21:39.439
+Omar Mansour: And… It is an erection.
+
+694
+01:21:40.040 --> 01:21:45.739
+Omar Mansour: And you're actually here, It's defined as a table.
+
+695
+01:21:47.180 --> 01:21:50.080
+Omar Mansour: Or a mapping from a file name
+
+696
+01:21:52.150 --> 01:21:54.190
+Omar Mansour: So this is what a directory is.
+
+697
+01:21:55.370 --> 01:21:57.810
+Omar Mansour: That is the first thing we have to hit.
+
+698
+01:21:58.380 --> 01:22:05.149
+Omar Mansour: This is the fourth piece of information we need to have in every file system. We need to have a device directory.
+
+699
+01:22:05.950 --> 01:22:07.590
+Omar Mansour: or a wound.
+
+700
+01:22:07.700 --> 01:22:15.710
+Omar Mansour: directory entry if it is Linux. The same exact thing, just a theoretical versus an actual name. What does it have? It has a file name.
+
+701
+01:22:18.970 --> 01:22:20.420
+Omar Mansour: File ID map.
+
+702
+01:22:23.800 --> 01:22:30.660
+Omar Mansour: Every directory can have a bunch of names, a bunch of nodes. Every node could be a file, or could be another subdirectory.
+
+703
+01:22:32.100 --> 01:22:37.580
+Omar Mansour: And every one of them is described by a file name.
+
+704
+01:22:38.330 --> 01:22:41.169
+Omar Mansour: Because every node in a directory must have a name.
+
+705
+01:22:41.410 --> 01:22:44.379
+Omar Mansour: And then, it needs to have a unique identifier.
+
+706
+01:22:44.700 --> 01:22:46.740
+Omar Mansour: That unique identifier
+
+707
+01:22:50.810 --> 01:22:52.580
+Omar Mansour: Is gonna get you.
+
+708
+01:22:54.450 --> 01:22:58.209
+Omar Mansour: One… of D.
+
+709
+01:22:58.660 --> 01:23:00.850
+Omar Mansour: file control blocks.
+
+710
+01:23:03.630 --> 01:23:04.620
+Omar Mansour: Okay?
+
+711
+01:23:04.860 --> 01:23:06.540
+Omar Mansour: It's a pointer.
+
+712
+01:23:07.330 --> 01:23:09.329
+Omar Mansour: One of the file control blocks.
+
+713
+01:23:09.730 --> 01:23:14.290
+Omar Mansour: And where are the file control blocks? At the beginning of your storage medium.
+
+714
+01:23:14.400 --> 01:23:17.349
+Omar Mansour: The second piece of information in your storage medium.
+
+715
+01:23:18.230 --> 01:23:19.220
+Omar Mansour: Okay?
+
+716
+01:23:21.810 --> 01:23:29.770
+Omar Mansour: The directory merely contains Information, organized as a mapping from a file name.
+
+717
+01:23:30.750 --> 01:23:33.250
+Omar Mansour: And the organization here, as you can see.
+
+718
+01:23:33.600 --> 01:23:42.720
+Omar Mansour: Because you're mapping from a file name into a particular, it could be organized in many different ways. You're mapping from a file name into a particular
+
+719
+01:23:42.850 --> 01:23:49.360
+Omar Mansour: unique ID that then gets you into one of the file control blocks in the FCB area.
+
+720
+01:23:50.470 --> 01:23:53.700
+Omar Mansour: And what is in the file control block? It could be a file.
+
+721
+01:23:54.880 --> 01:24:00.380
+Omar Mansour: And the file is gonna be scattered Across your secondary storage.
+
+722
+01:24:00.520 --> 01:24:03.160
+Omar Mansour: So, everything from this point…
+
+723
+01:24:03.720 --> 01:24:09.479
+Omar Mansour: There's gonna be either a file or a directory that is now scattered into multiple blocks.
+
+724
+01:24:10.000 --> 01:24:13.470
+Omar Mansour: Nothing from this point is guaranteed to be contiguous.
+
+725
+01:24:14.210 --> 01:24:18.210
+Omar Mansour: These pieces of information are going to be contiguous, everything else will not.
+
+726
+01:24:20.710 --> 01:24:21.860
+Omar Mansour: Okay.
+
+727
+01:24:25.710 --> 01:24:30.080
+Omar Mansour: Now, let's revisit Windows briefly, and explain
+
+728
+01:24:30.210 --> 01:24:37.799
+Omar Mansour: what we have in more details. In Windows, in fact, you know what? I'm gonna skip this, because Windows is not really… I'm gonna actually delete this page.
+
+729
+01:24:39.740 --> 01:24:41.119
+Omar Mansour: In the interest of time.
+
+730
+01:24:42.600 --> 01:24:45.059
+Omar Mansour: Windows is not our case study anyways.
+
+731
+01:24:45.880 --> 01:24:50.950
+Omar Mansour: Linux is our case study, so I'm going to try to minimize our discussions of minutes.
+
+732
+01:24:51.430 --> 01:24:55.110
+Omar Mansour: Okay, so… that is the directory. What about the file?
+
+733
+01:24:55.360 --> 01:24:58.740
+Omar Mansour: Again, it abstracts…
+
+734
+01:25:00.680 --> 01:25:08.540
+Omar Mansour: a bunch of physical blocks scattered into a contiguous chunk of bytes. That is what the concept of the file does.
+
+735
+01:25:08.900 --> 01:25:16.230
+Omar Mansour: Underlying storage may be anything. May even be a network storage. Not only that, a file may be even virtual.
+
+736
+01:25:17.220 --> 01:25:20.700
+Omar Mansour: In Assignment 8, we have all created a virtual file.
+
+737
+01:25:22.400 --> 01:25:23.979
+Omar Mansour: What is a virtual file?
+
+738
+01:25:24.080 --> 01:25:28.659
+Omar Mansour: It could be a device, It could be uptight.
+
+739
+01:25:29.230 --> 01:25:31.520
+Omar Mansour: A pipe is considered a virtual file.
+
+740
+01:25:31.850 --> 01:25:34.820
+Omar Mansour: And there are a bunch of virtual file systems.
+
+741
+01:25:34.930 --> 01:25:40.219
+Omar Mansour: Such that every node of those three virtual file systems represents virtual files.
+
+742
+01:25:42.210 --> 01:25:46.570
+Omar Mansour: What are the attributes of a file? Everyone has a unique identifier.
+
+743
+01:25:49.930 --> 01:26:04.009
+Omar Mansour: Some systems also, you know, have attributes that specify the type. Typically, that is not the case, especially in a Unix-like system. We don't care about the type. The extension doesn't matter.
+
+744
+01:26:04.570 --> 01:26:10.379
+Omar Mansour: you can have a file that is an executable with an extension, or no extension at all. I think…
+
+745
+01:26:10.770 --> 01:26:23.609
+Omar Mansour: We have been advising in our labs that we don't give them an extension. In Windows, the extension matters, but Windows is not our case study. Windows, for example, likes to see EXE if the file is executable.
+
+746
+01:26:24.120 --> 01:26:27.100
+Omar Mansour: In a Unix-like system, we know
+
+747
+01:26:27.240 --> 01:26:37.219
+Omar Mansour: the file type, actually, not from the extension, but we know the file type, because there's actually a field that is called the file type. There's a field
+
+748
+01:26:37.420 --> 01:26:43.749
+Omar Mansour: every file control block that specifies the file type. And towards the end of the lecture, I'm gonna…
+
+749
+01:26:43.930 --> 01:26:50.259
+Omar Mansour: show you where the file type is displayed, if I type ls. Has anyone typed the ls-l command?
+
+750
+01:26:51.640 --> 01:26:54.700
+Omar Mansour: Okay, so on the leftmost.
+
+751
+01:26:54.960 --> 01:27:02.039
+Omar Mansour: You're gonna see a field for the file type, which we're gonna talk about towards the end of the lecture. We're going to talk about the file type. But the file type.
+
+752
+01:27:02.690 --> 01:27:12.969
+Omar Mansour: is another piece of information that is part of the file attributes. So all of these are metadata. Metadata is stored in file control blocks.
+
+753
+01:27:13.180 --> 01:27:14.750
+Omar Mansour: Not in the actual…
+
+754
+01:27:14.930 --> 01:27:20.609
+Omar Mansour: Data blocks of the file, but rather in some area that is called a file control block.
+
+755
+01:27:21.590 --> 01:27:25.100
+Omar Mansour: the location. This is the… where the blocks are.
+
+756
+01:27:25.650 --> 01:27:32.349
+Omar Mansour: Again, the blocks of a file may be scattered all over the drive, the storage device, and we need to have pointers
+
+757
+01:27:32.490 --> 01:27:34.109
+Omar Mansour: To each and every block.
+
+758
+01:27:35.120 --> 01:27:40.409
+Omar Mansour: Different organizations, different file systems. Some file systems have a file allocation table at the beginning.
+
+759
+01:27:40.700 --> 01:27:46.809
+Omar Mansour: And that file allocation table has pointers to every data block of a file. Others have them as a linked list, it depends.
+
+760
+01:27:48.440 --> 01:27:52.439
+Omar Mansour: Other pieces, other attributes, which are metadata for the file.
+
+761
+01:27:52.570 --> 01:27:54.550
+Omar Mansour: Would be the size of the file.
+
+762
+01:27:54.760 --> 01:27:58.850
+Omar Mansour: The user identification, who owns it? What access rights does he have?
+
+763
+01:27:59.420 --> 01:28:02.199
+Omar Mansour: date of creation access.
+
+764
+01:28:02.430 --> 01:28:08.709
+Omar Mansour: Maybe last read, or even less modification, which means last time the file was written to.
+
+765
+01:28:09.100 --> 01:28:10.699
+Omar Mansour: And many other variations.
+
+766
+01:28:12.860 --> 01:28:20.290
+Omar Mansour: And of course, as I mentioned earlier, a directory is a mapping that contains a file name, unique file ID,
+
+767
+01:28:20.390 --> 01:28:23.720
+Omar Mansour: And every one of those is an entry and a directory.
+
+768
+01:28:24.060 --> 01:28:27.549
+Omar Mansour: Can have many, many nodes, and every node is an entry like this.
+
+769
+01:28:28.760 --> 01:28:36.050
+Omar Mansour: What are the operations we can do on files? Well, a file almost contains data blocks, and pointers.
+
+770
+01:28:37.260 --> 01:28:43.629
+Omar Mansour: a pointer to the file control block. Actually, when you open a file in a Unix-like system, you have a file object.
+
+771
+01:28:44.850 --> 01:28:49.980
+Omar Mansour: And the file object. So this is not on the hard drive. The file objects are going to be in the memory.
+
+772
+01:28:51.230 --> 01:29:02.719
+Omar Mansour: And there's going to be a file descriptor, and a file object that's in the memory, and every time you open a file in a Unix-like system, you have an object like this. This is for every open file.
+
+773
+01:29:04.230 --> 01:29:12.440
+Omar Mansour: You have a buffering of the data blocks you're going to get into the file object, and then you have, indeed,
+
+774
+01:29:13.370 --> 01:29:21.970
+Omar Mansour: a pointer to the inode, FCB, which tells you where the blocks are on the secondary storage.
+
+775
+01:29:23.680 --> 01:29:25.549
+Omar Mansour: And you have some operations.
+
+776
+01:29:25.970 --> 01:29:30.379
+Omar Mansour: Some operations that allow you to manipulate the file.
+
+777
+01:29:32.470 --> 01:29:38.060
+Omar Mansour: Like, reading through the file, writing to the file, reading from the file, repositioning.
+
+778
+01:29:38.310 --> 01:29:49.210
+Omar Mansour: the file position pointer, and you can truncate, meaning delete some information of the file. You can open the file, typically, either open an existing file.
+
+779
+01:29:49.380 --> 01:29:56.260
+Omar Mansour: for read and write, or you can actually create a file from scratch. Both of them can happen actually using the open system called
+
+780
+01:29:56.850 --> 01:30:06.850
+Omar Mansour: Rarely that you will see a file system with operations for creating, with a separate operation for creating a file. Usually the open operation allows you to create a brand new file.
+
+781
+01:30:07.020 --> 01:30:09.190
+Omar Mansour: Or to open an existing file.
+
+782
+01:30:09.920 --> 01:30:12.000
+Omar Mansour: Depending on the opening mode.
+
+783
+01:30:14.390 --> 01:30:20.669
+Omar Mansour: There's an O underscore create, which many of you have used already in the past, I presume, when we created the shared memory.
+
+784
+01:30:26.420 --> 01:30:27.580
+Omar Mansour: Very good.
+
+785
+01:30:28.050 --> 01:30:32.889
+Omar Mansour: some operations Maybe built from these
+
+786
+01:30:33.660 --> 01:30:37.569
+Omar Mansour: Primitive operation, we can build more complex operations, such as copying.
+
+787
+01:30:37.710 --> 01:30:52.760
+Omar Mansour: We can copy a file from one location or to another by actually creating a brand new file, reading one byte at a time from the source file, writing it to the destination file. So you have to create the destination file, is the first step, read a byte.
+
+788
+01:30:53.270 --> 01:31:12.520
+Omar Mansour: from the source, write it to the newly created destination file, and then do this in a loop, such that you read every byte of the source file, write it to every byte of the destination, and at the end, you have to close them both. So these are primitive operations, can be used to synthesize complex operations, such as copying.
+
+789
+01:31:13.270 --> 01:31:20.409
+Omar Mansour: Now, here's what's important. We have alluded to this before in assignment number 2, but now it's time to revisit this in more details.
+
+790
+01:31:21.020 --> 01:31:25.289
+Omar Mansour: Every time you create a process, Of course.
+
+791
+01:31:25.450 --> 01:31:36.350
+Omar Mansour: a process control block is created. If I have 400 processes, I have 400 process control blocks. And every process control block has a pointer to an open file table.
+
+792
+01:31:36.720 --> 01:31:44.050
+Omar Mansour: And we've alluded to that before, and we said 3 entries of the open file table are pre-created for you. Who remembers what they were?
+
+793
+01:31:46.540 --> 01:31:52.329
+Omar Mansour: Standard in, standard out, and standard error. So the moment…
+
+794
+01:31:52.500 --> 01:31:55.580
+Omar Mansour: The process creates… tries to open.
+
+795
+01:31:55.980 --> 01:32:02.180
+Omar Mansour: a file. It's gonna take index number 3, because indices 01 and 2 are already Pre-created form.
+
+796
+01:32:03.410 --> 01:32:04.520
+Omar Mansour: Very good.
+
+797
+01:32:04.720 --> 01:32:11.269
+Omar Mansour: That was a simplistic view. In fact, the view is slightly more complex. We didn't want to cover your vision at the time.
+
+798
+01:32:11.510 --> 01:32:13.380
+Omar Mansour: Now it's time to talk about this.
+
+799
+01:32:16.250 --> 01:32:18.550
+Omar Mansour: There is not a single open file table.
+
+800
+01:32:18.910 --> 01:32:26.870
+Omar Mansour: For each process. Well, there is. There is a per-process open file table, so that's very true, actually. Every process has
+
+801
+01:32:27.290 --> 01:32:32.179
+Omar Mansour: an open file table, so that's why it's called Per Process Open File Table.
+
+802
+01:32:33.620 --> 01:32:37.610
+Omar Mansour: And then, we have a system-wide open file table.
+
+803
+01:32:38.500 --> 01:32:45.800
+Omar Mansour: For all of the processes together, there's only one single System-wide open file table.
+
+804
+01:32:47.080 --> 01:32:48.389
+Omar Mansour: Now, why's that?
+
+805
+01:32:48.940 --> 01:32:56.639
+Omar Mansour: Because in many cases, A file may be opened by 2 processes, 3 processes, or 10 processes.
+
+806
+01:32:59.460 --> 01:33:01.020
+Omar Mansour: Imagine a socket.
+
+807
+01:33:01.420 --> 01:33:07.199
+Omar Mansour: A socket is gonna be open, because that's how, you know, processes communicate. They can communicate via a socket.
+
+808
+01:33:07.700 --> 01:33:09.720
+Omar Mansour: Okay, so that's very good.
+
+809
+01:33:11.570 --> 01:33:28.039
+Omar Mansour: So, we have a system-wide open file table. Let's say we have a real file, backed by a store by some storage, some secondary storage device. I can open it for reading by 2, 3, or 10 processes. The first process that attempts to open the file
+
+810
+01:33:29.240 --> 01:33:36.470
+Omar Mansour: It's gonna create an entry for it, so the first thing the system looks for is whether the file has been previously opened or not.
+
+811
+01:33:36.960 --> 01:33:47.369
+Omar Mansour: If it has been previously opened, we know it, because we're going to find an entry in the system-wide open file table using the full path of the file. The full path and the file name.
+
+812
+01:33:47.970 --> 01:33:57.129
+Omar Mansour: If it is there already, if it's been opened previously, then we are the second, or the third, or the fourth process to open it. We increment the file open count.
+
+813
+01:33:57.700 --> 01:34:06.360
+Omar Mansour: This means if a file was opened for reading, possibly, or writing, by 10 processes, the file open count should have a value of 10.
+
+814
+01:34:07.690 --> 01:34:13.040
+Omar Mansour: Now, every time a process closes the file, That count decrements.
+
+815
+01:34:13.240 --> 01:34:18.800
+Omar Mansour: Until the final process, meaning When there's a process that decides to close the file.
+
+816
+01:34:18.980 --> 01:34:22.179
+Omar Mansour: And it finds that the count was 1,
+
+817
+01:34:22.370 --> 01:34:32.180
+Omar Mansour: Then the count drops to zero, and then the file is removed. The entry of the file is removed from the system-wide open file table, and the file is really, truly closed at this point.
+
+818
+01:34:33.190 --> 01:34:34.230
+Omar Mansour: Okay.
+
+819
+01:34:35.810 --> 01:34:43.860
+Omar Mansour: This system-wide open file table Contains… doesn't necessarily contain, but rather has a pointer.
+
+820
+01:34:44.080 --> 01:34:54.570
+Omar Mansour: to the file control block. The file control block here is a buffered version, meaning a memory version of the file control block information from the secondary storage.
+
+821
+01:34:57.560 --> 01:35:12.119
+Omar Mansour: But does it contain? It tells the system where the data blocks of the file are, it tells the system who's the owner of the file, it tells the system the access rights, it tells the system the status of the file, meaning who last read it, wrote it, and stuff like that.
+
+822
+01:35:13.090 --> 01:35:19.110
+Omar Mansour: So, the system-wide open file table must have a pointer to the inode.
+
+823
+01:35:21.620 --> 01:35:27.089
+Omar Mansour: Okay, what about the per-process open file table? This is the one that, indeed.
+
+824
+01:35:27.680 --> 01:35:41.680
+Omar Mansour: allows you to open the file for reading, or open the file for writing, because the file may allow you to read or write or execute, but maybe I just opened it for reading. That is the opening, you know, mode that I've used.
+
+825
+01:35:44.450 --> 01:35:46.829
+Omar Mansour: If I eat every process.
+
+826
+01:35:47.150 --> 01:35:57.169
+Omar Mansour: maybe reading from the file, and every time you read, the position pointer increments by the amount of bytes you previously read. If I'm reading the 17th byte.
+
+827
+01:35:57.380 --> 01:36:05.339
+Omar Mansour: If I read 17 bytes already, then the file position pointer is at location 17, assuming zero-based indexing.
+
+828
+01:36:06.150 --> 01:36:11.030
+Omar Mansour: If I ran 20 bytes, then the file position pointer is pointing at 20.
+
+829
+01:36:11.390 --> 01:36:14.139
+Omar Mansour: Because 0 through 19 has existed before.
+
+830
+01:36:14.970 --> 01:36:21.929
+Omar Mansour: If I read… if I'm at location 20, and I read two more, then the file position pointer becomes 22.
+
+831
+01:36:22.760 --> 01:36:25.459
+Omar Mansour: And this is actually unique to every process.
+
+832
+01:36:25.560 --> 01:36:34.050
+Omar Mansour: So one process may be reading at the beginning of the file, another process may be reading in the middle of the file, a third process may be reading from the end of the file.
+
+833
+01:36:34.290 --> 01:36:42.419
+Omar Mansour: This is unique, that's why it is kept in the per-process open file table, and very importantly, now we need to have a pointer
+
+834
+01:36:42.990 --> 01:36:47.269
+Omar Mansour: To the end view of that same exact file in the system-wide open file table.
+
+835
+01:36:47.820 --> 01:36:51.720
+Omar Mansour: So, if we're the first one to open the file, then that entry is created.
+
+836
+01:36:52.230 --> 01:36:55.240
+Omar Mansour: If we are the second or more to open the file.
+
+837
+01:36:55.360 --> 01:37:00.569
+Omar Mansour: Then the file already exists, we would have found it, and we keep a pointer
+
+838
+01:37:00.840 --> 01:37:02.900
+Omar Mansour: To the system-wide open filing.
+
+839
+01:37:04.780 --> 01:37:07.729
+Omar Mansour: So the file object I've been talking about.
+
+840
+01:37:09.580 --> 01:37:14.659
+Omar Mansour: All along is an instance, of the file class.
+
+841
+01:37:14.970 --> 01:37:17.150
+Omar Mansour: Which you have used in assignment number 8.
+
+842
+01:37:17.510 --> 01:37:20.040
+Omar Mansour: And it does have file operations.
+
+843
+01:37:22.160 --> 01:37:23.330
+Omar Mansour: Very good.
+
+844
+01:37:26.840 --> 01:37:34.649
+Omar Mansour: Some systems, like Windows, does not allow multiple processes to open the same exact file for writing.
+
+845
+01:37:36.080 --> 01:37:38.660
+Omar Mansour: Only allows one process to open for writing.
+
+846
+01:37:39.520 --> 01:37:42.260
+Omar Mansour: It allows as many as you want for reading, though.
+
+847
+01:37:43.030 --> 01:37:50.790
+Omar Mansour: Other systems, like… Unix-like systems, like Linux, for example, Actually, it doesn't allow you
+
+848
+01:37:51.170 --> 01:37:55.920
+Omar Mansour: It does allow multiple processes to open the same exact file for writing.
+
+849
+01:37:56.440 --> 01:37:59.320
+Omar Mansour: So clearly now you have to be careful. So really.
+
+850
+01:38:01.030 --> 01:38:03.930
+Omar Mansour: It allows you to do whatever you think you want to do.
+
+851
+01:38:04.240 --> 01:38:08.760
+Omar Mansour: Now, why is it problematic for two processes to open the same exact file for writing?
+
+852
+01:38:09.000 --> 01:38:14.189
+Omar Mansour: One process might be doing a modification, another process is doing a very different modification.
+
+853
+01:38:14.520 --> 01:38:25.269
+Omar Mansour: And then, unless they synchronize, one process would write its mods, the other process didn't know, it's now going to update its modifications, overwriting the first process.
+
+854
+01:38:26.300 --> 01:38:29.569
+Omar Mansour: So really, this means that…
+
+855
+01:38:29.830 --> 01:38:36.149
+Omar Mansour: For systems like Unix, processes have to synchronize how they access the files. They can do it
+
+856
+01:38:37.280 --> 01:38:40.329
+Omar Mansour: using something that is called F-Lock.
+
+857
+01:38:40.610 --> 01:38:54.760
+Omar Mansour: If you wish to access the file for writing, or if you wish to start writing, you better lock the file. You have to provide the file descriptor, which is an integer, the open file table. At this point, now we understand, per process open file table.
+
+858
+01:38:55.340 --> 01:39:00.030
+Omar Mansour: They have to provide the operation. You can actually unlock completely
+
+859
+01:39:00.180 --> 01:39:03.770
+Omar Mansour: Or you can lock shared, or you can lock.
+
+860
+01:39:04.100 --> 01:39:08.619
+Omar Mansour: Exclusive. What is the difference? We can have a shared block or an exclusive block.
+
+861
+01:39:10.000 --> 01:39:16.019
+Omar Mansour: a shared look, means I can have as many readers As we wish to have.
+
+862
+01:39:17.100 --> 01:39:29.919
+Omar Mansour: An exclusive lock means you want to write to the file, and nobody else can access the file. So this is very similar to an RW lock that we discussed earlier in synchronization, like, 5 lectures ago.
+
+863
+01:39:30.340 --> 01:39:35.710
+Omar Mansour: We were talking about… remember the read line? RW, the read-write blocks?
+
+864
+01:39:35.890 --> 01:39:37.550
+Omar Mansour: The reader's a writer's problem.
+
+865
+01:39:37.840 --> 01:39:40.489
+Omar Mansour: Especially for accessing database systems.
+
+866
+01:39:41.280 --> 01:39:55.409
+Omar Mansour: You have a bunch of readers who can access a record, but only one writer exclusively. That's exactly what these logs do. Exclusive log is really for a process to access the file.
+
+867
+01:39:55.730 --> 01:40:04.949
+Omar Mansour: and write to it. This is mandatory in Windows, you don't need to actually lock the file in Windows. The moment you open for writing, you're getting an exclusive lock.
+
+868
+01:40:05.360 --> 01:40:16.740
+Omar Mansour: In Linux, you have to lock it, actually, and not only that, but any other process that wants to access the same file has to look and see whether it's locked or not. Because the F lock is going to fail.
+
+869
+01:40:18.390 --> 01:40:20.670
+Omar Mansour: If you try to lock exclusively.
+
+870
+01:40:20.960 --> 01:40:23.899
+Omar Mansour: and it's been already locked, then F-Lock is gonna fail.
+
+871
+01:40:24.460 --> 01:40:26.610
+Omar Mansour: So this really says that
+
+872
+01:40:26.720 --> 01:40:33.570
+Omar Mansour: The role of Unix, in this case, is advisory, and processes need to synchronize amongst themselves on the files.
+
+873
+01:40:35.420 --> 01:40:37.250
+Omar Mansour: What is a directive structure?
+
+874
+01:40:37.970 --> 01:40:40.669
+Omar Mansour: A directory contains a bunch of nodes.
+
+875
+01:40:41.100 --> 01:40:43.860
+Omar Mansour: Every node is a mapping, as we mentioned.
+
+876
+01:40:44.910 --> 01:40:48.059
+Omar Mansour: And every note may be a file, or another song directly.
+
+877
+01:40:48.180 --> 01:40:55.580
+Omar Mansour: What are the operations? I can search for a file, create a file, delete, list, rename a file, traverse the file system.
+
+878
+01:40:56.440 --> 01:40:57.849
+Omar Mansour: How do we group?
+
+879
+01:40:58.810 --> 01:41:00.889
+Omar Mansour: Directories, how do we organize them?
+
+880
+01:41:01.090 --> 01:41:16.620
+Omar Mansour: We can organize them into a tree. This is not what modern operating systems do, but it's an initial ID. I can organize them into a tree. I can have a root directory, followed by three subdirectories, spell, VIN, and programs, and every one of them can have 3 other subdirectories.
+
+881
+01:41:18.680 --> 01:41:25.209
+Omar Mansour: VIN has 4 subdirectories, and eventually, I may have some leaf nodes of the tree that are files.
+
+882
+01:41:25.950 --> 01:41:28.350
+Omar Mansour: Files. Files. Okay?
+
+883
+01:41:29.510 --> 01:41:30.559
+Omar Mansour: Hi, Ken.
+
+884
+01:41:32.040 --> 01:41:36.570
+Omar Mansour: Specify a directory, or a file.
+
+885
+01:41:37.390 --> 01:41:42.700
+Omar Mansour: using absolute paths, or I can actually use relative paths. How's that?
+
+886
+01:41:43.220 --> 01:41:47.150
+Omar Mansour: A relative path, well, an absolute path, always starts with a backslap.
+
+887
+01:41:47.300 --> 01:41:49.450
+Omar Mansour: This backslash means root.
+
+888
+01:41:49.610 --> 01:41:52.830
+Omar Mansour: That is… the root node.
+
+889
+01:41:53.280 --> 01:41:54.210
+Omar Mansour: Okay?
+
+890
+01:41:57.100 --> 01:41:59.010
+Omar Mansour: That means root node.
+
+891
+01:41:59.340 --> 01:42:04.329
+Omar Mansour: I go to the root node, and from there, I go to spell, and from there, I go to mail.
+
+892
+01:42:04.840 --> 01:42:06.950
+Omar Mansour: And for mail, I go to Prague.
+
+893
+01:42:07.240 --> 01:42:08.219
+Omar Mansour: Right here.
+
+894
+01:42:08.400 --> 01:42:13.370
+Omar Mansour: This particular node is specified right there, using an absolute path.
+
+895
+01:42:13.570 --> 01:42:21.939
+Omar Mansour: Alternatively, I may specify files using a relative path, in which case I wouldn't have this route.
+
+896
+01:42:22.110 --> 01:42:29.760
+Omar Mansour: I wouldn't have this initial backslash. If I remove this initial backslash, then this path is relative to my current direct.
+
+897
+01:42:32.960 --> 01:42:45.829
+Omar Mansour: I can delete a file in a Unix-like system using the remove command. I can create a brand new directory using the makedir. Here's an example that uses a relative directory. If I'm currently in the mail.
+
+898
+01:42:47.250 --> 01:42:50.760
+Omar Mansour: path, and if this is my current directory route.
+
+899
+01:42:51.120 --> 01:42:53.419
+Omar Mansour: And then mail, meaning slash mail.
+
+900
+01:42:53.530 --> 01:42:59.080
+Omar Mansour: That means I'm sitting here. If this is my current directory, then if I create using a relative path.
+
+901
+01:42:59.540 --> 01:43:03.900
+Omar Mansour: if I make a directory called count without a… without the,
+
+902
+01:43:04.550 --> 01:43:12.690
+Omar Mansour: without the root, this means it's inside my current directory, so that means mail, that means I just created a subdirectory called count.
+
+903
+01:43:12.820 --> 01:43:19.029
+Omar Mansour: It's exactly the same as saying slash mail slash cow. This is exactly the same as that.
+
+904
+01:43:19.160 --> 01:43:21.840
+Omar Mansour: I can use relative or absolute path names.
+
+905
+01:43:23.330 --> 01:43:32.150
+Omar Mansour: Okay, now, like I said earlier, modern operating systems do not organize the file system into at 3. Instead.
+
+906
+01:43:32.330 --> 01:43:37.060
+Omar Mansour: Modern systems are organized into acyclic graph directories.
+
+907
+01:43:37.810 --> 01:43:41.819
+Omar Mansour: So let's actually take a… what time is it now? Let's take a 5-minute break.
+
+908
+01:43:42.220 --> 01:43:44.690
+Omar Mansour: We can go to the bathroom or drink some water.
+
+909
+01:43:45.070 --> 01:43:51.869
+Omar Mansour: or hydrate, or do whatever. Right now, it is 7.45, we still have a lot to cover. We reconvene at 7.50.
+
+910
+01:44:18.510 --> 01:44:22.960
+Omar Mansour: Huh?
+
+911
+01:44:45.770 --> 01:44:46.750
+Omar Mansour: Sorry?
+
+912
+01:44:47.520 --> 01:44:51.129
+Omar Mansour: Oh, I didn't upload it? I thought I did upload it. Oh, okay, alright, yeah.
+
+913
+01:54:15.820 --> 01:54:17.739
+Omar Mansour: Alright, let us reconvene.
+
+914
+01:54:24.090 --> 01:54:27.320
+Omar Mansour: For one of your colleague requests, I, actually…
+
+915
+01:54:27.830 --> 01:54:30.679
+Omar Mansour: Realize that I haven't put your, PDF.
+
+916
+01:54:31.270 --> 01:54:35.469
+Omar Mansour: Brightspace? It is now in Brightspace, if you wish to take notes directly in the PDF.
+
+917
+01:54:36.090 --> 01:54:38.630
+Omar Mansour: Alright, let us continue with our discussion.
+
+918
+01:54:39.270 --> 01:54:45.089
+Omar Mansour: Modern systems, modern file systems, Typically use an acyclic graph.
+
+919
+01:54:45.290 --> 01:54:46.580
+Omar Mansour: in a tree.
+
+920
+01:54:47.190 --> 01:54:59.300
+Omar Mansour: Every node has only one parent. Every node, whether that node is a file, whether that node is a directory, you only have one parent. That is the reason why it's a tree. And every parent
+
+921
+01:54:59.600 --> 01:55:01.999
+Omar Mansour: Can have any number of children.
+
+922
+01:55:02.160 --> 01:55:06.919
+Omar Mansour: It is not a binary tree, it is not a tertiary tree, it is not a binary search tree.
+
+923
+01:55:07.040 --> 01:55:16.459
+Omar Mansour: It could be that every node can have 4 children, 3 children, 2 children, or no children at all, such as a leaf node.
+
+924
+01:55:17.420 --> 01:55:19.190
+Omar Mansour: So this is not a binary tree.
+
+925
+01:55:20.550 --> 01:55:31.349
+Omar Mansour: It's not a binary search tree, just a tree, just a generic tree. Now, in a graph, every node, or any node, to be more accurate, may, clearly it may not, but it may.
+
+926
+01:55:31.640 --> 01:55:34.190
+Omar Mansour: Have more than one parent.
+
+927
+01:55:35.410 --> 01:55:38.299
+Omar Mansour: And this gives you a lot of flexibility.
+
+928
+01:55:39.000 --> 01:55:48.699
+Omar Mansour: So, acyclic graphs allow a lot of flexibility, Because now, a pile.
+
+929
+01:55:48.880 --> 01:55:54.389
+Omar Mansour: The same exact file, the same set of scattered data blocks.
+
+930
+01:55:54.700 --> 01:55:57.789
+Omar Mansour: Meaning the same file may exist in two directions.
+
+931
+01:56:00.120 --> 01:56:06.159
+Omar Mansour: And it may exist in two directories in multiple possible ways, which we're going to discuss very soon.
+
+932
+01:56:06.570 --> 01:56:12.460
+Omar Mansour: But let's discuss what is the value of this. Why would you want to have a file existing in two directories?
+
+933
+01:56:13.470 --> 01:56:15.910
+Omar Mansour: many different reasons, containers.
+
+934
+01:56:16.250 --> 01:56:19.790
+Omar Mansour: Are implemented by taking advantage of this feature.
+
+935
+01:56:20.460 --> 01:56:25.020
+Omar Mansour: Most of you, most of you, I presume, have used Python.
+
+936
+01:56:25.700 --> 01:56:27.390
+Omar Mansour: I was used by them before.
+
+937
+01:56:28.040 --> 01:56:30.029
+Omar Mansour: Okay, who has…
+
+938
+01:56:30.280 --> 01:56:38.360
+Omar Mansour: created, like, a special directory for your Python project, a virtual environment? Who created a virtual environment? Okay.
+
+939
+01:56:38.550 --> 01:56:51.379
+Omar Mansour: Now, let me ask you this. The virtual environment, you would have used a certain version of Python, maybe 2 or 3. Maybe you used a certain library, or actually a certain version of a certain library, that's why you create a virtual environment.
+
+940
+01:56:52.670 --> 01:56:56.850
+Omar Mansour: Now, you might then have 1, 2, or 3, or 10 projects.
+
+941
+01:56:57.590 --> 01:57:00.480
+Omar Mansour: Each one of them, using the same exact
+
+942
+01:57:00.710 --> 01:57:05.540
+Omar Mansour: Python version, the same exact version of the same exact set of libraries.
+
+943
+01:57:06.140 --> 01:57:10.389
+Omar Mansour: Does that mean every virtual environment has a separate copy of the libraries?
+
+944
+01:57:10.650 --> 01:57:14.819
+Omar Mansour: The answer is no. Typically, they have…
+
+945
+01:57:15.630 --> 01:57:19.800
+Omar Mansour: They have symbolic links, but they can also have hard links.
+
+946
+01:57:20.100 --> 01:57:24.640
+Omar Mansour: Depending on the setup. That's why… but the bottom idea, the bottom line is.
+
+947
+01:57:25.910 --> 01:57:37.229
+Omar Mansour: The same set of library executables may exist in one virtual environment, and may exist also in a second virtual environment, maybe in 10 virtual environments.
+
+948
+01:57:37.510 --> 01:57:41.429
+Omar Mansour: But we're not going to have multiple copies of the library.
+
+949
+01:57:42.230 --> 01:57:56.110
+Omar Mansour: that you're using. So the library that you're using, might be actually existing in your 5 or 6 projects with your 5 or 6 virtual environments. How this is facilitated using
+
+950
+01:57:56.380 --> 01:57:59.689
+Omar Mansour: This method, of which we have acyclical
+
+951
+01:58:00.070 --> 01:58:05.160
+Omar Mansour: graph directories. And so this gets us to the next point.
+
+952
+01:58:06.170 --> 01:58:11.019
+Omar Mansour: Do we create? Do we implement this using symbolic links?
+
+953
+01:58:11.460 --> 01:58:21.550
+Omar Mansour: or using hard links? Well, I mean, the question might be weird, because we never defined what is a hard link and what is a symbolic link. So the first step we need to do is…
+
+954
+01:58:22.060 --> 01:58:30.689
+Omar Mansour: discuss a hard link. A hard link allows, truly allows, A file to exist.
+
+955
+01:58:31.180 --> 01:58:33.369
+Omar Mansour: in multiple directions.
+
+956
+01:58:33.640 --> 01:58:36.820
+Omar Mansour: So, what is a file? A file is…
+
+957
+01:58:38.000 --> 01:58:45.519
+Omar Mansour: Okay, the iNode is the file control block. The file itself, yes, is described in the file control block.
+
+958
+01:58:46.010 --> 01:58:50.589
+Omar Mansour: And the file control block is… Described using
+
+959
+01:58:50.790 --> 01:58:54.400
+Omar Mansour: a unique identifier used to call the inode number.
+
+960
+01:58:54.630 --> 01:58:56.409
+Omar Mansour: in Unix, or Linux.
+
+961
+01:58:57.400 --> 01:59:04.030
+Omar Mansour: So again, there's an area where we have a bunch of file control blocks, and every file control block
+
+962
+01:59:05.180 --> 01:59:07.590
+Omar Mansour: as… an ID.
+
+963
+01:59:08.700 --> 01:59:09.990
+Omar Mansour: unique ID.
+
+964
+01:59:11.990 --> 01:59:13.790
+Omar Mansour: called an inode.
+
+965
+01:59:14.230 --> 01:59:26.670
+Omar Mansour: number… in Linux, And every file control block is called I don't… analytics.
+
+966
+01:59:27.710 --> 01:59:31.510
+Omar Mansour: Now, a directory… Thus, it's going to be…
+
+967
+01:59:34.780 --> 01:59:48.480
+Omar Mansour: mapping… that contains… so let's say, for example, which direction we have here? Dict slash count, dict, slash count.
+
+968
+01:59:49.860 --> 01:59:54.790
+Omar Mansour: may contain one node, Only one node.
+
+969
+01:59:57.040 --> 02:00:03.150
+Omar Mansour: And let's say we have a file number, you know, with an ID inode number of 1700,
+
+970
+02:00:03.250 --> 02:00:06.950
+Omar Mansour: E33, you know, just, and…
+
+971
+02:00:09.660 --> 02:00:13.329
+Omar Mansour: Then, you know, all the data blocks, locations of data blocks.
+
+972
+02:00:16.000 --> 02:00:24.290
+Omar Mansour: pointers, or locations, of its data blocks, that is the file control block.
+
+973
+02:00:29.610 --> 02:00:30.460
+Omar Mansour: Okay.
+
+974
+02:00:33.860 --> 02:00:43.609
+Omar Mansour: And not only location of data blocks, but a lot of other metadata, you know, a lot of other information about the file, creation dates, owners, stuff like that. So…
+
+975
+02:00:44.690 --> 02:00:47.899
+Omar Mansour: But not the name of the file. The name of the file is typical.
+
+976
+02:00:48.780 --> 02:00:52.139
+Omar Mansour: specified in the directory.
+
+977
+02:00:53.780 --> 02:00:56.830
+Omar Mansour: In here, we don't have a name, because…
+
+978
+02:00:56.960 --> 02:01:00.609
+Omar Mansour: In this directory, it may have name, let's say File1,
+
+979
+02:01:01.680 --> 02:01:10.799
+Omar Mansour: And we're gonna have the inold number of 17,000 P33, and if I go into another directory, such as the root.
+
+980
+02:01:11.020 --> 02:01:11.950
+Omar Mansour: Hell.
+
+981
+02:01:12.230 --> 02:01:13.650
+Omar Mansour: slash wards.
+
+982
+02:01:14.210 --> 02:01:16.280
+Omar Mansour: Not slash word, sorry, slash count.
+
+983
+02:01:17.080 --> 02:01:20.270
+Omar Mansour: Root, spell, slash, count.
+
+984
+02:01:21.360 --> 02:01:26.169
+Omar Mansour: I would see that… A very different file name.
+
+985
+02:01:26.460 --> 02:01:28.289
+Omar Mansour: Like, file 15.
+
+986
+02:01:28.920 --> 02:01:32.299
+Omar Mansour: And I would see the same exact R&O number.
+
+987
+02:01:35.020 --> 02:01:43.149
+Omar Mansour: So the inode number specifies uniquely the file control block, and the file control block is the file. It specifies the file.
+
+988
+02:01:43.560 --> 02:01:55.059
+Omar Mansour: It tells you where the file… what the data blocks of the file are, it tells you who the owner is, it tells you the status, who modified it, who… sorry, what was the last modification time, and stuff like that, so…
+
+989
+02:01:56.040 --> 02:02:02.089
+Omar Mansour: If the identifier is the same, 17,383, then it is the same file.
+
+990
+02:02:02.610 --> 02:02:03.510
+Omar Mansour: Okay?
+
+991
+02:02:03.620 --> 02:02:05.450
+Omar Mansour: It is the same file.
+
+992
+02:02:06.310 --> 02:02:09.070
+Omar Mansour: But it exists in the directory dict.
+
+993
+02:02:09.590 --> 02:02:15.219
+Omar Mansour: It exists in direction root, dict, slash, count.
+
+994
+02:02:16.330 --> 02:02:17.729
+Omar Mansour: And then a name here.
+
+995
+02:02:17.990 --> 02:02:25.540
+Omar Mansour: Brute, dict, slash count. And then, it also exists in root, and then spell, and then slash count.
+
+996
+02:02:25.980 --> 02:02:27.850
+Omar Mansour: Rootspelled, slash.
+
+997
+02:02:28.280 --> 02:02:36.989
+Omar Mansour: So it exists in two directories, it may exist in two very, very different names in the two different directories, okay?
+
+998
+02:02:37.250 --> 02:02:39.589
+Omar Mansour: Very separately. It doesn't have to be the same name at all.
+
+999
+02:02:39.780 --> 02:02:43.799
+Omar Mansour: Now, This is called a hard link.
+
+1000
+02:02:45.390 --> 02:02:47.869
+Omar Mansour: Alright? This is a hard link.
+
+1001
+02:02:52.220 --> 02:02:56.240
+Omar Mansour: Alternatively, I may have… A symbolic link.
+
+1002
+02:02:58.090 --> 02:03:05.039
+Omar Mansour: A symbolic link is a text file, that's exactly what it is, a text file, meaning every byte
+
+1003
+02:03:06.130 --> 02:03:07.709
+Omar Mansour: So it's not a directory.
+
+1004
+02:03:08.110 --> 02:03:10.220
+Omar Mansour: It's not an entry in a directory.
+
+1005
+02:03:10.460 --> 02:03:15.350
+Omar Mansour: We will have a file, that is a text file. Let's say…
+
+1006
+02:03:27.860 --> 02:03:31.610
+Omar Mansour: I'll have a text file, and in that text file, I'm gonna be having a path.
+
+1007
+02:03:31.950 --> 02:03:35.880
+Omar Mansour: What is the path? In fact, let me bring this here so it could be more visible.
+
+1008
+02:03:39.470 --> 02:03:47.490
+Omar Mansour: So 515 would instead be pointing at 9999, just as a number, and this will be
+
+1009
+02:03:49.300 --> 02:03:54.399
+Omar Mansour: Pointing at data blocks, obtaining a path. What is a path?
+
+1010
+02:04:04.490 --> 02:04:07.920
+Omar Mansour: The path is going to be the location of the actual file.
+
+1011
+02:04:08.140 --> 02:04:11.110
+Omar Mansour: which is the first location, which is Dicht.
+
+1012
+02:04:12.340 --> 02:04:13.500
+Omar Mansour: Flash count.
+
+1013
+02:04:16.170 --> 02:04:16.900
+Omar Mansour: Okay?
+
+1014
+02:04:18.020 --> 02:04:22.429
+Omar Mansour: So instead of actually pointing directly at a file, I'm going to be pointing
+
+1015
+02:04:22.990 --> 02:04:30.950
+Omar Mansour: at another… that's what a symbolic link is. It's now going to be pointing at another node that is a file.
+
+1016
+02:04:31.440 --> 02:04:33.389
+Omar Mansour: It's gonna be pointing at a hard link.
+
+1017
+02:04:34.880 --> 02:04:35.780
+Omar Mansour: Okay?
+
+1018
+02:04:36.680 --> 02:04:40.820
+Omar Mansour: These are two different implementations, and they mean two very different things.
+
+1019
+02:04:42.910 --> 02:04:45.920
+Omar Mansour: What do they… what is the difference? Well, the difference is the deletion.
+
+1020
+02:04:46.530 --> 02:04:48.760
+Omar Mansour: The big difference is how you delete.
+
+1021
+02:04:49.290 --> 02:04:58.199
+Omar Mansour: If these are two hard links, Then, the system keeps track Of the fact that
+
+1022
+02:04:58.420 --> 02:05:01.030
+Omar Mansour: The same exact file has two hard links.
+
+1023
+02:05:01.610 --> 02:05:07.499
+Omar Mansour: And the file is never deleted until all of the hard links are deleted.
+
+1024
+02:05:08.190 --> 02:05:15.689
+Omar Mansour: What are the hard links, or how does it keep track of the hard links? Many different ways. So the huge difference is when you delete the file.
+
+1025
+02:05:16.120 --> 02:05:21.509
+Omar Mansour: Or actually, if you move the file, also things would be different.
+
+1026
+02:05:24.040 --> 02:05:29.209
+Omar Mansour: Okay, so… How does deletion work? Well…
+
+1027
+02:05:29.940 --> 02:05:37.679
+Omar Mansour: multiple different approaches to keep track of when the links are deleted. One approach is in the file control block.
+
+1028
+02:05:38.520 --> 02:05:41.320
+Omar Mansour: of the file. There's only one file control block.
+
+1029
+02:05:41.790 --> 02:05:45.759
+Omar Mansour: Uniquely identified, and that unique identifier is in both directions.
+
+1030
+02:05:46.590 --> 02:05:51.949
+Omar Mansour: In the file control block, you can keep track of something that is, like, a reference count.
+
+1031
+02:05:57.250 --> 02:05:58.700
+Omar Mansour: A reference count.
+
+1032
+02:05:58.930 --> 02:06:02.180
+Omar Mansour: Every time you delete one of the hard links.
+
+1033
+02:06:02.610 --> 02:06:08.920
+Omar Mansour: the reference count is decremented. In this particular case, if these two were hardlings, the reference count is 2.
+
+1034
+02:06:09.750 --> 02:06:17.559
+Omar Mansour: And this here, the reference count is 2. Whereas for this particular, file, uniquely identified using
+
+1035
+02:06:18.280 --> 02:06:19.760
+Omar Mansour: the inold number.
+
+1036
+02:06:20.090 --> 02:06:28.929
+Omar Mansour: This file has only one hard link, if this was a hard link, then the reference count is 1. This one would have had a reference count of 1 as well.
+
+1037
+02:06:29.370 --> 02:06:35.720
+Omar Mansour: So if I delete a file with a reference count of 1, The actual file gets deleted.
+
+1038
+02:06:36.070 --> 02:06:41.439
+Omar Mansour: Meaning, the data blocks are destroyed, And when they get destroyed.
+
+1039
+02:06:42.620 --> 02:06:49.030
+Omar Mansour: The data blocks are going to move, Back into this.
+
+1040
+02:06:50.550 --> 02:06:56.620
+Omar Mansour: free unused blocks. This lists Or bitmap of free or unused blocks.
+
+1041
+02:06:58.020 --> 02:07:03.240
+Omar Mansour: So, like I said, in every storage device, you have a number of blocks that are being used for files.
+
+1042
+02:07:03.580 --> 02:07:16.840
+Omar Mansour: A number of blocks are not being used at all. We have to keep track of the blocks that are not being used, so then when you wish to create a new file or expand an existing file, you can give it some blocks from the available unused blocks.
+
+1043
+02:07:16.940 --> 02:07:23.589
+Omar Mansour: Every time you delete a file, its blocks are reclaimed by the list of unused blocks.
+
+1044
+02:07:23.840 --> 02:07:24.770
+Omar Mansour: Okay?
+
+1045
+02:07:25.210 --> 02:07:31.560
+Omar Mansour: And the file is no more. That's if the reference count is 1. What happens if the reference count was more than 1?
+
+1046
+02:07:37.840 --> 02:07:40.090
+Omar Mansour: If the resonance count was more than 1,
+
+1047
+02:07:40.390 --> 02:07:46.770
+Omar Mansour: then really, the file remains. If the reference count was more than one, then we just deleted only the
+
+1048
+02:07:47.160 --> 02:07:49.119
+Omar Mansour: One of the hard links.
+
+1049
+02:07:49.330 --> 02:07:52.399
+Omar Mansour: And the other hard drink remains, and the fire remains.
+
+1050
+02:07:52.750 --> 02:07:53.930
+Omar Mansour: It's that simple.
+
+1051
+02:07:54.580 --> 02:07:56.970
+Omar Mansour: Okay, what happens to deletion?
+
+1052
+02:07:59.090 --> 02:08:00.819
+Omar Mansour: When you have a symbolic league.
+
+1053
+02:08:00.930 --> 02:08:04.809
+Omar Mansour: Well, deleting the symbolic link doesn't touch the file at all.
+
+1054
+02:08:05.810 --> 02:08:19.169
+Omar Mansour: This is a symbolic link here. If this was a symbolic link, and this is a hard link, deleting the symbolic link doesn't affect the reference count. If this is a hard link, and the one on the right is a symbolic link, the reference count is a 1.
+
+1055
+02:08:19.350 --> 02:08:23.720
+Omar Mansour: Deleting the symbolic link doesn't affect the reference count. Deleting the hard link
+
+1056
+02:08:24.170 --> 02:08:30.679
+Omar Mansour: In which case the reference count in this particular example is a 1. Deleting the hard link is going to delete the entire file.
+
+1057
+02:08:31.060 --> 02:08:35.259
+Omar Mansour: So what happens if I delete the hard link and I do not delete the symbolic link?
+
+1058
+02:08:36.300 --> 02:08:50.679
+Omar Mansour: then the symbolic link is dangling, it is pointing at a path that doesn't exist. Just like you go into your web browser, and you type a URL, and you can't access anything at that URL, it's just gonna fail.
+
+1059
+02:08:50.940 --> 02:08:54.579
+Omar Mansour: You just can't access the file, but that's it, nothing beyond that.
+
+1060
+02:08:57.240 --> 02:08:58.300
+Omar Mansour: Okay.
+
+1061
+02:08:58.580 --> 02:09:02.120
+Omar Mansour: Another approach that doesn't use the reference count
+
+1062
+02:09:02.450 --> 02:09:08.309
+Omar Mansour: Just use back pointers, meaning in the file control block, Because every file
+
+1063
+02:09:09.010 --> 02:09:13.879
+Omar Mansour: It's represented by a file control block that points at the data blocks.
+
+1064
+02:09:14.660 --> 02:09:18.420
+Omar Mansour: And contains meta information, meaning the attributes of the file.
+
+1065
+02:09:19.570 --> 02:09:31.119
+Omar Mansour: So this means it is very possible to keep, in the file control block, back pointers. Back pointers to the directory, to the directories that own the file. That's a possibility.
+
+1066
+02:09:32.650 --> 02:09:41.579
+Omar Mansour: But the problem is, what happens if a file exists in 10 directories? Now I'm going to have 10 backpointers. If it exists in 15 directories.
+
+1067
+02:09:41.670 --> 02:09:45.580
+Omar Mansour: Now I have 15 backpointers. So this means the file control block
+
+1068
+02:09:45.580 --> 02:10:03.579
+Omar Mansour: may have 10 back pointers, 5 back pointers, 1 back pointer, or 20 or 30 back pointers, so this means the file control block is going to have variable sizes, not a good approach. Typically, the file control block wants to have a, you know, a size that is not variable, that is just constant.
+
+1069
+02:10:04.280 --> 02:10:09.990
+Omar Mansour: So, another alternative is to keep a linked list Go back one time.
+
+1070
+02:10:11.020 --> 02:10:17.930
+Omar Mansour: That is the third approach, right here. However, the most common approach, the one who's in Linux, is a reference count.
+
+1071
+02:10:18.190 --> 02:10:20.090
+Omar Mansour: Simple, and it works.
+
+1072
+02:10:22.060 --> 02:10:24.530
+Omar Mansour: Okay, now, how do we guarantee
+
+1073
+02:10:24.800 --> 02:10:29.710
+Omar Mansour: that we have an acyclic graph. In this case, we do not have an acyclic graph.
+
+1074
+02:10:30.060 --> 02:10:38.040
+Omar Mansour: Sorry, we do have an acyclic graph, we don't have any cycles. How do we guarantee that we don't have any cycles, or in other words, let's back off one step.
+
+1075
+02:10:40.160 --> 02:10:42.869
+Omar Mansour: Where is a cycle? What is a cycle?
+
+1076
+02:10:43.120 --> 02:10:45.670
+Omar Mansour: It's an acyclic graph, how do we…
+
+1077
+02:10:45.810 --> 02:10:48.320
+Omar Mansour: How do we see if there's a cycle in a graph?
+
+1078
+02:10:48.700 --> 02:10:50.000
+Omar Mansour: Who remembers?
+
+1079
+02:10:52.380 --> 02:10:54.890
+Omar Mansour: Who has taken drafts in a data structure course?
+
+1080
+02:10:56.210 --> 02:10:57.310
+Omar Mansour: Oh, yes.
+
+1081
+02:10:57.660 --> 02:10:58.939
+Omar Mansour: Oh, you would just…
+
+1082
+02:10:59.310 --> 02:11:10.689
+Omar Mansour: keep running, and then have the other one go twice as fast, and to see if they ever reach the same one. Is that what you're referring to? Yeah, but I don't know about twice as fast. I mean, you can just really start from any node.
+
+1083
+02:11:11.290 --> 02:11:14.749
+Omar Mansour: Keep traversing. If you go back to the same node, then that's a cycle.
+
+1084
+02:11:14.930 --> 02:11:18.860
+Omar Mansour: Okay? But you have to traverse the direction of the link.
+
+1085
+02:11:19.380 --> 02:11:20.270
+Omar Mansour: Okay?
+
+1086
+02:11:20.700 --> 02:11:25.449
+Omar Mansour: In direction of the arrow, in direction of the ring, because a graph is a directed graph, okay?
+
+1087
+02:11:25.750 --> 02:11:37.779
+Omar Mansour: All right, so the question is, if I keep following the arrow, and I find my… if I find myself back into the original position, then that's a cycle. Clearly, this is not happening here, because I cannot traverse
+
+1088
+02:11:37.940 --> 02:11:41.450
+Omar Mansour: From this node back, Into here, into that book.
+
+1089
+02:11:43.240 --> 02:11:48.599
+Omar Mansour: Does this look like a cycle? Well, I can go from here to there, from here to there, but I cannot traverse back.
+
+1090
+02:11:48.770 --> 02:11:53.130
+Omar Mansour: So that's… so none of these is a cycle, because this is an acyclic graph.
+
+1091
+02:11:53.510 --> 02:11:56.690
+Omar Mansour: Let's take a look at a graph that has FICOs.
+
+1092
+02:11:59.440 --> 02:12:01.320
+Omar Mansour: Here's a graph of test cycles.
+
+1093
+02:12:01.460 --> 02:12:04.660
+Omar Mansour: I can start at book, that is node 0,
+
+1094
+02:12:04.780 --> 02:12:09.070
+Omar Mansour: I labeled it as node zero to, you know, to make it easier, to make our lives easier.
+
+1095
+02:12:09.990 --> 02:12:17.200
+Omar Mansour: I can go from book, So AVI, and back to book, following the direction of this directed graph.
+
+1096
+02:12:17.420 --> 02:12:27.169
+Omar Mansour: I start from book, I traverse. If one of my traverses… of course I can traverse here, but I can traverse there as well. This gets me nowhere, of the same position. I can traverse.
+
+1097
+02:12:28.360 --> 02:12:31.569
+Omar Mansour: And at some point, if I get back to the original position.
+
+1098
+02:12:31.680 --> 02:12:34.760
+Omar Mansour: The original node on my graph, then that's a cycle.
+
+1099
+02:12:35.740 --> 02:12:46.370
+Omar Mansour: Okay, so that is a general graph, that is not an acyclic graph. So the question is, two questions here, you know, the first question is, how does Linux
+
+1100
+02:12:46.690 --> 02:13:00.749
+Omar Mansour: Linux uses acyclic graphs. Most modern systems use acyclic graphs. How do they guarantee an acyclic graph? They follow one simple rule. They make sure that only files can exist
+
+1101
+02:13:00.960 --> 02:13:04.160
+Omar Mansour: in two directories. Only files can have two parents.
+
+1102
+02:13:04.310 --> 02:13:11.160
+Omar Mansour: But directories cannot have two parents. Now, why does that guarantee those cycles? Because a file
+
+1103
+02:13:11.910 --> 02:13:13.570
+Omar Mansour: Is a leaf node.
+
+1104
+02:13:13.900 --> 02:13:19.870
+Omar Mansour: If it exists in more than one directory, that's fine, because you cannot keep traversing back
+
+1105
+02:13:20.050 --> 02:13:26.810
+Omar Mansour: into a directory. If you traversed all the way to a file, that's it. You cannot traverse back because of the direction of the arrow.
+
+1106
+02:13:29.440 --> 02:13:34.960
+Omar Mansour: But if you do this with a directory, It is very possible.
+
+1107
+02:13:35.450 --> 02:13:45.229
+Omar Mansour: Because the direction of the arrow is from a directory to a file, or from a directory to a directory. That's the direction of the arrow. You will never have an arrow going from a file back to a directory.
+
+1108
+02:13:45.510 --> 02:13:56.369
+Omar Mansour: Because the file, the directory cannot be inside a file. A file can be inside a directory, a directory is not inside a file. That's why the arrow has to be from the directory to the file.
+
+1109
+02:13:57.630 --> 02:14:03.260
+Omar Mansour: Okay, so… this means… If I have a directory inside a directory.
+
+1110
+02:14:03.470 --> 02:14:13.910
+Omar Mansour: I can have an arrow this way, and if I have book inside AVI, I can have an arrow the other way, so that can create a cycle. So avoiding directories inside other directories
+
+1111
+02:14:14.870 --> 02:14:17.049
+Omar Mansour: Completely avoids cycles.
+
+1112
+02:14:17.800 --> 02:14:23.750
+Omar Mansour: You will never be able to create, you know, to have a directory existing in two locations.
+
+1113
+02:14:23.810 --> 02:14:38.390
+Omar Mansour: A directory only exists in one location. You can have it exist in two locations using symbolic links, but absolutely, absolutely not hard links. And symbolic links do not affect us when we're deleting a particular node.
+
+1114
+02:14:39.110 --> 02:14:48.099
+Omar Mansour: So that answers the first question, is how do you do it in Linux? Is there any other way of doing it? Yes. Some systems may be able, theoretically, to say, okay.
+
+1115
+02:14:48.320 --> 02:15:00.239
+Omar Mansour: whenever we see that there is a cycle… well, before we do that, what is the problem? Well, some systems can avoid cycles by saying, if you try to create a directory, and we see that it's going to cause a cycle, we're going to prevent that from happening.
+
+1116
+02:15:00.550 --> 02:15:01.880
+Omar Mansour: That's very possible.
+
+1117
+02:15:02.110 --> 02:15:13.429
+Omar Mansour: But it's not… it's really processing… too much processing, and it's not a good approach. That's why it is not used. But what is the problem with having a cycle? Here's the problem with having… with having a cycle.
+
+1118
+02:15:13.750 --> 02:15:20.120
+Omar Mansour: Look at these two nodes on the file system, node 0 and node 1. What is so problematic about this?
+
+1119
+02:15:22.040 --> 02:15:26.119
+Omar Mansour: Well, if I delete the hard link from AVI to Book.
+
+1120
+02:15:26.780 --> 02:15:32.920
+Omar Mansour: Meaning, I remove, I delete book from AVI. I delete slash AVI slash book.
+
+1121
+02:15:33.700 --> 02:15:40.019
+Omar Mansour: Okay? So, that's the first thing is, I delete slash AVI slash book.
+
+1122
+02:15:40.230 --> 02:15:42.560
+Omar Mansour: This link, this hard link is deleted.
+
+1123
+02:15:43.890 --> 02:15:46.710
+Omar Mansour: And then I delete another hard link.
+
+1124
+02:15:46.880 --> 02:15:52.810
+Omar Mansour: That is this one. So I'm gonna delete slash gym slash book slash AVI.
+
+1125
+02:15:53.650 --> 02:16:06.290
+Omar Mansour: slash dream, slash book, slash A. I delete this hardling. This means, if I deleted this, and I deleted that, this means this node 0 and node 1 can both access each other. These are hard links.
+
+1126
+02:16:06.450 --> 02:16:13.200
+Omar Mansour: They both have a reference count that initially was 2. Once I deleted the other links, they both have a reference count of 1.
+
+1127
+02:16:14.140 --> 02:16:16.960
+Omar Mansour: Because they have a reference count of 1, they both exist.
+
+1128
+02:16:18.380 --> 02:16:22.579
+Omar Mansour: And they're not accessible. So they exist, but they're not accessible.
+
+1129
+02:16:23.060 --> 02:16:35.990
+Omar Mansour: Book can be accessed from AVI, and AVI can be accessed from book, that's a cycle, and this link to book is deleted, that link to AVI is deleted, so they're not accessible at all by other user mode applications.
+
+1130
+02:16:37.250 --> 02:16:45.169
+Omar Mansour: It's gonna be consuming a lot of space in your secondary storage device, And it will linger forever.
+
+1131
+02:16:45.309 --> 02:16:59.370
+Omar Mansour: Because no application can delete them, the system cannot delete them, and they may linger forever, unless, unless you run a garbage collector that looks at every entry in the FCBs.
+
+1132
+02:16:59.480 --> 02:17:05.819
+Omar Mansour: And tries to see if it contains a cycle, whether it's accessible or not, whether the reference count is 1,
+
+1133
+02:17:07.610 --> 02:17:18.499
+Omar Mansour: and whether it contains a cycle or not, but that's really time-consuming. You have to go through the entire file system, every node, and test and see if there is a cycle pertaining to that node.
+
+1134
+02:17:18.700 --> 02:17:21.200
+Omar Mansour: That's why this approach is not used.
+
+1135
+02:17:21.680 --> 02:17:25.260
+Omar Mansour: That's why acyclic graphs are the only way
+
+1136
+02:17:25.370 --> 02:17:35.759
+Omar Mansour: And Linux implements acyclic graphs by making sure that only files can exist in two directories, but directories cannot have two hardlinks into two other directories.
+
+1137
+02:17:37.959 --> 02:17:39.010
+Omar Mansour: Okay.
+
+1138
+02:17:39.650 --> 02:17:46.100
+Omar Mansour: Now, I wish to talk about a layered file system implementation. How are file system systems implemented?
+
+1139
+02:17:46.240 --> 02:17:47.660
+Omar Mansour: This is where
+
+1140
+02:17:47.889 --> 02:18:01.440
+Omar Mansour: A hierarchical architecture is very, very useful. A hierarchical approach is something we have studied early on in this course. We've studied hierarchical approach when we talked about architectures.
+
+1141
+02:18:01.660 --> 02:18:05.459
+Omar Mansour: Of operating systems, and we talked about the pros and the cons.
+
+1142
+02:18:05.650 --> 02:18:12.820
+Omar Mansour: The pros are easier to debug, easier to implement, the cons are Efficiency.
+
+1143
+02:18:13.020 --> 02:18:24.070
+Omar Mansour: Every time you do a call, it has to traverse doing one system call, another nested system call, a nested system call, another nested call to the device driver, and finally, you get your data.
+
+1144
+02:18:24.170 --> 02:18:25.480
+Omar Mansour: But that's okay.
+
+1145
+02:18:26.410 --> 02:18:33.599
+Omar Mansour: We only have 3 layers of the file system, and then a device driver. It's only 4 layers. It's slightly inefficient, but of tremendous value.
+
+1146
+02:18:33.820 --> 02:18:37.389
+Omar Mansour: Flexibility, because you can actually
+
+1147
+02:18:37.690 --> 02:18:39.990
+Omar Mansour: Mix and match the different layers.
+
+1148
+02:18:40.030 --> 02:18:47.770
+Omar Mansour: the device driver can be used with 10 different file systems. I can take the same device, the same,
+
+1149
+02:18:47.780 --> 02:19:04.530
+Omar Mansour: you know, USB, storage device, and have it use an NT file system, new technology, an NTFS. I can have it use a Unix file system, X3, X4, any file system can work with any device driver.
+
+1150
+02:19:05.650 --> 02:19:10.530
+Omar Mansour: So, flexibility, ease of implementation, ease of demand.
+
+1151
+02:19:12.330 --> 02:19:24.020
+Omar Mansour: What are those layers? Well, the first layer is called the basic… well, the first layer, of course, is the device driver, and we've talked about that before. The device driver contains a queue of requests. Every request
+
+1152
+02:19:24.170 --> 02:19:30.260
+Omar Mansour: Contains a three-dimensional address, And it contains the type, whether you want to read or write.
+
+1153
+02:19:30.920 --> 02:19:32.260
+Omar Mansour: which drive?
+
+1154
+02:19:32.490 --> 02:19:38.449
+Omar Mansour: cylinder, track, and sector, and then a memory location. We've already emphasized that, we talked about that before.
+
+1155
+02:19:38.680 --> 02:19:52.370
+Omar Mansour: That is what the device driver accepts. It keeps a queue of requests, it handles requests using a scheduler, and then eventually a request is fulfilled. How does the request get fulfilled? Then, the device driver has to control
+
+1156
+02:19:52.850 --> 02:20:02.850
+Omar Mansour: a piece of hardware that's called a device controller. It does it by providing commands. This piece of hardware appears as a memory location, where you have a command register.
+
+1157
+02:20:03.570 --> 02:20:07.440
+Omar Mansour: So you take a command, and you write it into the device control.
+
+1158
+02:20:07.770 --> 02:20:17.829
+Omar Mansour: And then you read the status, this is the device driver, reads the status to make sure the transfer has been completed, and when the transfer is completed, it interrupts the curl.
+
+1159
+02:20:19.910 --> 02:20:28.100
+Omar Mansour: So the next layer is the basic file system. This layer is unaware And that's the whole idea.
+
+1160
+02:20:28.230 --> 02:20:33.139
+Omar Mansour: of layering. It's unaware of other things. It's unaware of files.
+
+1161
+02:20:33.450 --> 02:20:41.239
+Omar Mansour: unaware of files, unaware of directories. To the basic file system, He's then going to…
+
+1162
+02:20:44.960 --> 02:20:52.670
+Omar Mansour: Take a device, that is organized, Into tracks, one, two cylinders.
+
+1163
+02:20:56.200 --> 02:20:58.510
+Omar Mansour: track and sector.
+
+1164
+02:20:59.540 --> 02:21:05.939
+Omar Mansour: And it's gonna abstract it to the layer above it. It's gonna make that device look like a bunch of physical blocks.
+
+1165
+02:21:06.710 --> 02:21:08.259
+Omar Mansour: That are linear.
+
+1166
+02:21:09.110 --> 02:21:13.500
+Omar Mansour: Linear… physical blocks.
+
+1167
+02:21:14.330 --> 02:21:16.910
+Omar Mansour: Linear, meaning they have linear accuracy.
+
+1168
+02:21:17.180 --> 02:21:20.649
+Omar Mansour: You go from block zero, Lock one.
+
+1169
+02:21:21.470 --> 02:21:25.400
+Omar Mansour: Block 2, 15.
+
+1170
+02:21:27.350 --> 02:21:31.709
+Omar Mansour: 27… And then 28.
+
+1171
+02:21:33.570 --> 02:21:42.199
+Omar Mansour: Not only that, It's gonna actually mark defective blocks, like that one here, and it's gonna skip them.
+
+1172
+02:21:42.350 --> 02:21:43.780
+Omar Mansour: And it doesn't use them.
+
+1173
+02:21:44.650 --> 02:21:45.560
+Omar Mansour: Okay?
+
+1174
+02:21:46.480 --> 02:21:55.889
+Omar Mansour: Not only that, But it also… You're gonna be allocating memory, Where it buffers or caches
+
+1175
+02:21:56.730 --> 02:22:01.369
+Omar Mansour: The most frequently used blocks, meaning if there's a block like block 28,
+
+1176
+02:22:02.220 --> 02:22:06.240
+Omar Mansour: That's being used repeatedly. It's being read repeatedly.
+
+1177
+02:22:06.650 --> 02:22:13.740
+Omar Mansour: from the actual physical device. Maybe this layer of the file system the file system…
+
+1178
+02:22:13.840 --> 02:22:21.980
+Omar Mansour: Routines, all of the file system routines are located in the kernel, they are in the main memory, they are executing from the main memory.
+
+1179
+02:22:22.650 --> 02:22:36.699
+Omar Mansour: They're not. The file system routines are never, ever, ever, ever in the storage device. All the operations are in the kernel, they are part of Linux, they're not in the storage device itself. The storage device doesn't have any routines or subroutines, it doesn't have any operations.
+
+1180
+02:22:36.900 --> 02:22:45.599
+Omar Mansour: the storage device, absolutely doesn't have any operation. These operations are inside the kernel, their subroutines inside
+
+1181
+02:22:46.720 --> 02:22:53.140
+Omar Mansour: The basic file system, part of the kernel, which is part of the file system… part of the file system, which is part of the kernel.
+
+1182
+02:22:54.170 --> 02:23:02.029
+Omar Mansour: Alright, so… It's going to be creating some memory, dynamically, to cache the most frequently used blocks.
+
+1183
+02:23:02.350 --> 02:23:06.320
+Omar Mansour: Marking the band defective blocks and skipping over them.
+
+1184
+02:23:06.440 --> 02:23:15.760
+Omar Mansour: Macking a three-dimensional address into, or mapping or abstracting a three-dimensional address into a linear Set of physical blocks.
+
+1185
+02:23:16.070 --> 02:23:17.130
+Omar Mansour: And…
+
+1186
+02:23:17.510 --> 02:23:34.579
+Omar Mansour: Not only that's going to be caching, it's also going to be allocated memory, so every time you wish to read a particular physical block, that would be the command given to the basic file system, that is the service it provides, it then allocates the memory, reads it from the secondary storage, and keeps it in that memory.
+
+1187
+02:23:36.830 --> 02:23:40.610
+Omar Mansour: The next layer is aware of files.
+
+1188
+02:23:41.240 --> 02:23:44.920
+Omar Mansour: That is the file organization module. It's aware of files.
+
+1189
+02:23:46.140 --> 02:23:49.850
+Omar Mansour: So it knows about file control blocks.
+
+1190
+02:23:50.650 --> 02:23:59.860
+Omar Mansour: And its job is to abstract a file. Let's say we have a file here that contains blocks file 1, for lack of a better name.
+
+1191
+02:24:06.130 --> 02:24:10.670
+Omar Mansour: This area contains blocks 0, 1, and 2, and 3. Four blocks.
+
+1192
+02:24:11.650 --> 02:24:17.910
+Omar Mansour: Now… The file is abstracted as a continuous chunk of data.
+
+1193
+02:24:18.170 --> 02:24:22.390
+Omar Mansour: Typically, a block is 4 kilobytes, so we're talking about 16 kilobytes.
+
+1194
+02:24:26.240 --> 02:24:29.980
+Omar Mansour: And it's aware of files, it's aware…
+
+1195
+02:24:31.890 --> 02:24:42.070
+Omar Mansour: of the area of the hard drive that contains the file control blocks. It knows how to read that area, the storage device that contains the file control blocks, and from there, it can map
+
+1196
+02:24:42.970 --> 02:24:49.940
+Omar Mansour: a logical… Block number into a physical block number.
+
+1197
+02:24:51.340 --> 02:24:53.219
+Omar Mansour: So the file appears.
+
+1198
+02:24:53.620 --> 02:25:02.850
+Omar Mansour: to the layer above it, as if it's a contiguous set of blocks. In fact, in reality, it is a scattered set of blocks that are not even monotonic.
+
+1199
+02:25:04.390 --> 02:25:12.729
+Omar Mansour: The layer above that is actually the logical file system. This one is aware This one is aware.
+
+1200
+02:25:14.290 --> 02:25:15.610
+Omar Mansour: of the referees.
+
+1201
+02:25:16.160 --> 02:25:20.239
+Omar Mansour: It can start at the root directory, There it can traverse.
+
+1202
+02:25:20.450 --> 02:25:25.309
+Omar Mansour: And at some point, What did you say? File 1?
+
+1203
+02:25:26.120 --> 02:25:28.459
+Omar Mansour: At some point, it's gonna be passing.
+
+1204
+02:25:30.080 --> 02:25:34.890
+Omar Mansour: an innode number into the layer underneath it. It knows how to delete files.
+
+1205
+02:25:35.070 --> 02:25:37.200
+Omar Mansour: From a directory, and all of those things.
+
+1206
+02:25:39.930 --> 02:25:45.790
+Omar Mansour: It implements all the file operations, it can delete a file, add a file.
+
+1207
+02:25:46.100 --> 02:25:48.580
+Omar Mansour: It's gonna add a file by requesting
+
+1208
+02:25:48.690 --> 02:25:54.620
+Omar Mansour: the creation of a file from the module underneath it. It's going to delete a file by requesting a deletion.
+
+1209
+02:25:55.180 --> 02:25:57.489
+Omar Mansour: We're gonna have to pass the IRA number.
+
+1210
+02:25:58.040 --> 02:26:00.839
+Omar Mansour: Into the layer that is aware of the file.
+
+1211
+02:26:02.980 --> 02:26:09.180
+Omar Mansour: And above all of that, then we have the system call interface, where application programs can actually
+
+1212
+02:26:09.280 --> 02:26:17.700
+Omar Mansour: Open a file for creation, or open a file to read it, or open a file to write it, write it, and then you can send the commands.
+
+1213
+02:26:17.860 --> 02:26:25.530
+Omar Mansour: the services, the read or write or I.O. control, any of these operations can be sent into the logical file system.
+
+1214
+02:26:27.030 --> 02:26:30.659
+Omar Mansour: Layering reduces complexity and makes debugging easier.
+
+1215
+02:26:31.120 --> 02:26:33.509
+Omar Mansour: Lots of systems use this approach.
+
+1216
+02:26:35.880 --> 02:26:45.159
+Omar Mansour: Now, some of the file systems are not really general purpose. They do not have a storage device associated. Many file systems do not have any storage devices.
+
+1217
+02:26:45.310 --> 02:26:49.130
+Omar Mansour: Some of them are called the proc file system and the dev file system.
+
+1218
+02:26:49.820 --> 02:26:53.060
+Omar Mansour: If you actually… lists.
+
+1219
+02:26:53.240 --> 02:26:56.540
+Omar Mansour: the nodes in the profiles. If you type ls.
+
+1220
+02:26:57.180 --> 02:27:04.270
+Omar Mansour: slash product, you're gonna see that it has a bunch of numbers, a bunch of nodes, a bunch of subdirectories, every subdirectory is a number.
+
+1221
+02:27:04.700 --> 02:27:06.890
+Omar Mansour: Has anyone tried that before?
+
+1222
+02:27:08.570 --> 02:27:10.070
+Omar Mansour: What are those numbers?
+
+1223
+02:27:11.580 --> 02:27:13.910
+Omar Mansour: Those numbers are process IDs.
+
+1224
+02:27:14.640 --> 02:27:18.570
+Omar Mansour: The profile system Contains a bunch of nodes.
+
+1225
+02:27:19.160 --> 02:27:20.619
+Omar Mansour: virtual files.
+
+1226
+02:27:20.840 --> 02:27:30.990
+Omar Mansour: This is a virtual file system. The DEM is a virtual file system. It is not a general-purpose file system containing or attached to a storage device.
+
+1227
+02:27:31.740 --> 02:27:34.299
+Omar Mansour: A prop file system is a virtual file system.
+
+1228
+02:27:35.070 --> 02:27:37.220
+Omar Mansour: There's no storage device associated.
+
+1229
+02:27:37.770 --> 02:27:45.429
+Omar Mansour: Every node is not a file, every leaf node is not a file, every leaf node is a virtual file.
+
+1230
+02:27:45.840 --> 02:27:47.439
+Omar Mansour: You'll try to read it.
+
+1231
+02:27:47.960 --> 02:27:54.290
+Omar Mansour: And you can read it. You can get information, except that the information doesn't come from a storage device. The information
+
+1232
+02:27:55.120 --> 02:27:58.370
+Omar Mansour: It's provided from data structures inside the curve.
+
+1233
+02:27:58.670 --> 02:28:09.489
+Omar Mansour: And we have done that before. We have done something similar. We have created a node on the dev file system, which is a virtual file system. That was Lab 8. That's what we did in Lab 8.
+
+1234
+02:28:09.770 --> 02:28:13.010
+Omar Mansour: And we all implemented the read.
+
+1235
+02:28:13.660 --> 02:28:14.810
+Omar Mansour: operation.
+
+1236
+02:28:15.210 --> 02:28:19.979
+Omar Mansour: And the read operation did not get its information from any storage device.
+
+1237
+02:28:20.750 --> 02:28:22.600
+Omar Mansour: Who implemented the read operation?
+
+1238
+02:28:26.040 --> 02:28:28.190
+Omar Mansour: In Assignment 8.
+
+1239
+02:28:28.650 --> 02:28:30.130
+Omar Mansour: I hope you all did.
+
+1240
+02:28:31.560 --> 02:28:34.570
+Omar Mansour: Because you all submitted the assignment. Yes.
+
+1241
+02:28:34.680 --> 02:28:38.689
+Omar Mansour: You implemented the realm. Okay, what operation did we implement at SR and 8?
+
+1242
+02:28:40.440 --> 02:28:42.820
+Omar Mansour: If we implemented an open operation.
+
+1243
+02:28:43.440 --> 02:28:46.780
+Omar Mansour: We implemented a read operation and a release, I think.
+
+1244
+02:28:47.190 --> 02:28:49.199
+Omar Mansour: What did the read operation return?
+
+1245
+02:28:49.440 --> 02:28:50.610
+Omar Mansour: Who remembers?
+
+1246
+02:28:52.270 --> 02:28:54.639
+Omar Mansour: Did it actually open a storage device?
+
+1247
+02:28:54.770 --> 02:29:00.779
+Omar Mansour: Did you get information from a storage device? No, it didn't. What did we return? We returned the process ID, followed by some text.
+
+1248
+02:29:02.280 --> 02:29:07.709
+Omar Mansour: So, indeed, We did not… were not attached to a storage device.
+
+1249
+02:29:08.280 --> 02:29:09.850
+Omar Mansour: This was…
+
+1250
+02:29:09.980 --> 02:29:18.529
+Omar Mansour: a virtual file in a virtual file system called the dev file system. The proc file system works the same way. Every node
+
+1251
+02:29:19.480 --> 02:29:26.899
+Omar Mansour: Every leaf node is a virtual file. It gets you information about a process, some information about the process, okay?
+
+1252
+02:29:29.250 --> 02:29:30.730
+Omar Mansour: Okay, very good.
+
+1253
+02:29:37.000 --> 02:29:41.880
+Omar Mansour: Based on that approach, You're gonna actually…
+
+1254
+02:29:42.960 --> 02:29:44.449
+Omar Mansour: At the end of the day.
+
+1255
+02:29:45.390 --> 02:29:49.189
+Omar Mansour: Application programs or user mode programs wish to see
+
+1256
+02:29:49.650 --> 02:29:55.370
+Omar Mansour: A directory structure, starting from the root, and we can do something called mounting.
+
+1257
+02:29:55.950 --> 02:29:58.429
+Omar Mansour: So really, typically, when you start the system.
+
+1258
+02:29:58.720 --> 02:30:03.689
+Omar Mansour: There's something that's called a root file system, And everything else gets mounted.
+
+1259
+02:30:04.510 --> 02:30:05.690
+Omar Mansour: After that point.
+
+1260
+02:30:06.120 --> 02:30:12.149
+Omar Mansour: The Linux kernel starts, and it must have a root file system that must have at least,
+
+1261
+02:30:12.710 --> 02:30:14.260
+Omar Mansour: A couple of files.
+
+1262
+02:30:16.130 --> 02:30:23.659
+Omar Mansour: It needs to have, the init process, because the init process is the mother of all processes. The init process needs to be at the root.
+
+1263
+02:30:24.160 --> 02:30:28.520
+Omar Mansour: Because the kernel, when it builds up, it has to start the init process.
+
+1264
+02:30:29.510 --> 02:30:32.009
+Omar Mansour: So there has to be a net process in the root.
+
+1265
+02:30:32.140 --> 02:30:37.470
+Omar Mansour: And then we need to have a couple of other virtual, file systems, and that's it.
+
+1266
+02:30:37.890 --> 02:30:44.720
+Omar Mansour: Everything else has to be mounted. Your entire storage devices has to be mounted, possibly here, possibly there.
+
+1267
+02:30:45.060 --> 02:30:49.710
+Omar Mansour: And you might have other storage devices that get mounted. How does that happen?
+
+1268
+02:30:53.620 --> 02:30:55.519
+Omar Mansour: How does that happen? Well…
+
+1269
+02:30:58.220 --> 02:31:10.079
+Omar Mansour: Look at this example. If this is how my file system, this is, let's say, my hard drive, and let's say this is something I just plugged in, a flash disk that I just plugged in.
+
+1270
+02:31:11.010 --> 02:31:13.260
+Omar Mansour: And this is an AUD in my hard drive.
+
+1271
+02:31:13.930 --> 02:31:18.299
+Omar Mansour: which has been mounted when I started and booted up the system, when I booted up Linux.
+
+1272
+02:31:18.640 --> 02:31:22.200
+Omar Mansour: Then it is possible, at some point in the future, that…
+
+1273
+02:31:22.930 --> 02:31:25.620
+Omar Mansour: When I plug in a USB,
+
+1274
+02:31:25.750 --> 02:31:29.159
+Omar Mansour: storage device, like a USB flash disk or what have you.
+
+1275
+02:31:29.490 --> 02:31:32.219
+Omar Mansour: It's probably gonna appear in the dev directory.
+
+1276
+02:31:35.620 --> 02:31:36.700
+Omar Mansour: Because…
+
+1277
+02:31:37.210 --> 02:31:43.150
+Omar Mansour: there was… there will be a process in USB that's called enumeration. Every time you plug in a new device.
+
+1278
+02:31:43.290 --> 02:31:45.370
+Omar Mansour: A driver will be found for it.
+
+1279
+02:31:45.870 --> 02:31:48.100
+Omar Mansour: There will be enumeration, and it's gonna appear here.
+
+1280
+02:31:50.620 --> 02:31:57.399
+Omar Mansour: So, you can mount this storage device manually, And for demonstration purposes.
+
+1281
+02:31:57.590 --> 02:32:00.489
+Omar Mansour: We can actually mount it anywhere we want.
+
+1282
+02:32:00.850 --> 02:32:04.340
+Omar Mansour: I think analytics… When you do this.
+
+1283
+02:32:04.870 --> 02:32:08.309
+Omar Mansour: It's probably gonna be mounted, automatically.
+
+1284
+02:32:08.780 --> 02:32:11.380
+Omar Mansour: in the media directory, I think in Apple.
+
+1285
+02:32:11.590 --> 02:32:18.449
+Omar Mansour: Where do the amount of an apple automatically? I think things happen automatically under volumes, that's file system name.
+
+1286
+02:32:21.310 --> 02:32:28.310
+Omar Mansour: That is what you have typically in an Apple and OS X system. Linux, it's under medium. But that's fine.
+
+1287
+02:32:29.390 --> 02:32:33.129
+Omar Mansour: Let's say I'm actually gonna do something else, manually.
+
+1288
+02:32:34.420 --> 02:32:40.120
+Omar Mansour: I'm actually going to be able to mount this second restorative device right at this node.
+
+1289
+02:32:40.350 --> 02:32:47.209
+Omar Mansour: Then I'm going to obscure what used to be there in my actual, you know, hard disk that is inside my laptop.
+
+1290
+02:32:47.350 --> 02:32:52.590
+Omar Mansour: How do I do it? I'm gonna be using the mount system call, or the mount command from the shell.
+
+1291
+02:32:53.070 --> 02:32:56.740
+Omar Mansour: I'm gonna specify the mounting point to be slash users.
+
+1292
+02:32:57.180 --> 02:33:04.610
+Omar Mansour: And I'm gonna specify the device, and possibly the target of this file system. And once I do this system call or command.
+
+1293
+02:33:05.010 --> 02:33:06.000
+Omar Mansour: the belt.
+
+1294
+02:33:06.980 --> 02:33:14.360
+Omar Mansour: This entire file system is going to be mounted right here at this mounting point, and that's how it's going to look from that point after.
+
+1295
+02:33:17.730 --> 02:33:18.740
+Omar Mansour: Okay.
+
+1296
+02:33:24.530 --> 02:33:29.009
+Omar Mansour: It is important to understand that what facilitates all of this
+
+1297
+02:33:29.410 --> 02:33:32.540
+Omar Mansour: Now, it's very important to understand that this may be
+
+1298
+02:33:33.240 --> 02:33:47.019
+Omar Mansour: a UNIX, Unix file system, but this may be an X4, which is a very different file system, different formatting of the storage device, different subroutines to access the storage device.
+
+1299
+02:33:48.310 --> 02:33:53.840
+Omar Mansour: So Unix, as I mentioned before, Unix-like systems, including Linux, as I mentioned before.
+
+1300
+02:33:56.340 --> 02:34:03.959
+Omar Mansour: They take an object-oriented approach. They use a file object. What did we say about the file object? The file object
+
+1301
+02:34:04.070 --> 02:34:10.499
+Omar Mansour: contains file operations, and the directory contains directory operations.
+
+1302
+02:34:11.320 --> 02:34:13.200
+Omar Mansour: Where are the file operations?
+
+1303
+02:34:14.290 --> 02:34:15.370
+Omar Mansour: Where are they?
+
+1304
+02:34:15.820 --> 02:34:18.960
+Omar Mansour: Oh, here they are. These are file operations.
+
+1305
+02:34:21.180 --> 02:34:24.950
+Omar Mansour: And we all used file operations and assignment aids.
+
+1306
+02:34:28.420 --> 02:34:31.969
+Omar Mansour: Who remembers the file operations struck in assignment 8?
+
+1307
+02:34:33.260 --> 02:34:36.490
+Omar Mansour: I feel like nobody did us. Did you guys do Assignment 8?
+
+1308
+02:34:38.030 --> 02:34:42.060
+Omar Mansour: Okay, does anyone remember file underscore operations? Struct?
+
+1309
+02:34:43.660 --> 02:34:47.469
+Omar Mansour: Okay, so the file operations will contain all of the operations.
+
+1310
+02:34:48.830 --> 02:34:53.029
+Omar Mansour: But we only implemented open, we implemented Read.
+
+1311
+02:34:53.320 --> 02:34:59.750
+Omar Mansour: And we did not implement the close. Did we… anyone implement the close? Nobody implemented the close.
+
+1312
+02:35:00.150 --> 02:35:02.610
+Omar Mansour: Anyone implement a write operation?
+
+1313
+02:35:04.750 --> 02:35:07.149
+Omar Mansour: You… who implemented the right operation?
+
+1314
+02:35:07.530 --> 02:35:08.570
+Omar Mansour: You did.
+
+1315
+02:35:08.710 --> 02:35:15.150
+Omar Mansour: But we were never asked to implement a write operation. What did you implement in it? What did you write? Where did you write it?
+
+1316
+02:35:15.640 --> 02:35:16.640
+Omar Mansour: Aye!
+
+1317
+02:35:16.930 --> 02:35:23.550
+Omar Mansour: I… I remember I tried… I forgot, I just remember I used Reed Pride.
+
+1318
+02:35:24.650 --> 02:35:32.879
+Omar Mansour: The right should never have been implemented, because you're not asked to implement, and what would you do with the right? Where would you write? There's no storage device in Lab 8.
+
+1319
+02:35:33.500 --> 02:35:36.960
+Omar Mansour: So, what did we do with the right operation? We had to tell…
+
+1320
+02:35:37.280 --> 02:35:44.989
+Omar Mansour: the rest of the file system that we did not implement a write operation. How did we tell the rest of the file system that this operation is not implemented?
+
+1321
+02:35:46.080 --> 02:35:47.399
+Omar Mansour: How did we do that?
+
+1322
+02:35:48.960 --> 02:35:49.750
+Omar Mansour: Huh?
+
+1323
+02:35:50.140 --> 02:35:51.780
+Omar Mansour: I think before it's the constructor.
+
+1324
+02:35:52.410 --> 02:35:54.020
+Omar Mansour: We defaulted to what?
+
+1325
+02:35:56.690 --> 02:36:00.979
+Omar Mansour: To what, sorry? A null pointer. That's exactly what we did.
+
+1326
+02:36:01.270 --> 02:36:11.799
+Omar Mansour: A value of 0. So this is a function pointer. Every one of these was a function pointer. The file operations contains function pointers. We initialize the function pointer to the name of the subroutines.
+
+1327
+02:36:11.990 --> 02:36:16.179
+Omar Mansour: That we implemented, and the names of the subroutines are any names you wish.
+
+1328
+02:36:17.210 --> 02:36:23.300
+Omar Mansour: And the dual, the name of a subroutine, the name of the function duals as the address of the function.
+
+1329
+02:36:23.640 --> 02:36:34.080
+Omar Mansour: So we populated the file operations with the address of the read function, we gave it a name of our choosing, with the address of the open function, we gave it the name of our choosing.
+
+1330
+02:36:34.520 --> 02:36:36.890
+Omar Mansour: And then, we set the right…
+
+1331
+02:36:37.320 --> 02:36:47.699
+Omar Mansour: pointer to zero in the file operations. The file operations contain a set of function pointers. We set the right pointer to zero. Everything else actually gets set to 0, except the ones we're using.
+
+1332
+02:36:49.140 --> 02:36:50.400
+Omar Mansour: this helps.
+
+1333
+02:36:50.900 --> 02:36:56.560
+Omar Mansour: The remainder of the file system, that yes, we have a node, that node contained operations.
+
+1334
+02:36:57.540 --> 02:37:05.370
+Omar Mansour: That node represents a file. It's an object, because it has operations using function pointers, and it has data.
+
+1335
+02:37:05.850 --> 02:37:13.010
+Omar Mansour: And we can tell the system which operations are used, it does a null check, Never cold.
+
+1336
+02:37:13.780 --> 02:37:17.140
+Omar Mansour: An operation, unless it makes sure that it's not a null pointer.
+
+1337
+02:37:18.100 --> 02:37:22.349
+Omar Mansour: So this approach is very useful, because it doesn't matter
+
+1338
+02:37:23.520 --> 02:37:29.309
+Omar Mansour: what the node represents. The node may represent a directory, so it will have a bunch of directory operations.
+
+1339
+02:37:29.770 --> 02:37:35.770
+Omar Mansour: Operations that are not implemented are going to have a null pointer. It may be actually a file
+
+1340
+02:37:36.490 --> 02:37:50.169
+Omar Mansour: It will have some operations. Some operations would actually access a device and read and write information from that device. Some implementation of those operations would not access a device, such as what we did in assignment number 8.
+
+1341
+02:37:50.910 --> 02:37:56.399
+Omar Mansour: When we were trying to read, we never accessed the storage device, we were just returning the process ID,
+
+1342
+02:37:56.690 --> 02:37:57.749
+Omar Mansour: From the kernel.
+
+1343
+02:37:59.570 --> 02:38:09.179
+Omar Mansour: In fact, This approach allows us to have a virtual file system in general, in which?
+
+1344
+02:38:11.270 --> 02:38:12.250
+Omar Mansour: Some…
+
+1345
+02:38:13.730 --> 02:38:21.749
+Omar Mansour: nodes pertain to a network storage device. The node may be a directory. So maybe you're trying to, list
+
+1346
+02:38:22.560 --> 02:38:23.650
+Omar Mansour: the nodes…
+
+1347
+02:38:24.060 --> 02:38:33.290
+Omar Mansour: in that directory. So the implementation, if it's a network file system, is that a message will be sent to a server
+
+1348
+02:38:33.440 --> 02:38:36.340
+Omar Mansour: requesting a list.
+
+1349
+02:38:37.160 --> 02:38:39.999
+Omar Mansour: For that directory. And the server returns it?
+
+1350
+02:38:40.220 --> 02:38:52.990
+Omar Mansour: And then it gets displayed to you. So really, every file system will have a very different implementation of the file operations, a very different implementation of the directory operations, a very different implementation of the mounting point.
+
+1351
+02:38:53.650 --> 02:38:56.409
+Omar Mansour: And based on that object-oriented approach.
+
+1352
+02:38:57.320 --> 02:39:02.219
+Omar Mansour: And really, it facilitates mixing and matching different file systems.
+
+1353
+02:39:03.660 --> 02:39:17.130
+Omar Mansour: Finally, before we finish today, I want to talk briefly about protection. Every node in our system, being a directory or a file, has multiple types of access, could be read, write, and executed. Directors cannot be executed, of course.
+
+1354
+02:39:17.380 --> 02:39:18.500
+Omar Mansour: And…
+
+1355
+02:39:18.840 --> 02:39:30.749
+Omar Mansour: We have an owner, we have a group, and we have everybody else that is not the owner, that is not the group, and we have access rights for each. These are octal, as we mentioned when we talked about shared memory in the past.
+
+1356
+02:39:30.880 --> 02:39:48.960
+Omar Mansour: These are octal values. 7 is an octal, 7 means 111 in binary, 6 means 110, so this means the group access can read, can write, but not execute. The owner can read, write, and execute. Everybody else cannot read, because it's a 0, that bit.
+
+1357
+02:39:49.030 --> 02:39:58.929
+Omar Mansour: cannot write, because that's a 0. However, everybody else can execute, so that's a binary… a binary value of 001 translates to an octal of 1.
+
+1358
+02:39:59.800 --> 02:40:03.120
+Omar Mansour: Now, we can create groups from the shell.
+
+1359
+02:40:03.250 --> 02:40:14.850
+Omar Mansour: Using add group, and you give it a name of your choosing. For lack of anything better, I gave it the name MyGroup, and then I can actually add users to that group. I can user bond.
+
+1360
+02:40:14.970 --> 02:40:19.450
+Omar Mansour: Myself, Omar Mansour, dash G, and add myself to my group.
+
+1361
+02:40:19.570 --> 02:40:28.109
+Omar Mansour: And then, now I belong to a group. I have a group that has one user, I have one user who's me. Now I can change the owner of any file I wish.
+
+1362
+02:40:28.320 --> 02:40:31.840
+Omar Mansour: that I have rights to change, that I own.
+
+1363
+02:40:32.260 --> 02:40:39.719
+Omar Mansour: I can change the owner, or actually, if I'm Radut, the root can do anything, let's say I have root access, I can do this with a super user, SU.
+
+1364
+02:40:40.290 --> 02:40:44.280
+Omar Mansour: I can change the owner of game to Omar Mansour and my group.
+
+1365
+02:40:44.840 --> 02:40:48.759
+Omar Mansour: Instead, I can just change the group of game, change group.
+
+1366
+02:40:48.880 --> 02:41:03.990
+Omar Mansour: into Group 1. No matter what it was, it's gonna be Group 1 thereafter this command. Alternatively, I can change the access mode using change mod of game into 761. That means the user has read-write execute
+
+1367
+02:41:04.440 --> 02:41:06.810
+Omar Mansour: Read-write only for the group.
+
+1368
+02:41:07.240 --> 02:41:09.239
+Omar Mansour: that owns the game for Group 1.
+
+1369
+02:41:09.830 --> 02:41:17.829
+Omar Mansour: long game, and then one for everybody else, which means execute only for everybody else. Now, if I type ls-l.
+
+1370
+02:41:18.270 --> 02:41:22.820
+Omar Mansour: long form, I can see not only the nodes.
+
+1371
+02:41:22.930 --> 02:41:39.050
+Omar Mansour: But also, I can see a lot… I can actually see the access rights of the owner, the group, and everybody else, and then I can see a digit here to the left. Clearly, this D means it's an erectory, D means it's a directory. Dash means it is actually a normal file.
+
+1372
+02:41:39.790 --> 02:41:45.219
+Omar Mansour: Dash means it's a normal file. Who has ever tried this on the dev directory in Lab 8?
+
+1373
+02:41:47.890 --> 02:42:03.270
+Omar Mansour: Anyone tried this on Lab 8 in the dev directory? Slash dev directory to find out, like, type… go into slash dev and typing ls dash l, and looking at your Lab 8 node, you're gonna find that this was not a dash.
+
+1374
+02:42:03.460 --> 02:42:07.419
+Omar Mansour: Because you did not create a file, you created a virtual file.
+
+1375
+02:42:07.710 --> 02:42:14.410
+Omar Mansour: And this was actually a scene, because you created a character device. You register yourself as a character device.
+
+1376
+02:42:14.930 --> 02:42:17.080
+Omar Mansour: This was a seat. Okay.
+
+1377
+02:42:17.860 --> 02:42:22.279
+Omar Mansour: You could have registered yourself as a block device, in which case it was a bit of B.
+
+1378
+02:42:22.470 --> 02:42:29.309
+Omar Mansour: If you're actually doing this, a named pipe. A named pipe would have an auditor file system.
+
+1379
+02:42:29.550 --> 02:42:38.020
+Omar Mansour: If you did this, if you created a named pipe, and we know how to do it, use MakeFIFO, MK5U, to create a pipe.
+
+1380
+02:42:38.150 --> 02:42:40.599
+Omar Mansour: And give that pipe an older file system.
+
+1381
+02:42:40.970 --> 02:42:44.579
+Omar Mansour: If you created a name pipe, you would see that it has a peep.
+
+1382
+02:42:45.920 --> 02:42:57.070
+Omar Mansour: All right? So a pipe would have a P, a directory is an E, dash means it's a very normal file, an actual file backed by a storage device. C for character devices, B for block.
+
+1383
+02:42:58.650 --> 02:43:04.419
+Omar Mansour: Okay, this concludes our course for this semester. Any questions?
+
+1384
+02:43:06.770 --> 02:43:19.239
+Omar Mansour: That's okay. If you don't have any questions now, that's okay. We have a review session as a second reminder. We have a review session next Monday at 6pm, using Zoom.
+
+1385
+02:43:19.600 --> 02:43:26.989
+Omar Mansour: And you need to come up with some questions, okay? Hopefully, it's gonna be 2 days before your exam, so hopefully you've all studied and you all have some questions.
+
+1386
+02:43:27.710 --> 02:43:40.009
+Omar Mansour: All right, so thank you all so much. It's been a great semester, and I hope you all do well in the final, and if I don't see you in the review session in Zoom, then I guess I'll see you in the final exam. Thank you so much.
+
+1387
+02:43:41.250 --> 02:43:41.950
+Omar Mansour: Cute.
+
+1388
+02:43:42.390 --> 02:43:51.139
+Omar Mansour: I have a question, so, oh, you didn't speak before. No, just, like, regarding settings. So, like, will our homework be graded?
+
