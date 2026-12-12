@@ -1,0 +1,5842 @@
+WEBVTT
+
+1
+00:00:51.870 --> 00:00:53.279
+Omar Mansour: Okay, very good.
+
+2
+00:00:55.230 --> 00:01:06.159
+Omar Mansour: Okay, so let us get started. Good evening, everyone. Sorry about the delay, hopefully it's not gonna happen a third time. It happened twice already, but hopefully not a third time.
+
+3
+00:01:06.630 --> 00:01:10.029
+Omar Mansour: So anyone who is joining us online.
+
+4
+00:01:15.620 --> 00:01:18.090
+Omar Mansour: Can you speak up if you are joining us online?
+
+5
+00:01:22.400 --> 00:01:24.599
+Omar Mansour: Okay, hopefully the audio is okay.
+
+6
+00:01:25.330 --> 00:01:27.380
+Omar Mansour: So let us get started.
+
+7
+00:01:29.700 --> 00:01:35.619
+Omar Mansour: And… Last week, if you'll recall, we talked about many, many, many things.
+
+8
+00:01:35.820 --> 00:01:37.550
+Omar Mansour: We did talk about…
+
+9
+00:01:37.880 --> 00:01:46.370
+Omar Mansour: We didn't do an overview of operating systems, a very quick 6 or 7 or 8 slides overview of what operating systems are.
+
+10
+00:01:46.800 --> 00:01:50.609
+Omar Mansour: what their functions is, and so on. And then we talked about…
+
+11
+00:01:54.000 --> 00:01:55.709
+Omar Mansour: Computer organization.
+
+12
+00:02:03.980 --> 00:02:08.529
+Omar Mansour: If you recall, a very important topic. In fact, let me maximize this.
+
+13
+00:02:13.230 --> 00:02:18.490
+Omar Mansour: We talked about the CPU, we talked about the memory, we talked about instructions. Who remember?
+
+14
+00:02:18.670 --> 00:02:24.130
+Omar Mansour: Who remembers, what the opcode field of abstraction was last week?
+
+15
+00:02:25.920 --> 00:02:36.010
+Omar Mansour: talked about the fact that the job… the only… the one and only one job of the CPU is to fetch and execute instructions. Then we stated that those instructions are in the memory.
+
+16
+00:02:36.170 --> 00:02:46.199
+Omar Mansour: And then we stated that every instruction has multiple fields. The more important… one of the… one of the very important fields was the opcode. Who remembers what the opcode is?
+
+17
+00:02:47.710 --> 00:02:55.869
+Omar Mansour: And anyone review the lecture from last week? Operation Boat? Yes, what does it do? What is it?
+
+18
+00:02:56.110 --> 00:03:00.999
+Omar Mansour: Then tell us he deals with Operation Health. Like what? Like,
+
+19
+00:03:01.510 --> 00:03:08.380
+Omar Mansour: for example, Mitz or Prisc 5, we talked about… archive, high pipes.
+
+20
+00:03:08.750 --> 00:03:10.160
+Omar Mansour: Jay talks French.
+
+21
+00:03:10.530 --> 00:03:12.240
+Omar Mansour: That's so slow.
+
+22
+00:03:12.310 --> 00:03:30.190
+Omar Mansour: I'm sorry? You have, like, R type, I types… Yes, but what did I… I mean, we had the… we discussed this last week. Yes. Addition, subtraction, AND, ORing, that's what we discussed last week. I'm more interested in what we discussed last week, so we can set up the same baseline.
+
+23
+00:03:30.190 --> 00:03:34.979
+Omar Mansour: So what we talked about last week is that We do have an opcode.
+
+24
+00:03:37.350 --> 00:03:39.049
+Omar Mansour: In every instruction.
+
+25
+00:03:44.930 --> 00:03:47.469
+Omar Mansour: And we did talk about the fact that
+
+26
+00:03:48.400 --> 00:04:00.569
+Omar Mansour: it has multiple bits, and it tells the CPU which operation to perform. It could be an addition, it could be a subtraction, could be a multiplication, could be a logical OR, maybe a bitwise AND.
+
+27
+00:04:01.390 --> 00:04:04.810
+Omar Mansour: And then we talked about, The fact that…
+
+28
+00:04:04.990 --> 00:04:07.370
+Omar Mansour: There are so many vets in the off-road.
+
+29
+00:04:09.590 --> 00:04:15.620
+Omar Mansour: And we give the example of saying, okay, if I have a CPU that can perform 50 operations.
+
+30
+00:04:16.470 --> 00:04:18.899
+Omar Mansour: then how many bits do I need to have?
+
+31
+00:04:19.690 --> 00:04:25.310
+Omar Mansour: the minimum number of bits I have, and we said it's 6, and it remembers why it was 6.
+
+32
+00:04:25.810 --> 00:04:27.470
+Omar Mansour: For that particular example.
+
+33
+00:04:30.240 --> 00:04:41.309
+Omar Mansour: I know I said it for 6, but anyone remembers why. Huh? The dog biting. I'm sorry? Speak up the cells of the dog biting.
+
+34
+00:04:41.600 --> 00:04:45.539
+Omar Mansour: 15. Bug 15? Book 15? Yeah.
+
+35
+00:04:46.100 --> 00:04:49.400
+Omar Mansour: Lock base 250, yes, because they're a part of…
+
+36
+00:04:49.710 --> 00:04:56.260
+Omar Mansour: 6 is 64, so I can have… if I have 6 bits of opcode.
+
+37
+00:04:56.610 --> 00:05:00.720
+Omar Mansour: I can have 2 to the heart of 6, which is 64 different values.
+
+38
+00:05:01.370 --> 00:05:10.629
+Omar Mansour: And this would support having 50 operations, because every operation that the CPU can do would have to be encoded to one particular value.
+
+39
+00:05:10.750 --> 00:05:18.519
+Omar Mansour: So if I have 50 operations possible, I need to have 50 different values, and 6 bits would allow me to do that.
+
+40
+00:05:19.580 --> 00:05:24.139
+Omar Mansour: And then we said, okay, what happens to the remaining unused values?
+
+41
+00:05:25.370 --> 00:05:26.179
+Omar Mansour: Stop that.
+
+42
+00:05:26.490 --> 00:05:32.060
+Omar Mansour: Okay, so what happens if the CPU fetches an instruction and it has one of the unused values?
+
+43
+00:05:32.310 --> 00:05:34.750
+Omar Mansour: We talked about this last week. What happens then?
+
+44
+00:05:37.540 --> 00:05:38.790
+Omar Mansour: It's not an OAP.
+
+45
+00:05:42.200 --> 00:05:43.490
+Omar Mansour: Who remembers?
+
+46
+00:05:45.160 --> 00:05:47.120
+Omar Mansour: Maybe we should have a quiz next week.
+
+47
+00:05:48.460 --> 00:06:03.120
+Omar Mansour: The reason why I get inclined to setting up quizzes is to make sure that people are reading the prior lecture, because we're wasting a lot of time reviewing, because I can't proceed until we remember what we did last week. If we can't remember what we did last week, then I cannot proceed.
+
+48
+00:06:03.370 --> 00:06:07.269
+Omar Mansour: What's the point of proceeding? We always have to build in the prior lecture.
+
+49
+00:06:07.440 --> 00:06:09.979
+Omar Mansour: I cannot build in something that doesn't exist.
+
+50
+00:06:11.580 --> 00:06:13.709
+Omar Mansour: What did we say would have happened?
+
+51
+00:06:15.280 --> 00:06:18.920
+Omar Mansour: If the CPU fetches an instruction that has an opcode.
+
+52
+00:06:19.110 --> 00:06:22.289
+Omar Mansour: That is not one of the 50 operations that the CPU does.
+
+53
+00:06:26.700 --> 00:06:32.939
+Omar Mansour: Yes. Does it trigger, an interrupt that stops from running? It will trigger an interrupt.
+
+54
+00:06:33.370 --> 00:06:38.589
+Omar Mansour: And we refer to that as an illegal instruction interrupt.
+
+55
+00:06:39.230 --> 00:06:45.920
+Omar Mansour: That's very good, so that gets us to the next point. So we talked about also interrupts, and we also refer to them as exceptions.
+
+56
+00:06:47.110 --> 00:06:49.859
+Omar Mansour: We talked about the fact that some of them are…
+
+57
+00:07:00.400 --> 00:07:08.789
+Omar Mansour: hardware-based, others are software interrupts, and one of them is the invalid opcode. That is what we talked about last week, meaning
+
+58
+00:07:09.770 --> 00:07:11.960
+Omar Mansour: I can only have 50 operations.
+
+59
+00:07:12.290 --> 00:07:26.559
+Omar Mansour: But the bit field supports more values than the 50. For example, if I have 6 bits, I can then have 64 different values. Only 50 of them are valid. 14 are not valid. They are not valid opcode. If the CPU encounters one of these.
+
+60
+00:07:27.180 --> 00:07:31.299
+Omar Mansour: It's gonna cause an interrupt, a software interrupt.
+
+61
+00:07:31.770 --> 00:07:39.160
+Omar Mansour: an invalid opcode. We talked about that last week. Alternatively, There is a specific instruction.
+
+62
+00:07:39.510 --> 00:07:46.689
+Omar Mansour: one of those 50, or, you know, following in the same exact example we were talking about, if I have a CPU that can do 50 operations.
+
+63
+00:07:47.080 --> 00:07:51.140
+Omar Mansour: One of those 50 operations is going to be… A system call.
+
+64
+00:07:52.190 --> 00:07:56.639
+Omar Mansour: One of the encodings of those 50 different operations would be a system call.
+
+65
+00:07:56.900 --> 00:08:13.840
+Omar Mansour: Sometimes you can refer to it as a software interrupt, or a software trap, or a trap instruction. All of them mean the same exact thing. And this is also going to be causing an interrupt, meaning the CPU is going to stop executing the current instruction, even if it is a trap instruction.
+
+66
+00:08:13.950 --> 00:08:15.709
+Omar Mansour: It's gonna finish the instruction.
+
+67
+00:08:16.370 --> 00:08:21.750
+Omar Mansour: And then, it's gonna do something else. It's gonna start executing something. What is that thing?
+
+68
+00:08:22.060 --> 00:08:23.190
+Omar Mansour: from last week.
+
+69
+00:08:25.060 --> 00:08:33.460
+Omar Mansour: Yes. Hi, sorry. An interrupt service routine, thank you so much. That's what's going to happen. The CPU will start executing an interrupt service routine.
+
+70
+00:08:40.480 --> 00:08:43.039
+Omar Mansour: So, whatever the interrupt is.
+
+71
+00:08:43.230 --> 00:08:50.489
+Omar Mansour: If it's a hardware interrupt, or if that instruction itself is a trap instruction, TRAP is a theoretical name.
+
+72
+00:08:51.410 --> 00:08:58.430
+Omar Mansour: different CPUs would give that instruction a very different name. Some CPUs would refer to that instruction as an SWI.
+
+73
+00:08:59.090 --> 00:09:01.970
+Omar Mansour: an acronym for Software Interrupts.
+
+74
+00:09:02.500 --> 00:09:05.429
+Omar Mansour: other CPUs would just call it the system call.
+
+75
+00:09:05.720 --> 00:09:12.059
+Omar Mansour: Like, the ARM CPUs. Others would also just call it int, Like, Intel CPUs, INT.
+
+76
+00:09:13.560 --> 00:09:16.880
+Omar Mansour: What if that instruction is not a trap instruction?
+
+77
+00:09:17.440 --> 00:09:22.360
+Omar Mansour: how could you possibly have an interrupt? Well, I can have an external signal. We talked about that already.
+
+78
+00:09:22.800 --> 00:09:32.749
+Omar Mansour: Every CPU is connected to a number, not just one, but a number of interrupt lines, interrupt signals. These signals are binary, they're either 1 or 0.
+
+79
+00:09:34.320 --> 00:09:40.250
+Omar Mansour: When the signal is asserted, it's a 1. When it's not asserted, it's a 0. If an interrupt is asserted.
+
+80
+00:09:40.980 --> 00:09:45.920
+Omar Mansour: The CPU finishes the current instruction, and then also it goes to the interrupt service routine.
+
+81
+00:09:46.920 --> 00:09:51.379
+Omar Mansour: We've also talked about the fact that It is very possible.
+
+82
+00:09:54.780 --> 00:10:04.429
+Omar Mansour: In fact, it is also going to be the case that we can have many external interrupt signals. We can also have a software interrupt, also known as a system call.
+
+83
+00:10:05.090 --> 00:10:08.360
+Omar Mansour: Which is a track instruction right here.
+
+84
+00:10:08.640 --> 00:10:10.900
+Omar Mansour: Also, we can have an illegal operation.
+
+85
+00:10:11.120 --> 00:10:13.730
+Omar Mansour: Such as an invalid opcode.
+
+86
+00:10:14.430 --> 00:10:23.619
+Omar Mansour: maybe I divide by zero, something like that. Any of them is going to cause the CPU to start executing in ISR. And last week, we talked about how
+
+87
+00:10:24.850 --> 00:10:26.170
+Omar Mansour: the CPU,
+
+88
+00:10:26.920 --> 00:10:36.309
+Omar Mansour: can figure out which ISR to run. We could have an interrupt service routine for handling an illegal operation, another interrupt service routine for handling a system call.
+
+89
+00:10:36.880 --> 00:10:46.390
+Omar Mansour: And another… a third interrupt service routine for handling interrupt signal number one, then interrupt signal number two, and so on.
+
+90
+00:10:46.640 --> 00:10:50.749
+Omar Mansour: So how does the CPU know which interrupt service routine to invoke?
+
+91
+00:10:51.490 --> 00:10:57.510
+Omar Mansour: Depending on which exception has taken place. How does the CPU know? We talked about that last week. IPT.
+
+92
+00:10:57.860 --> 00:11:02.800
+Omar Mansour: What is it? It's a rock vector table. It's a rock vector table. It's a table of what?
+
+93
+00:11:02.930 --> 00:11:04.509
+Omar Mansour: What's inside that table?
+
+94
+00:11:05.950 --> 00:11:07.720
+Omar Mansour: Pointers to the isomes.
+
+95
+00:11:08.180 --> 00:11:14.270
+Omar Mansour: Pointers to functions, exactly. The interut vector table is going to be containing pointers to functions.
+
+96
+00:11:15.450 --> 00:11:17.239
+Omar Mansour: So it is an array.
+
+97
+00:11:18.750 --> 00:11:25.079
+Omar Mansour: of multiple elements, of course, because it's an array, the elements are contiguous. One element after another after another.
+
+98
+00:11:25.620 --> 00:11:35.189
+Omar Mansour: Typically, it is very possible that the final entry is the one containing the address of the system call interrupt service routine.
+
+99
+00:11:36.410 --> 00:11:39.410
+Omar Mansour: The one before it is possibly for illegal operations.
+
+100
+00:11:39.920 --> 00:11:42.860
+Omar Mansour: And then you might have one for every interrupted.
+
+101
+00:11:44.250 --> 00:11:47.029
+Omar Mansour: And then we talked, and that's where we stopped.
+
+102
+00:11:47.540 --> 00:11:51.320
+Omar Mansour: Last week, then we talked about… The fact that…
+
+103
+00:11:53.530 --> 00:12:00.190
+Omar Mansour: when I first start my system, the CPU needs to know Where is the bootloader?
+
+104
+00:12:00.490 --> 00:12:07.950
+Omar Mansour: And prior to that, we established that this table is either at the beginning of the memory, or at the
+
+105
+00:12:08.410 --> 00:12:13.269
+Omar Mansour: less parts of the memory, or at the end of the memory, that is, and in some CPUs, it's actually in the middle.
+
+106
+00:12:13.590 --> 00:12:17.280
+Omar Mansour: So, where the table is, is CPU-dependent.
+
+107
+00:12:18.250 --> 00:12:22.570
+Omar Mansour: Some of you are going to be having an ARM CPU, others are going to be having an Intel CPU.
+
+108
+00:12:23.030 --> 00:12:24.490
+Omar Mansour: Maybe something else.
+
+109
+00:12:26.970 --> 00:12:35.710
+Omar Mansour: These are the most two common CPUs, but there are more. There is, another CPU, I think it's called, there is MIPS. There are a few other CPUs.
+
+110
+00:12:38.220 --> 00:12:43.260
+Omar Mansour: And where the table is depends on the CPU that you're using.
+
+111
+00:12:43.670 --> 00:12:49.600
+Omar Mansour: In all cases, let's take the example I'm giving here, in which the table is at the beginning of the memory.
+
+112
+00:12:51.710 --> 00:12:56.540
+Omar Mansour: Now, this dictates Because the table is at the beginning of the memory.
+
+113
+00:12:56.760 --> 00:13:00.030
+Omar Mansour: that when I start my system, I do have…
+
+114
+00:13:00.510 --> 00:13:04.730
+Omar Mansour: The address on the reset vector, every one of these is called a vector.
+
+115
+00:13:04.960 --> 00:13:11.550
+Omar Mansour: It's an address for interrupter in this routine, and it's called a vector, as we have established. That's why it's called the interrupt vector table.
+
+116
+00:13:12.010 --> 00:13:14.499
+Omar Mansour: The first entry is actually, typically.
+
+117
+00:13:15.230 --> 00:13:19.530
+Omar Mansour: Contains the address of the bootloader, as we have emphasized last week.
+
+118
+00:13:21.810 --> 00:13:31.219
+Omar Mansour: And last week, we have stated that the bootloader has to be in some specific memory. What did we say? What was the characteristic of that memory?
+
+119
+00:13:33.550 --> 00:13:35.939
+Omar Mansour: What was peculiar about that memory?
+
+120
+00:13:39.640 --> 00:13:42.549
+Omar Mansour: Well, let's remember, what is the function of the bootloader?
+
+121
+00:13:43.980 --> 00:13:45.060
+Omar Mansour: From last week.
+
+122
+00:13:47.080 --> 00:13:48.699
+Omar Mansour: That's where it was stopped, actually.
+
+123
+00:13:49.100 --> 00:13:50.180
+Omar Mansour: Parts of your system.
+
+124
+00:13:50.400 --> 00:13:53.930
+Omar Mansour: Huh? Starts the system. Starts the system, very good.
+
+125
+00:13:54.100 --> 00:13:56.209
+Omar Mansour: Yes. I was gonna say, load your program?
+
+126
+00:13:56.510 --> 00:14:05.640
+Omar Mansour: Huh? I was gonna say it loads your partner, I'm pretty sure. It's gonna load, eventually, the kernel, the operating system. The kernel, as we have established last week, is the core of the operating system.
+
+127
+00:14:06.860 --> 00:14:10.349
+Omar Mansour: So, the bootloader has to load the operating system.
+
+128
+00:14:11.240 --> 00:14:14.899
+Omar Mansour: Now, we also established, or we need to establish.
+
+129
+00:14:15.620 --> 00:14:20.660
+Omar Mansour: a few more things. One of them is that when I stored my system.
+
+130
+00:14:22.550 --> 00:14:26.730
+Omar Mansour: Let's say, if I power off my computer, then I power back up my computer.
+
+131
+00:14:28.320 --> 00:14:35.849
+Omar Mansour: It is essential that I have the address… Of the root loader.
+
+132
+00:14:40.540 --> 00:14:44.019
+Omar Mansour: Right here at the beginning of the interrupt vector table.
+
+133
+00:14:44.160 --> 00:14:47.979
+Omar Mansour: Not only that, but it's also essential that I have a bootloader in the first place.
+
+134
+00:14:49.460 --> 00:14:59.309
+Omar Mansour: Why? Because when I start my CPU, it needs to start running something. The CPU has one and only one drop in this life, and we have explained that before. It is to fetch
+
+135
+00:14:59.460 --> 00:15:01.889
+Omar Mansour: And execute machine instructions.
+
+136
+00:15:02.870 --> 00:15:07.379
+Omar Mansour: In every cycle, the GPU fetches and executes a machine instruction.
+
+137
+00:15:08.560 --> 00:15:14.860
+Omar Mansour: So it needs to be able to find, meaning to fetch and execute a machine instruction, and…
+
+138
+00:15:15.110 --> 00:15:16.440
+Omar Mansour: Brown Power Up.
+
+139
+00:15:17.400 --> 00:15:26.650
+Omar Mansour: is gonna look at this location, it's gonna find an address, that is going to be the first instruction the CPU would ever fetch and execute.
+
+140
+00:15:27.380 --> 00:15:32.619
+Omar Mansour: And that's going to be the entry point of the bootloader. Who remembers what entry point meant from last week?
+
+141
+00:15:33.070 --> 00:15:34.540
+Omar Mansour: What is an entry point?
+
+142
+00:15:38.910 --> 00:15:40.499
+Omar Mansour: The beginning of a function.
+
+143
+00:15:47.440 --> 00:15:50.479
+Omar Mansour: Typically, we talk about an entry point for full programs.
+
+144
+00:15:57.280 --> 00:16:02.650
+Omar Mansour: Typically. I mean, I can talk about entry points of a function, but in a typical scenario, we talk about full programs.
+
+145
+00:16:05.450 --> 00:16:07.520
+Omar Mansour: So for a full program, what does it mean?
+
+146
+00:16:09.640 --> 00:16:11.749
+Omar Mansour: What is the entry point of a program?
+
+147
+00:16:18.240 --> 00:16:20.710
+Omar Mansour: Yes. Is it the first instruction in the program?
+
+148
+00:16:21.150 --> 00:16:23.290
+Omar Mansour: Is it the first instruction in the program?
+
+149
+00:16:24.890 --> 00:16:26.320
+Omar Mansour: Could it be in the middle?
+
+150
+00:16:27.500 --> 00:16:33.879
+Omar Mansour: Oh, yeah, it's depending on wherever you set it, like, where the… your function starts executing? It's the first instruction to execute.
+
+151
+00:16:34.460 --> 00:16:44.890
+Omar Mansour: Not the first instruction of the program, it's the first instruction to execute in the program. Location-wise, it could be the first, it could be in the middle, it could be at the end. Location-wise, it may not be the first one.
+
+152
+00:16:46.170 --> 00:16:50.330
+Omar Mansour: But time-wise, time-wise, it has to be the first instruction to execute.
+
+153
+00:16:51.290 --> 00:16:55.729
+Omar Mansour: That is the entry point of the program. So, the bootloader is a program.
+
+154
+00:16:55.880 --> 00:17:00.360
+Omar Mansour: It is the first program, of course, the system executes. It boots up the system.
+
+155
+00:17:01.010 --> 00:17:06.639
+Omar Mansour: And the entry point of the bootloader has to be… the address of the entry point has to be right there.
+
+156
+00:17:08.310 --> 00:17:11.100
+Omar Mansour: So all of that dictates having a bootloader.
+
+157
+00:17:11.210 --> 00:17:19.039
+Omar Mansour: an interrupt vector table that points at the bootloader. All of that dictates that they are both in a non-volatile memory.
+
+158
+00:17:19.390 --> 00:17:23.530
+Omar Mansour: A memory that can survive powering down the system.
+
+159
+00:17:24.069 --> 00:17:25.569
+Omar Mansour: We're powering off the system.
+
+160
+00:17:25.839 --> 00:17:34.839
+Omar Mansour: I can power off the system, power it back on, I need to have some value here, I need to have a bootloader somewhere else, so they both need to be in non-volatile memory.
+
+161
+00:17:35.180 --> 00:17:41.160
+Omar Mansour: Typically, they're both in the same memory. A commercial name for it is called BIOS, Basic I.O. System.
+
+162
+00:17:45.150 --> 00:17:51.199
+Omar Mansour: And typically, It is in, read-only memory.
+
+163
+00:17:54.130 --> 00:17:59.789
+Omar Mansour: A memory that is non-volatile, And today, we use flash memory.
+
+164
+00:18:00.560 --> 00:18:02.850
+Omar Mansour: Flash memory clearly is not volatile.
+
+165
+00:18:03.060 --> 00:18:07.440
+Omar Mansour: And that is what we use for, the boot folder.
+
+166
+00:18:15.360 --> 00:18:19.590
+Omar Mansour: So… It is important to keep that in mind.
+
+167
+00:18:21.080 --> 00:18:24.920
+Omar Mansour: And the bootloader is then going to have some drivers.
+
+168
+00:18:27.320 --> 00:18:34.700
+Omar Mansour: And the bootloader is going to be having interrupt service routines. For example, the bootloader is going to take control of the keyboard.
+
+169
+00:18:35.360 --> 00:18:38.759
+Omar Mansour: The bootloader is going to be taking control of…
+
+170
+00:18:39.580 --> 00:18:47.989
+Omar Mansour: The monitor and the mouse and so on. And more importantly, it's also going to be taking control of the secondary storage devices, such as the hard drive.
+
+171
+00:18:53.070 --> 00:18:54.529
+Omar Mansour: And that is very important.
+
+172
+00:18:55.670 --> 00:18:59.310
+Omar Mansour: Because the bootloader is going to be able to read
+
+173
+00:18:59.780 --> 00:19:02.269
+Omar Mansour: To find and read the kernel.
+
+174
+00:19:02.430 --> 00:19:05.750
+Omar Mansour: From the secondary storage, and then load the kernel into the main memory.
+
+175
+00:19:06.790 --> 00:19:10.899
+Omar Mansour: And then run the That is the job of the bootloader.
+
+176
+00:19:11.060 --> 00:19:14.690
+Omar Mansour: Finding the kernel, loading the kernel, running the kernel.
+
+177
+00:19:19.750 --> 00:19:21.820
+Omar Mansour: Okay, any questions so far?
+
+178
+00:19:23.830 --> 00:19:25.050
+Omar Mansour: Very good.
+
+179
+00:19:27.810 --> 00:19:33.290
+Omar Mansour: It is very important to… be able
+
+180
+00:19:33.610 --> 00:19:38.340
+Omar Mansour: to get the CPU to use a different interrupt vector table.
+
+181
+00:19:38.570 --> 00:19:40.960
+Omar Mansour: Meaning, remapping the interoperfect routine.
+
+182
+00:19:42.630 --> 00:19:45.389
+Omar Mansour: after the kernel starts running. Now, why is that?
+
+183
+00:19:47.630 --> 00:19:49.260
+Omar Mansour: Why is that so important?
+
+184
+00:19:50.200 --> 00:19:55.230
+Omar Mansour: Well… And please take note of that, that's an important concept.
+
+185
+00:19:56.570 --> 00:20:02.780
+Omar Mansour: After the kernel starts running, The kernel would like to handle the system call.
+
+186
+00:20:04.450 --> 00:20:14.729
+Omar Mansour: It doesn't want the bootloader to handle the system call, the kernel wants to handle the system call, the kernel wants to handle any illegal operation, not the bootloader, not the BIOS, the kernel.
+
+187
+00:20:15.150 --> 00:20:17.640
+Omar Mansour: The kernel also wants to handle interrupts.
+
+188
+00:20:18.500 --> 00:20:21.249
+Omar Mansour: If a file transfer has been completed.
+
+189
+00:20:21.580 --> 00:20:28.770
+Omar Mansour: This is gonna probably result in some interrupt signal from the controller of that secondary storage device.
+
+190
+00:20:29.820 --> 00:20:35.189
+Omar Mansour: And that interrupt signal is going to cause an interrupt, and that interrupt needs to be handled by the kernel.
+
+191
+00:20:35.370 --> 00:20:41.890
+Omar Mansour: So the pointer has to point to some interrupt service routine that's inside the kernel as opposed
+
+192
+00:20:42.040 --> 00:20:47.909
+Omar Mansour: To an interrupt service routine that is pointing, that is, sorry, that is actually inside the bootloader.
+
+193
+00:20:51.930 --> 00:20:59.530
+Omar Mansour: So, the bootloader, initially, when the system is booting, is handing all the interrupts, So inside this table.
+
+194
+00:21:00.740 --> 00:21:05.839
+Omar Mansour: Every pointer here is pointing at an interrupt service routine that's inside the boot order.
+
+195
+00:21:07.160 --> 00:21:11.899
+Omar Mansour: But once we load the kernel, Linux. Linux wants to…
+
+196
+00:21:12.330 --> 00:21:14.679
+Omar Mansour: Provide all the interrupt service routines.
+
+197
+00:21:15.890 --> 00:21:18.259
+Omar Mansour: So now, do we modify
+
+198
+00:21:18.790 --> 00:21:25.400
+Omar Mansour: the values inside those pointers, so that they point to ISRs inside the Linux, or what do we do?
+
+199
+00:21:26.550 --> 00:21:28.239
+Omar Mansour: Is that the correct approach?
+
+200
+00:21:35.880 --> 00:21:38.299
+Omar Mansour: That is not the correct approach for a little reason.
+
+201
+00:21:40.900 --> 00:21:42.779
+Omar Mansour: Who can tell me what the reason is?
+
+202
+00:21:44.000 --> 00:21:46.810
+Omar Mansour: I just gave you the reason, actually, like, 2 or 3 minutes ago.
+
+203
+00:21:54.810 --> 00:21:56.609
+Omar Mansour: So let's rephrase the question.
+
+204
+00:21:57.580 --> 00:21:59.570
+Omar Mansour: When the system is powering up.
+
+205
+00:22:01.950 --> 00:22:07.009
+Omar Mansour: the CPU finds the address of the entry point of the bootloader.
+
+206
+00:22:07.290 --> 00:22:10.400
+Omar Mansour: It finds that address right here, and it starts running the bootloader.
+
+207
+00:22:11.900 --> 00:22:15.849
+Omar Mansour: The bootloader means the system's still booting. That's why the bootloader is running.
+
+208
+00:22:17.260 --> 00:22:22.439
+Omar Mansour: And the bootloader contains interrupt service routines for the various possible interrupts.
+
+209
+00:22:24.960 --> 00:22:28.049
+Omar Mansour: The drop of the bootloader is to load the operating system.
+
+210
+00:22:29.500 --> 00:22:34.519
+Omar Mansour: It finds the operating system in secondary storage, and then it loads the operating system.
+
+211
+00:22:36.780 --> 00:22:41.879
+Omar Mansour: Linux, that is, because Linux is the operating system that we use here as the case study.
+
+212
+00:22:43.500 --> 00:22:47.239
+Omar Mansour: So once it loads the operating system, now the operating system
+
+213
+00:22:47.460 --> 00:22:56.030
+Omar Mansour: would like to have all those vectors point to interrupt service routines inside Linux. Not inside the bootloader, but inside Linux.
+
+214
+00:22:58.350 --> 00:23:01.590
+Omar Mansour: Can I do that by just overwriting the old values?
+
+215
+00:23:02.730 --> 00:23:04.160
+Omar Mansour: Is that possible?
+
+216
+00:23:11.880 --> 00:23:14.030
+Omar Mansour: intuitively, I would say, why not?
+
+217
+00:23:15.290 --> 00:23:19.340
+Omar Mansour: But I would be wrong to say that, so I gave you the answer. The question is, why is it wrong to say that?
+
+218
+00:23:20.830 --> 00:23:24.410
+Omar Mansour: Is it because the memory is non-volatile? Because the memory is non-volatile.
+
+219
+00:23:24.530 --> 00:23:26.920
+Omar Mansour: Like I said, I gave you the answer a few minutes ago.
+
+220
+00:23:27.220 --> 00:23:29.069
+Omar Mansour: This memory is not volatile.
+
+221
+00:23:29.730 --> 00:23:31.639
+Omar Mansour: Because it is non-volatile.
+
+222
+00:23:32.370 --> 00:23:40.470
+Omar Mansour: We can't just overwrite it. I mean, I don't know if your non-volatile memory typically means… is very difficult. It typically means a ROM,
+
+223
+00:23:41.510 --> 00:23:43.309
+Omar Mansour: an A-square prom?
+
+224
+00:23:44.370 --> 00:23:45.660
+Omar Mansour: Or a flash.
+
+225
+00:23:47.750 --> 00:23:51.229
+Omar Mansour: You don't really keep modifying non-volatile memory.
+
+226
+00:23:52.150 --> 00:23:54.510
+Omar Mansour: It's typically a read-only memory.
+
+227
+00:23:55.690 --> 00:23:58.750
+Omar Mansour: So it is non-volatile, so what is the solution then?
+
+228
+00:23:59.670 --> 00:24:07.389
+Omar Mansour: The solution here is when Linux starts, It tells the CPU To use a different table.
+
+229
+00:24:08.440 --> 00:24:09.430
+Omar Mansour: Okay?
+
+230
+00:24:09.870 --> 00:24:12.460
+Omar Mansour: It tells the CPU to use a different table.
+
+231
+00:24:13.020 --> 00:24:15.379
+Omar Mansour: We're gonna call that remapping.
+
+232
+00:24:16.420 --> 00:24:18.010
+Omar Mansour: The interrupt vector table.
+
+233
+00:24:20.450 --> 00:24:22.380
+Omar Mansour: It must be remapped.
+
+234
+00:24:22.890 --> 00:24:29.369
+Omar Mansour: So take note of this, understand why it must be remapped, take notes. It's a very important thing.
+
+235
+00:24:32.560 --> 00:24:39.239
+Omar Mansour: Typically, it's either implemented by virtual memory, which we haven't studied yet, we're not going to study that until Lecture 8, or…
+
+236
+00:24:39.790 --> 00:24:45.999
+Omar Mansour: There is, in the CPU, Something that's called a vector table base register.
+
+237
+00:24:49.430 --> 00:24:56.290
+Omar Mansour: A vector table base register. That is a register that contains the address of the vector table.
+
+238
+00:24:59.040 --> 00:25:02.550
+Omar Mansour: So in this example, when I power up my system.
+
+239
+00:25:03.730 --> 00:25:07.819
+Omar Mansour: The vector table base register is pointing to address number 0.
+
+240
+00:25:09.620 --> 00:25:12.670
+Omar Mansour: But when Linux starts and gets up and running.
+
+241
+00:25:13.110 --> 00:25:19.239
+Omar Mansour: It's gonna have its own interrupt vector table, and that register is going to be pointing at that table.
+
+242
+00:25:19.940 --> 00:25:21.669
+Omar Mansour: Where is this register?
+
+243
+00:25:23.700 --> 00:25:25.240
+Omar Mansour: It's inside the CPU.
+
+244
+00:25:27.170 --> 00:25:28.500
+Omar Mansour: So let's go back.
+
+245
+00:25:29.740 --> 00:25:33.260
+Omar Mansour: And remember, what's inside the CPU, if you will recall.
+
+246
+00:25:35.660 --> 00:25:37.659
+Omar Mansour: We have a bunch of CPU registers.
+
+247
+00:25:44.460 --> 00:25:46.140
+Omar Mansour: Most of the registers.
+
+248
+00:25:46.810 --> 00:25:52.589
+Omar Mansour: Most of them are actually generic registers that are used just for commutations, but some registers
+
+249
+00:25:53.430 --> 00:25:56.160
+Omar Mansour: Are actually special purchase registers.
+
+250
+00:25:56.940 --> 00:26:00.759
+Omar Mansour: Last week, we talked about a very important special purpose register.
+
+251
+00:26:02.910 --> 00:26:04.590
+Omar Mansour: And I want to give you a hint.
+
+252
+00:26:05.500 --> 00:26:08.779
+Omar Mansour: Actually, we talked about a couple of important special purpose registers.
+
+253
+00:26:09.980 --> 00:26:11.650
+Omar Mansour: I'm gonna give you a hint.
+
+254
+00:26:13.960 --> 00:26:19.169
+Omar Mansour: Last week, we talked about the fact that the CPU is always fetching instructions.
+
+255
+00:26:19.320 --> 00:26:24.869
+Omar Mansour: And then executing the instructions. Fetching the next instruction, then executing the next instruction.
+
+256
+00:26:25.140 --> 00:26:28.339
+Omar Mansour: How does the CPU keep track of where the instruction is?
+
+257
+00:26:28.590 --> 00:26:30.949
+Omar Mansour: Program counter. A program counter.
+
+258
+00:26:31.220 --> 00:26:34.009
+Omar Mansour: The program counter is a CPU register.
+
+259
+00:26:34.870 --> 00:26:38.720
+Omar Mansour: Some of you might have encountered a different name, such as instruction pointer.
+
+260
+00:26:38.970 --> 00:26:42.099
+Omar Mansour: Depending on which course have you taken before in computer architecture.
+
+261
+00:26:42.250 --> 00:26:43.550
+Omar Mansour: Or where you've taken.
+
+262
+00:26:44.610 --> 00:26:45.690
+Omar Mansour: some…
+
+263
+00:26:46.670 --> 00:26:52.549
+Omar Mansour: Some people refer to it as the instruction pointer, others refer to it as the program counter. They both mean the same thing.
+
+264
+00:26:52.780 --> 00:26:56.999
+Omar Mansour: That is a special purpose register, it's not a generic register inside the CPU.
+
+265
+00:26:57.850 --> 00:27:00.259
+Omar Mansour: the program counter. And now we know.
+
+266
+00:27:00.870 --> 00:27:07.749
+Omar Mansour: There's an interrupt vector table, base register, it's another special register inside the CPU.
+
+267
+00:27:08.490 --> 00:27:15.769
+Omar Mansour: A third… yet very important special register inside the CPU is one that controls the mode of the CPU.
+
+268
+00:27:17.420 --> 00:27:24.629
+Omar Mansour: What are the two modes of the CPU from what we discussed last week? Privileged. Privileged and unprivileged. How do you control that?
+
+269
+00:27:27.090 --> 00:27:30.599
+Omar Mansour: via a control register inside the CPU,
+
+270
+00:27:30.700 --> 00:27:36.499
+Omar Mansour: that controls the mode of the CPU, and not only that, can also disable and enable interrupts.
+
+271
+00:27:36.730 --> 00:27:42.070
+Omar Mansour: So yes, you can write to a CPU register, Not one of those generic.
+
+272
+00:27:42.670 --> 00:27:45.359
+Omar Mansour: But one of the special registers.
+
+273
+00:27:45.820 --> 00:27:51.569
+Omar Mansour: So you can actually change the mode of the CPU from privileged to non-privileged, but not the other way around.
+
+274
+00:27:55.930 --> 00:27:57.110
+Omar Mansour: Okay.
+
+275
+00:27:58.130 --> 00:28:02.650
+Omar Mansour: So, let us proceed, because we still have a lot to cover. I'm going to have to move a bit quicker.
+
+276
+00:28:10.060 --> 00:28:11.870
+Omar Mansour: So now we know how to remap.
+
+277
+00:28:13.940 --> 00:28:16.890
+Omar Mansour: Now, it is also important to understand one more thing.
+
+278
+00:28:18.560 --> 00:28:24.690
+Omar Mansour: And I'm gonna go back to an example that we used last week. Who remembers that example from last week? Who remembers this?
+
+279
+00:28:27.080 --> 00:28:30.470
+Omar Mansour: One person? Who else does remember this?
+
+280
+00:28:30.660 --> 00:28:34.719
+Omar Mansour: If you don't remember, then you need to review the lecture notes before coming in.
+
+281
+00:28:35.520 --> 00:28:40.310
+Omar Mansour: Because now I'm gonna have to be forced to set up Or actually do a quiz.
+
+282
+00:28:40.970 --> 00:28:49.189
+Omar Mansour: Because it kind of eats up a lot of time if I keep reminding you, reminding you, reminding you. You should actually remember before coming in.
+
+283
+00:28:50.520 --> 00:28:52.570
+Omar Mansour: And a quiz would solve this problem.
+
+284
+00:28:55.000 --> 00:28:56.720
+Omar Mansour: So, in this example.
+
+285
+00:28:56.940 --> 00:29:07.010
+Omar Mansour: we have an almost trivial statement in a higher level language, such as C++, or C, or even Java, would be the same exact statement.
+
+286
+00:29:07.290 --> 00:29:11.760
+Omar Mansour: And we have a counter, and as we emphasized last week, a counter is merely
+
+287
+00:29:13.250 --> 00:29:20.330
+Omar Mansour: A location in memory. That's what a variable is. Not a counter, sorry. A variable is merely a location in memory.
+
+288
+00:29:20.440 --> 00:29:24.840
+Omar Mansour: My variable name here is called counter, so that means I have a location in memory.
+
+289
+00:29:25.280 --> 00:29:29.799
+Omar Mansour: That I'm referring to as counter, just naming some location in memory.
+
+290
+00:29:30.840 --> 00:29:35.800
+Omar Mansour: And assuming the value, There was 5.
+
+291
+00:29:36.760 --> 00:29:41.930
+Omar Mansour: So then, after executing this, C statement.
+
+292
+00:29:42.310 --> 00:29:44.300
+Omar Mansour: The value ends up becoming 6.
+
+293
+00:29:44.750 --> 00:29:52.510
+Omar Mansour: It's an almost trivial thing to do. I mean, incrementing a value, you know, post-increment is just an operation that you do on a regular basis.
+
+294
+00:29:53.540 --> 00:29:55.250
+Omar Mansour: I usually just don't think about it.
+
+295
+00:29:55.500 --> 00:30:09.430
+Omar Mansour: But it's actually more involved than that, as we have emphasized last week. It actually involves, first, moving, and we talked about this before, this is like a pound defined in C, dot equate counter with F230X. This means every
+
+296
+00:30:09.680 --> 00:30:24.409
+Omar Mansour: time we encounter the word counter, the compiler replaces… replaces it with this number, F230, and it's a hexadecimal number. So this means we're moving F230 into R2, and this is the address of the variable. This is the address of counter.
+
+297
+00:30:25.330 --> 00:30:29.380
+Omar Mansour: That is the first step. In the second step, we're going to be loading
+
+298
+00:30:29.880 --> 00:30:33.930
+Omar Mansour: And that's what this instruction does. It's a machine instruction that does load.
+
+299
+00:30:34.640 --> 00:30:42.630
+Omar Mansour: the information from the memory, Whose address is specified in R2. That's what the square brackets mean.
+
+300
+00:30:44.240 --> 00:30:48.149
+Omar Mansour: It means I have an address here that is the value in R2, that's the address.
+
+301
+00:30:48.550 --> 00:30:54.020
+Omar Mansour: You take the information at that address, it's like dereferencing a pointer, that's what it is.
+
+302
+00:30:54.290 --> 00:31:01.059
+Omar Mansour: So this is a pointer here in R2, it's pointing at some variable. I'm taking the value inside of that variable.
+
+303
+00:31:01.710 --> 00:31:05.259
+Omar Mansour: That's what the square bracket means. It means it's as if I'm dereferencing.
+
+304
+00:31:06.890 --> 00:31:08.729
+Omar Mansour: As if I'm dereferencing a pointer.
+
+305
+00:31:09.580 --> 00:31:24.659
+Omar Mansour: So then a value of 5 is now stored in R1, and then we increment, so now R1 has a… R1 has a value of 6, and then we store, which means we're taking the value from R1 into the memory whose address is in R2.
+
+306
+00:31:26.830 --> 00:31:27.870
+Omar Mansour: All right.
+
+307
+00:31:29.000 --> 00:31:35.049
+Omar Mansour: 4 machine instructions for that one single, little, almost trivial C statement.
+
+308
+00:31:36.190 --> 00:31:38.189
+Omar Mansour: That is an example we did before.
+
+309
+00:31:39.590 --> 00:31:40.660
+Omar Mansour: Last week.
+
+310
+00:31:40.870 --> 00:31:45.080
+Omar Mansour: So what are we trying… what am I trying to get into? Why am I bringing this example up?
+
+311
+00:31:46.510 --> 00:31:49.170
+Omar Mansour: To say, or to remind you, of the fact that
+
+312
+00:31:52.290 --> 00:31:54.910
+Omar Mansour: We need to be always able to save
+
+313
+00:31:55.670 --> 00:31:58.339
+Omar Mansour: Well, actually, if an interrupt happens.
+
+314
+00:32:00.120 --> 00:32:05.510
+Omar Mansour: let's say I executed the load, and then I executed the increment.
+
+315
+00:32:06.380 --> 00:32:09.250
+Omar Mansour: So at this point, R1 has a value of 6,
+
+316
+00:32:10.500 --> 00:32:12.979
+Omar Mansour: And R2 has the address of the variable.
+
+317
+00:32:13.610 --> 00:32:16.899
+Omar Mansour: So I'm using R1 and R2, that's a very important usage.
+
+318
+00:32:17.310 --> 00:32:24.649
+Omar Mansour: for this particular statement, R1 is holding a value of 6, R2 is holding a pointer to the variable.
+
+319
+00:32:26.210 --> 00:32:29.290
+Omar Mansour: Now, if an interrupt happens right
+
+320
+00:32:32.300 --> 00:32:35.310
+Omar Mansour: If an interrupt happens right at this point here.
+
+321
+00:32:36.080 --> 00:32:40.449
+Omar Mansour: The CPU finishes the instruction, then it starts running an interrupt service routine.
+
+322
+00:32:41.720 --> 00:32:46.850
+Omar Mansour: Now, the interrupt service routine will be doing lots and lots of computations.
+
+323
+00:32:47.470 --> 00:32:51.630
+Omar Mansour: And every computation, as you can see here, no matter how trivial it is.
+
+324
+00:32:51.750 --> 00:32:55.090
+Omar Mansour: is going to be using the generic CPU registers, right?
+
+325
+00:32:56.570 --> 00:33:01.389
+Omar Mansour: So the interrupt service routine is doing lots of computations, so it is using CPU registers.
+
+326
+00:33:01.620 --> 00:33:05.310
+Omar Mansour: Including R1, and R2.
+
+327
+00:33:06.670 --> 00:33:10.769
+Omar Mansour: So does it really destroy the values in R1 and R2?
+
+328
+00:33:12.000 --> 00:33:14.540
+Omar Mansour: This stores them in another cluster.
+
+329
+00:33:14.700 --> 00:33:16.950
+Omar Mansour: You know, they're where?
+
+330
+00:33:17.350 --> 00:33:20.980
+Omar Mansour: Well, you only have… okay, so let's say in a typical scenario.
+
+331
+00:33:25.970 --> 00:33:32.110
+Omar Mansour: Let's say, in a typical scenario, I have roughly 128 CPU registers.
+
+332
+00:33:34.020 --> 00:33:34.750
+Omar Mansour: Roughly.
+
+333
+00:33:35.130 --> 00:33:37.990
+Omar Mansour: It depends on the CPU. Some CPUs have 32 registers.
+
+334
+00:33:38.200 --> 00:33:41.850
+Omar Mansour: Others have 64, others have 128.
+
+335
+00:33:43.750 --> 00:33:44.770
+Omar Mansour: Okay.
+
+336
+00:33:45.010 --> 00:33:49.220
+Omar Mansour: Of those 128, you're going to be having roughly about 3
+
+337
+00:33:50.080 --> 00:33:52.849
+Omar Mansour: Four, at the most, special registers.
+
+338
+00:33:54.330 --> 00:33:56.059
+Omar Mansour: The rest are generic.
+
+339
+00:33:57.530 --> 00:34:05.699
+Omar Mansour: So, let's say my program was using the registers, as I have just emphasized, You know, this counter++ operation.
+
+340
+00:34:06.230 --> 00:34:15.839
+Omar Mansour: just use a couple of CPU registers, registers 1 and 2, and the interrupt service routine is running a lot of stuff, so it might be using a lot of registers.
+
+341
+00:34:16.850 --> 00:34:20.369
+Omar Mansour: So… It might destroy the values.
+
+342
+00:34:20.659 --> 00:34:23.669
+Omar Mansour: when it interrupted a process, so…
+
+343
+00:34:24.340 --> 00:34:26.209
+Omar Mansour: Who remembers what a process is?
+
+344
+00:34:27.550 --> 00:34:32.709
+Omar Mansour: We also refer to it as a job from last week. What is a process or a job from last week?
+
+345
+00:34:39.280 --> 00:34:44.679
+Omar Mansour: Oh, we're definitely gonna have to set up a quiz next week. We're gonna have a quiz next week, okay?
+
+346
+00:34:45.080 --> 00:34:47.730
+Omar Mansour: I'm gonna come here half an hour early so we can sleep in.
+
+347
+00:34:47.960 --> 00:34:49.429
+Omar Mansour: Make sure we got it right.
+
+348
+00:34:50.219 --> 00:34:52.800
+Omar Mansour: So you can start exactly at 6 o'clock.
+
+349
+00:34:54.500 --> 00:34:56.120
+Omar Mansour: Alright, so…
+
+350
+00:34:57.170 --> 00:35:02.590
+Omar Mansour: Because we cannot proceed until we remember all that stuff, so we definitely have to set up a quiz.
+
+351
+00:35:17.430 --> 00:35:19.169
+Omar Mansour: Okay, let us continue.
+
+352
+00:35:21.440 --> 00:35:22.840
+Omar Mansour: with the example.
+
+353
+00:35:36.210 --> 00:35:40.080
+Omar Mansour: A job is a program that is loaded in memory.
+
+354
+00:35:41.080 --> 00:35:44.799
+Omar Mansour: A program is typically In secondary storage.
+
+355
+00:35:45.220 --> 00:35:47.830
+Omar Mansour: the CPU can only fetch and execute
+
+356
+00:35:47.970 --> 00:35:52.029
+Omar Mansour: Machine instructions from the main memory, not from secondary storage.
+
+357
+00:35:53.500 --> 00:35:57.729
+Omar Mansour: So, a program has to be first loaded into secondary storage.
+
+358
+00:35:57.950 --> 00:36:01.029
+Omar Mansour: At this point, we refer to it as a drab.
+
+359
+00:36:01.720 --> 00:36:05.309
+Omar Mansour: As we emphasized last week, we can also refer to it as a process.
+
+360
+00:36:05.910 --> 00:36:08.509
+Omar Mansour: We can also refer to it as a task.
+
+361
+00:36:09.250 --> 00:36:11.729
+Omar Mansour: All three mean the same exact thing.
+
+362
+00:36:12.090 --> 00:36:14.290
+Omar Mansour: A job is a process, is a task.
+
+363
+00:36:16.250 --> 00:36:17.610
+Omar Mansour: So, moving on…
+
+364
+00:36:23.010 --> 00:36:25.740
+Omar Mansour: If we get interrupted right here.
+
+365
+00:36:25.890 --> 00:36:39.700
+Omar Mansour: The interrupt service routine may destroy the values inside of R1 and R2, so we have to save them somewhere. We don't save them in other registers, because other registers may also be used. We have to save them in the primary main memory.
+
+366
+00:36:40.650 --> 00:36:42.230
+Omar Mansour: We have to save them in memory.
+
+367
+00:36:43.190 --> 00:36:44.340
+Omar Mansour: Okay.
+
+368
+00:36:45.800 --> 00:36:47.010
+Omar Mansour: Possibly.
+
+369
+00:36:47.350 --> 00:36:49.080
+Omar Mansour: They get pushed into the stack.
+
+370
+00:36:49.920 --> 00:36:54.000
+Omar Mansour: That is the most common usage, the most common approach. So…
+
+371
+00:36:54.600 --> 00:36:57.650
+Omar Mansour: Every time you're gonna interrupt service routine.
+
+372
+00:36:58.060 --> 00:37:04.049
+Omar Mansour: At the beginning of the interrupt service routine, all of the CPU registers are pushed into the stack.
+
+373
+00:37:04.260 --> 00:37:12.700
+Omar Mansour: if I have a CPU with 128 registers, they all get pushed into the stack, and prior to the exit, prior to the exit of the interrupt service routine.
+
+374
+00:37:14.260 --> 00:37:17.370
+Omar Mansour: The registers are restored.
+
+375
+00:37:17.750 --> 00:37:18.870
+Omar Mansour: From the stack.
+
+376
+00:37:19.490 --> 00:37:20.500
+Omar Mansour: Alright?
+
+377
+00:37:23.850 --> 00:37:25.430
+Omar Mansour: Okay, very good.
+
+378
+00:37:25.780 --> 00:37:27.100
+Omar Mansour: Any questions?
+
+379
+00:37:29.250 --> 00:37:34.220
+Omar Mansour: Now, one thing I want to mention, one additional thing I want to mention about the bootloader is the fact that
+
+380
+00:37:36.130 --> 00:37:42.710
+Omar Mansour: Many systems come with two bootloader. One of them is called the primary bootloader, that is the one we discussed earlier.
+
+381
+00:37:42.990 --> 00:37:50.179
+Omar Mansour: So if I just say a bootloader, I mean the primary bootloader. Other systems come with a secondary bootloader.
+
+382
+00:37:51.000 --> 00:38:01.680
+Omar Mansour: The secondary bootloader is… so we have already established, first of all, the primary bootloader is the first bootloader we run in the system. It is in some non-volatile memory, such as a flash memory.
+
+383
+00:38:01.970 --> 00:38:03.760
+Omar Mansour: This is your BIOS system.
+
+384
+00:38:05.810 --> 00:38:11.889
+Omar Mansour: In some cases, you might have a secondary bootloader that is in the hard drive.
+
+385
+00:38:12.590 --> 00:38:18.730
+Omar Mansour: So the primary bootloader, instead of finding a kernel, it may find a secondary bootloader.
+
+386
+00:38:19.020 --> 00:38:24.579
+Omar Mansour: It loads and runs the secondary bootloader, and then the secondary bootloader is then gonna find the curve.
+
+387
+00:38:24.930 --> 00:38:31.869
+Omar Mansour: The advantage of that is, you know, for many reasons, you can do that, because first of all, you can have a much bigger program.
+
+388
+00:38:32.000 --> 00:38:51.490
+Omar Mansour: much easier to change or modify, and it's… many systems are dual boot systems. I don't know if you've tried that before. I've had it on my laptop. I can have a dual boot system, in which, at the beginning, I have to select whether I wish to boot Windows, or whether I wish to boot Linux.
+
+389
+00:38:51.990 --> 00:39:01.099
+Omar Mansour: And that selection happens using the secondary bootloader. A very common second reboot loader for Intel machines is Grub.
+
+390
+00:39:01.250 --> 00:39:03.779
+Omar Mansour: for embedded systems would be U-boot.
+
+391
+00:39:06.180 --> 00:39:09.819
+Omar Mansour: Okay, so this concludes our discussion of…
+
+392
+00:39:10.210 --> 00:39:16.409
+Omar Mansour: programs, interrupt service routines, interrupts, bootloaders, and so on. Now I want to talk about memories.
+
+393
+00:39:23.910 --> 00:39:26.959
+Omar Mansour: a memory… is a storage.
+
+394
+00:39:27.520 --> 00:39:28.650
+Omar Mansour: device.
+
+395
+00:39:29.070 --> 00:39:32.689
+Omar Mansour: And the smallest storage element is a bit.
+
+396
+00:39:34.300 --> 00:39:38.239
+Omar Mansour: A memory is often referred to as primary memory.
+
+397
+00:39:38.930 --> 00:39:40.520
+Omar Mansour: or primary storage.
+
+398
+00:39:40.790 --> 00:39:44.010
+Omar Mansour: Which is the main memory of the system, that is primary storage.
+
+399
+00:39:44.520 --> 00:39:48.949
+Omar Mansour: Secondary storage would be something like a hard drive or a flash disk.
+
+400
+00:39:51.370 --> 00:39:59.039
+Omar Mansour: The CPU is connected directly to primary storage, to your main memory. The CPU is not connected to your hard drive directly.
+
+401
+00:40:01.350 --> 00:40:08.169
+Omar Mansour: The CPU cannot access, cannot fetch machine instructions from the hard drive. You can always look at this picture here.
+
+402
+00:40:08.470 --> 00:40:10.930
+Omar Mansour: It's an important thing to remember from last week.
+
+403
+00:40:11.930 --> 00:40:15.840
+Omar Mansour: The CPU can only fetch instructions from the main memory.
+
+404
+00:40:16.260 --> 00:40:24.519
+Omar Mansour: The hard drive… It's connected to your system, Using device controllers.
+
+405
+00:40:25.960 --> 00:40:31.969
+Omar Mansour: The CPU cannot be fetching, especially that this is actually a serial communication system here.
+
+406
+00:40:32.100 --> 00:40:34.129
+Omar Mansour: The CPU cannot just fetch.
+
+407
+00:40:34.420 --> 00:40:38.960
+Omar Mansour: from some random location in the hard drive. It can only fetch by putting an address.
+
+408
+00:40:39.390 --> 00:40:41.380
+Omar Mansour: A redraw… a read signal.
+
+409
+00:40:42.490 --> 00:40:45.899
+Omar Mansour: A chip selects, and then it receives back an instruction.
+
+410
+00:40:46.730 --> 00:40:55.890
+Omar Mansour: As we discussed last week, the CP can only fetch machine instructions, can only access variables from the main memory, not from the hard drive. Keep that in mind.
+
+411
+00:40:56.190 --> 00:40:58.369
+Omar Mansour: If I have a program in the hard drive.
+
+412
+00:40:58.650 --> 00:41:04.949
+Omar Mansour: and I wish to run that program, I first have to load the program into memory, and then I can run that program, okay?
+
+413
+00:41:07.930 --> 00:41:09.450
+Omar Mansour: Back to our discussion.
+
+414
+00:41:10.960 --> 00:41:13.799
+Omar Mansour: The main memory, which is what we're talking about.
+
+415
+00:41:17.220 --> 00:41:22.029
+Omar Mansour: contains a bunch of storage elements. The smallest storage element is a bit.
+
+416
+00:41:22.320 --> 00:41:27.390
+Omar Mansour: A bit, maybe holding a value that's a 0 could be a value that's a 1.
+
+417
+00:41:28.290 --> 00:41:32.190
+Omar Mansour: We concatenate 8 bits to form a byte.
+
+418
+00:41:32.880 --> 00:41:39.000
+Omar Mansour: So, a byte can hold a value if it's an unsigned value from 0 to 255.
+
+419
+00:41:39.740 --> 00:41:57.729
+Omar Mansour: It can also hold, instead, assigned value from minus 128 to plus 127. In both cases, the possible values it can hold is… the number of possible values a byte can hold, which is 8 bits, is 2 to the power of 8, which is 256.
+
+420
+00:41:58.100 --> 00:42:02.189
+Omar Mansour: Is there 0 to 255, or minus 128 to plus 127?
+
+421
+00:42:02.580 --> 00:42:06.369
+Omar Mansour: In all cases, 256 possible values.
+
+422
+00:42:07.810 --> 00:42:09.470
+Omar Mansour: Any questions about that?
+
+423
+00:42:11.180 --> 00:42:12.260
+Omar Mansour: Very good.
+
+424
+00:42:12.720 --> 00:42:17.890
+Omar Mansour: award… Is the computer's native unit of data.
+
+425
+00:42:19.850 --> 00:42:26.390
+Omar Mansour: In some systems, 64-bit systems, I can have a word that is 64 bits.
+
+426
+00:42:26.710 --> 00:42:30.399
+Omar Mansour: But if I have a 32-bit system, the word is 32 bits.
+
+427
+00:42:31.710 --> 00:42:34.469
+Omar Mansour: Typically, in all of your laptops today.
+
+428
+00:42:35.660 --> 00:42:39.589
+Omar Mansour: Your board is 64 bits, because all of your laptops today
+
+429
+00:42:39.760 --> 00:42:42.409
+Omar Mansour: I'm not saying 10 years ago, I'm saying today.
+
+430
+00:42:42.570 --> 00:42:46.049
+Omar Mansour: Your laptops are 64-bit computing systems.
+
+431
+00:42:47.120 --> 00:42:48.449
+Omar Mansour: So this means…
+
+432
+00:42:51.190 --> 00:42:58.080
+Omar Mansour: the word in your computer, which is your native unit of data, is 64 bits. How many bytes is that?
+
+433
+00:42:59.280 --> 00:43:01.319
+Omar Mansour: It's 8 bytes.
+
+434
+00:43:01.950 --> 00:43:04.509
+Omar Mansour: And I want to go back to this picture here.
+
+435
+00:43:04.760 --> 00:43:08.620
+Omar Mansour: That means… In your systems today.
+
+436
+00:43:09.900 --> 00:43:13.220
+Omar Mansour: Every CPU register is 64 bits.
+
+437
+00:43:15.160 --> 00:43:23.139
+Omar Mansour: And I have roughly… somewhere between 32 and 128 CPU registers, and each one of them is 64 bits.
+
+438
+00:43:24.760 --> 00:43:29.560
+Omar Mansour: Also, the data bus is 64 bits, and the address bus is 64 bits.
+
+439
+00:43:30.810 --> 00:43:32.860
+Omar Mansour: That is in a 64-bit system.
+
+440
+00:43:33.270 --> 00:43:38.229
+Omar Mansour: In a 32-bit system, Everything I talked about is there.
+
+441
+00:43:38.360 --> 00:43:45.549
+Omar Mansour: Except that that data bus is 32 bits, address bus is 32 bits, CPU registers are 32 bits each.
+
+442
+00:43:47.060 --> 00:43:48.829
+Omar Mansour: So this presents a limitation.
+
+443
+00:43:49.300 --> 00:43:54.100
+Omar Mansour: for 32-bit systems. What is the limitation that we have here for the size of the memory?
+
+444
+00:44:00.650 --> 00:44:02.879
+Omar Mansour: What is the memory limit?
+
+445
+00:44:04.050 --> 00:44:08.119
+Omar Mansour: Meaning, what is the maximum amount of memory I can have in a 32-bit system?
+
+446
+00:44:08.690 --> 00:44:09.710
+Omar Mansour: Do you ready?
+
+447
+00:44:18.760 --> 00:44:20.839
+Omar Mansour: Well, let's absorb what I just said.
+
+448
+00:44:24.370 --> 00:44:27.999
+Omar Mansour: In a 32-bit system, how big is the data bus? How wide?
+
+449
+00:44:28.870 --> 00:44:31.079
+Omar Mansour: Very good. How wide is the address bus?
+
+450
+00:44:31.660 --> 00:44:34.209
+Omar Mansour: 32, very good.
+
+451
+00:44:34.450 --> 00:44:39.019
+Omar Mansour: So let's actually emphasize a few things, and then we can hopefully try to answer that question.
+
+452
+00:44:42.760 --> 00:44:44.160
+Omar Mansour: every memory.
+
+453
+00:44:49.910 --> 00:44:53.879
+Omar Mansour: Has some signals to control it, binary signals, ones and zeros.
+
+454
+00:44:54.480 --> 00:45:03.680
+Omar Mansour: every discussion we have in this course is going to be… I mean, we never study anything here at the electrical level, we're studying things at the binary Boolean algebra level.
+
+455
+00:45:04.350 --> 00:45:12.180
+Omar Mansour: Every signal here, this is a single binary bit. It could be a 1 or a 0. We have many memories in our system.
+
+456
+00:45:12.460 --> 00:45:18.669
+Omar Mansour: a memory has to be selected. Just like in every computer system today, that we have today, I mean.
+
+457
+00:45:19.450 --> 00:45:36.500
+Omar Mansour: Typically, you'd have more than one CPU. By the same argument, you have more than one memory. I've already emphasized that at least I would need to have one non-volatile memory, typically a flash, and also I would have RAM, so these are just two memories, so at least you have two different types of memories.
+
+458
+00:45:36.940 --> 00:45:42.530
+Omar Mansour: Every memory needs to have a chip select. It means, yes, the CPU's trying to access that memory.
+
+459
+00:45:44.560 --> 00:45:46.409
+Omar Mansour: A read or write signal.
+
+460
+00:45:46.580 --> 00:45:51.179
+Omar Mansour: telling the memory whether I actually want to read a byte, or a word.
+
+461
+00:45:51.340 --> 00:45:54.560
+Omar Mansour: or whether I want to write a bite or award.
+
+462
+00:45:54.820 --> 00:45:57.339
+Omar Mansour: Then we have an address bus and a data bus.
+
+463
+00:46:00.800 --> 00:46:04.550
+Omar Mansour: Why do we have an address bus? Because I need to be able to select
+
+464
+00:46:04.930 --> 00:46:07.370
+Omar Mansour: One of the bytes within the memory.
+
+465
+00:46:11.610 --> 00:46:16.900
+Omar Mansour: What does that mean? Well, it means if you wish to read from the memory, you cannot read
+
+466
+00:46:17.020 --> 00:46:22.969
+Omar Mansour: All the entire memory, you're only going to be reading one byte at a time, or maybe one word at a time, to be more accurate.
+
+467
+00:46:24.920 --> 00:46:26.760
+Omar Mansour: Well, let me ask you a question.
+
+468
+00:46:27.100 --> 00:46:30.150
+Omar Mansour: How much non… how much memory do you have in your laptop, sir?
+
+469
+00:46:34.470 --> 00:46:35.580
+Omar Mansour: Black, 12.
+
+470
+00:46:35.880 --> 00:46:40.100
+Omar Mansour: Huh? My puncture is how? 512? Yeah.
+
+471
+00:46:40.380 --> 00:46:45.630
+Omar Mansour: That's not the memory. I didn't need memory? I think 16. 16 gigabytes.
+
+472
+00:46:45.900 --> 00:46:47.969
+Omar Mansour: 16 gigabytes. What about you?
+
+473
+00:46:48.900 --> 00:46:58.420
+Omar Mansour: Huh? 32 gigabytes, he has a bigger computer. All right, so one of your colleagues had 16, another one had 32 gigabytes. Fantastic.
+
+474
+00:46:59.200 --> 00:47:02.039
+Omar Mansour: So how many bytes is that? Do you have in your memory? How many bytes?
+
+475
+00:47:04.450 --> 00:47:07.310
+Omar Mansour: You have 32 gigabytes, how many bytes is that?
+
+476
+00:47:07.790 --> 00:47:08.580
+Omar Mansour: X.
+
+477
+00:47:08.760 --> 00:47:09.710
+Omar Mansour: Huh?
+
+478
+00:47:10.560 --> 00:47:13.150
+Omar Mansour: How's that? He said 32, why would you say 4?
+
+479
+00:47:14.300 --> 00:47:17.230
+Omar Mansour: He said he has 32 gigabytes, how many bytes is that?
+
+480
+00:47:21.340 --> 00:47:25.419
+Omar Mansour: In English, is it… okay, is it 32 million and a few more?
+
+481
+00:47:29.010 --> 00:47:31.180
+Omar Mansour: What's a gig, is the question, really.
+
+482
+00:47:31.930 --> 00:47:34.220
+Omar Mansour: What's a gig?
+
+483
+00:47:34.740 --> 00:47:37.819
+Omar Mansour: Huh? Tutu-Partiri, what's that in English?
+
+484
+00:47:39.020 --> 00:47:41.019
+Omar Mansour: Roughly. A balance.
+
+485
+00:47:42.380 --> 00:47:44.820
+Omar Mansour: Is it about, 1,000 bytes?
+
+486
+00:47:45.260 --> 00:47:45.940
+Omar Mansour: Bill.
+
+487
+00:47:46.210 --> 00:47:52.629
+Omar Mansour: Huh? A billion? A billion. It's about a billion bytes. So a gig is about a billion bytes, okay?
+
+488
+00:47:53.270 --> 00:47:59.020
+Omar Mansour: point I'm trying to make is that you have so many, many, many, many, many bytes in your memory. When you're trying to read.
+
+489
+00:47:59.340 --> 00:48:06.259
+Omar Mansour: Perfection instruction, you're not reading 32 billion bytes at the same time, are you?
+
+490
+00:48:06.820 --> 00:48:11.790
+Omar Mansour: You're only reading… One byte, or maybe 8 bytes at the most, that is the word.
+
+491
+00:48:13.140 --> 00:48:21.589
+Omar Mansour: that you have in your systems. You're either reading, possibly, that is the smallest addressable unit, the smallest accessible unit is a byte.
+
+492
+00:48:21.760 --> 00:48:23.880
+Omar Mansour: I cannot access a bit.
+
+493
+00:48:25.060 --> 00:48:40.229
+Omar Mansour: So that's another thing to keep in mind. In any memory today, even though the smallest unit of storage is a bit, could be 1 or a 0, the smallest accessible unit, meaning the smallest unit that I can read is a byte.
+
+494
+00:48:42.150 --> 00:48:43.970
+Omar Mansour: A byte is 8 bits, okay?
+
+495
+00:48:44.300 --> 00:48:48.499
+Omar Mansour: So now, he has 32 billion bytes.
+
+496
+00:48:49.810 --> 00:48:58.069
+Omar Mansour: I'm not going to be reading all 32 billion bytes every time the CPU wants to fetch a machine instruction, so I'm going to be reading all
+
+497
+00:48:58.430 --> 00:49:03.879
+Omar Mansour: 32 billion bytes, and finding out where the machine instruction is, it's only going to be reading
+
+498
+00:49:04.980 --> 00:49:06.740
+Omar Mansour: At least one byte.
+
+499
+00:49:06.900 --> 00:49:08.590
+Omar Mansour: That is the smallest unit.
+
+500
+00:49:08.750 --> 00:49:12.249
+Omar Mansour: It's the smallest accessible storage unit is one byte.
+
+501
+00:49:12.730 --> 00:49:16.259
+Omar Mansour: Like a char. A char is a single byte, you all know that, right?
+
+502
+00:49:17.020 --> 00:49:21.820
+Omar Mansour: A char is a single byte. If I declare an int, how many bytes is that?
+
+503
+00:49:22.460 --> 00:49:26.080
+Omar Mansour: 4. Typically, an int is 4, but what about a double?
+
+504
+00:49:26.530 --> 00:49:27.200
+Omar Mansour: Thanks.
+
+505
+00:49:29.130 --> 00:49:31.560
+Omar Mansour: So, one is saying 64, and one is…
+
+506
+00:49:32.050 --> 00:49:36.330
+Omar Mansour: 8 bytes. A double is 8 bytes. What about a float?
+
+507
+00:49:39.980 --> 00:49:42.319
+Omar Mansour: A floating point number, a float.
+
+508
+00:49:42.690 --> 00:49:43.870
+Omar Mansour: How many bites?
+
+509
+00:49:45.380 --> 00:49:51.369
+Omar Mansour: It's 4. A double is 8, a float is 4, an integer is typically 4. Okay.
+
+510
+00:49:51.830 --> 00:49:53.270
+Omar Mansour: We're getting somewhere.
+
+511
+00:49:54.480 --> 00:49:59.329
+Omar Mansour: So clearly, I don't want to be accessing all billions of bytes in my memory, I want to access
+
+512
+00:49:59.560 --> 00:50:02.239
+Omar Mansour: If it's a char, I just want to access one byte.
+
+513
+00:50:03.400 --> 00:50:07.900
+Omar Mansour: How do I do that? Well, the CPU puts the correct address.
+
+514
+00:50:09.230 --> 00:50:16.720
+Omar Mansour: So the address specifies which of the billions of bytes Do we wish to access?
+
+515
+00:50:17.820 --> 00:50:22.930
+Omar Mansour: That's what the job of the address is. So the address is always a byte address.
+
+516
+00:50:25.140 --> 00:50:27.410
+Omar Mansour: Can you see now what the limitation is?
+
+517
+00:50:29.790 --> 00:50:32.600
+Omar Mansour: If I have 32 bits for the addressing.
+
+518
+00:50:33.050 --> 00:50:36.630
+Omar Mansour: What is the maximum memory I can have in terms of number of bytes?
+
+519
+00:50:38.330 --> 00:50:41.380
+Omar Mansour: The smallest addressable unit is a byte.
+
+520
+00:50:41.670 --> 00:50:48.860
+Omar Mansour: The address signals, The address bus, and as we emphasized last week, a bus is a group of signals
+
+521
+00:50:49.990 --> 00:50:51.879
+Omar Mansour: If I have 32,
+
+522
+00:50:52.640 --> 00:50:58.020
+Omar Mansour: would be the width of my address bus, that means I have 32 address signals, 0 all the way to 31.
+
+523
+00:50:58.570 --> 00:51:01.239
+Omar Mansour: What is the maximum memory I can have?
+
+524
+00:51:08.000 --> 00:51:14.220
+Omar Mansour: Let me repeat what we just said earlier. The address bus specifies which byte
+
+525
+00:51:14.880 --> 00:51:18.670
+Omar Mansour: Inside this big, billion of bytes type memory.
+
+526
+00:51:19.560 --> 00:51:22.779
+Omar Mansour: It specifies which byte am I trying to access.
+
+527
+00:51:24.610 --> 00:51:27.070
+Omar Mansour: If I only have 32 address bits.
+
+528
+00:51:29.350 --> 00:51:32.510
+Omar Mansour: This puts an upper limit on the size of the memory.
+
+529
+00:51:32.820 --> 00:51:33.960
+Omar Mansour: What is it?
+
+530
+00:51:45.440 --> 00:51:47.069
+Omar Mansour: It is still a part of 32.
+
+531
+00:51:47.280 --> 00:51:48.549
+Omar Mansour: to the part of N.
+
+532
+00:51:50.070 --> 00:51:55.089
+Omar Mansour: Because that's how… that's, you know, that's how many values I can have
+
+533
+00:51:55.440 --> 00:51:58.880
+Omar Mansour: Using 32 bits. What is 2 to the power of 32?
+
+534
+00:52:00.090 --> 00:52:02.469
+Omar Mansour: You know that to the power of theory is a gig.
+
+535
+00:52:02.940 --> 00:52:04.270
+Omar Mansour: 4 gig.
+
+536
+00:52:04.670 --> 00:52:08.699
+Omar Mansour: So clearly, your laptops cannot be 32 bits.
+
+537
+00:52:09.210 --> 00:52:23.539
+Omar Mansour: A laptop that has 32-bit… a 32-bit system can only address, theoretically, can only address 4 gigabytes of memory. That's why we're all running with 64-bit systems today, okay?
+
+538
+00:52:25.090 --> 00:52:26.440
+Omar Mansour: Very good.
+
+539
+00:52:31.840 --> 00:52:34.310
+Omar Mansour: So, if I have only 16
+
+540
+00:52:35.820 --> 00:52:46.269
+Omar Mansour: bit address bus, I can only access 64K, 32-bit will give me 4GB, 2 to the power of n, N being the number of bits in my address bus, which is also
+
+541
+00:52:46.740 --> 00:52:49.029
+Omar Mansour: the system itself.
+
+542
+00:52:50.090 --> 00:52:55.680
+Omar Mansour: Very good. Now we can also have, as we emphasized before, volatile versus non-volatile.
+
+543
+00:52:56.300 --> 00:52:59.260
+Omar Mansour: A non-volatile memory is typically read-only.
+
+544
+00:53:00.950 --> 00:53:06.699
+Omar Mansour: You cannot just keep writing to a non-voltile memory, you can, but it just takes an awfully long time. It takes seconds.
+
+545
+00:53:07.620 --> 00:53:10.230
+Omar Mansour: Or, to be more accurate, it takes milliseconds.
+
+546
+00:53:12.270 --> 00:53:24.199
+Omar Mansour: Non-volatile memory could be ROM, which is read-only, you cannot just… you cannot just write it. Electrically erasable programmable ROM, or a very special type of e-square PROM that's called flash memory.
+
+547
+00:53:24.510 --> 00:53:31.019
+Omar Mansour: Alternatively, random access memory means… I can read and write to that memory.
+
+548
+00:53:31.340 --> 00:53:41.000
+Omar Mansour: And also, it means it is volatile memory. Means I power off the system, I power it back on, and the information is gone.
+
+549
+00:53:41.530 --> 00:53:43.140
+Omar Mansour: It's not there no more.
+
+550
+00:53:44.470 --> 00:53:45.750
+Omar Mansour: Even worse.
+
+551
+00:53:46.070 --> 00:53:47.290
+Omar Mansour: Even worse.
+
+552
+00:53:47.400 --> 00:53:51.740
+Omar Mansour: By power of the system, the information does not persist.
+
+553
+00:53:51.870 --> 00:54:01.380
+Omar Mansour: But it's even worse than that. I don't get zeros in the memory. The memory doesn't get zeroed out when I power up the system. It actually gets random
+
+554
+00:54:01.920 --> 00:54:03.020
+Omar Mansour: Values.
+
+555
+00:54:04.560 --> 00:54:09.960
+Omar Mansour: So, if this memory is… a volatile memory, meaning a RAM,
+
+556
+00:54:10.250 --> 00:54:21.889
+Omar Mansour: I power it off, and I power it back on, and I get random ones and zeros everywhere. I don't get valid values, so that's really not a good thing. But that's how it is. Any questions?
+
+557
+00:54:23.290 --> 00:54:27.999
+Omar Mansour: Okay, now… Just some terminology here, a kilobyte is…
+
+558
+00:54:28.600 --> 00:54:40.149
+Omar Mansour: 1024 bytes. It's not 1,000 bytes, it's 1024. A megabyte is 1024 multiplied by 1024. A gig is 1024 to the power of 3.
+
+559
+00:54:40.270 --> 00:54:42.920
+Omar Mansour: But what is 1024? It's 2 to the power of what?
+
+560
+00:54:43.770 --> 00:54:45.100
+Omar Mansour: To the part of 10.
+
+561
+00:54:45.430 --> 00:54:50.739
+Omar Mansour: So really, this means a kilobyte is 2 to the power of 10, a megabyte is 2 to the power of 20,
+
+562
+00:54:51.080 --> 00:54:59.669
+Omar Mansour: A gig is stored apart of 30, a terabyte is stood apart of 40, a petabyte is stood up out of 50, an exabyte is stood apart of 60.
+
+563
+00:55:00.460 --> 00:55:01.480
+Omar Mansour: Alright?
+
+564
+00:55:04.610 --> 00:55:05.790
+Omar Mansour: registers.
+
+565
+00:55:06.420 --> 00:55:07.720
+Omar Mansour: registers!
+
+566
+00:55:08.280 --> 00:55:10.360
+Omar Mansour: Are very similar to memories.
+
+567
+00:55:10.790 --> 00:55:13.370
+Omar Mansour: But they have a very important feature.
+
+568
+00:55:13.890 --> 00:55:15.669
+Omar Mansour: An ultra-important feature.
+
+569
+00:55:16.090 --> 00:55:17.850
+Omar Mansour: They still hold values.
+
+570
+00:55:18.390 --> 00:55:22.180
+Omar Mansour: Binary values, because that is what we deal with here in computer systems.
+
+571
+00:55:22.330 --> 00:55:25.390
+Omar Mansour: Values are binary, they're either 1 or 0.
+
+572
+00:55:25.930 --> 00:55:34.590
+Omar Mansour: So, registers do also hold information. They store information. It's another primary memory. It stores information.
+
+573
+00:55:35.660 --> 00:55:39.169
+Omar Mansour: But there's something very important about CPU… about registers in general.
+
+574
+00:55:40.340 --> 00:55:46.810
+Omar Mansour: Which is that… The information stored inside a registered bit
+
+575
+00:55:47.100 --> 00:55:49.409
+Omar Mansour: Talk about one bit inside a register.
+
+576
+00:55:49.770 --> 00:55:53.649
+Omar Mansour: The information stored inside a bit within a register.
+
+577
+00:55:55.410 --> 00:55:58.189
+Omar Mansour: It's not just being saved and stored there.
+
+578
+00:55:58.490 --> 00:56:01.580
+Omar Mansour: But it also can go into somewhere else.
+
+579
+00:56:02.760 --> 00:56:06.980
+Omar Mansour: Into some logic function that is outside of that Visitor.
+
+580
+00:56:07.980 --> 00:56:11.800
+Omar Mansour: For example, I can take a wire.
+
+581
+00:56:12.690 --> 00:56:20.670
+Omar Mansour: from a register bit and connect it to a light bulb, an LED, light-emitting diode, like a light bulb or something.
+
+582
+00:56:21.650 --> 00:56:24.220
+Omar Mansour: And when the bit has a value of 1,
+
+583
+00:56:25.100 --> 00:56:26.849
+Omar Mansour: The bulb is gonna be lit.
+
+584
+00:56:26.970 --> 00:56:29.240
+Omar Mansour: If the bit has a value of 0,
+
+585
+00:56:29.610 --> 00:56:31.870
+Omar Mansour: The light bulb is not going to be lit.
+
+586
+00:56:32.800 --> 00:56:34.580
+Omar Mansour: I cannot do that with a memory.
+
+587
+00:56:34.960 --> 00:56:37.189
+Omar Mansour: So what I'm trying to emphasize here is that
+
+588
+00:56:38.380 --> 00:56:42.749
+Omar Mansour: Registers can store information, just like memories do.
+
+589
+00:56:43.690 --> 00:56:47.919
+Omar Mansour: But also the information stored, be it a 1 or a 0,
+
+590
+00:56:48.770 --> 00:56:54.449
+Omar Mansour: per bit can actually go into some external function, some external logic function.
+
+591
+00:56:54.570 --> 00:56:56.590
+Omar Mansour: Because we're still dealing with ones and zeros.
+
+592
+00:56:57.030 --> 00:56:59.919
+Omar Mansour: So that's a very important feature. In fact.
+
+593
+00:57:00.410 --> 00:57:04.410
+Omar Mansour: This is how computers can communicate with the rest of the universe.
+
+594
+00:57:05.230 --> 00:57:09.040
+Omar Mansour: Without registers, a computer will be trapped.
+
+595
+00:57:09.340 --> 00:57:14.970
+Omar Mansour: Like, a person who doesn't… who has a brain, who's thinking, but a person who doesn't have any eyes.
+
+596
+00:57:15.270 --> 00:57:16.829
+Omar Mansour: Doesn't have any hearing.
+
+597
+00:57:17.110 --> 00:57:18.920
+Omar Mansour: Does it have any sense of touch?
+
+598
+00:57:19.110 --> 00:57:22.549
+Omar Mansour: No sense of taste, no sensory cells at all.
+
+599
+00:57:24.900 --> 00:57:33.580
+Omar Mansour: And no ability to move anything, that person will be trapped inside his own head, unable to hear, unable to see, unable to move anything.
+
+600
+00:57:33.790 --> 00:57:35.750
+Omar Mansour: That would be what a computer is.
+
+601
+00:57:36.380 --> 00:57:42.440
+Omar Mansour: So, registers allow a computer To communicate with the outside universe.
+
+602
+00:57:42.640 --> 00:57:43.969
+Omar Mansour: Memories do not.
+
+603
+00:57:45.390 --> 00:57:50.849
+Omar Mansour: And I can have a register where the information can go out.
+
+604
+00:57:51.140 --> 00:57:58.189
+Omar Mansour: into some other logic function, and I can have the opposite. I can have a register where information can feed into that register.
+
+605
+00:57:58.790 --> 00:58:03.440
+Omar Mansour: This is precisely how a keyboard Communicates with the computer.
+
+606
+00:58:04.280 --> 00:58:07.479
+Omar Mansour: the keyboard, Has a bunch of keys.
+
+607
+00:58:08.270 --> 00:58:14.940
+Omar Mansour: And they give values on some registers. Every time you click on a key, some value is registered.
+
+608
+00:58:16.350 --> 00:58:21.509
+Omar Mansour: Typically in a keyboard, When you click, you get 128…
+
+609
+00:58:21.640 --> 00:58:28.260
+Omar Mansour: Sorry, you get 8 bits, so you typically can get something like 256 different values with every keystroke.
+
+610
+00:58:28.500 --> 00:58:29.470
+Omar Mansour: Alright?
+
+611
+00:58:34.250 --> 00:58:39.729
+Omar Mansour: So that's one way of interfacing into a computer, is using registers.
+
+612
+00:58:41.090 --> 00:58:42.700
+Omar Mansour: Any questions about that?
+
+613
+00:58:45.530 --> 00:58:49.559
+Omar Mansour: And again, those registers could be control registers.
+
+614
+00:58:49.820 --> 00:58:54.320
+Omar Mansour: You set the value to control some external function, or they could be status registers.
+
+615
+00:58:54.530 --> 00:58:58.609
+Omar Mansour: They can read… Information about the outside universe.
+
+616
+00:58:59.070 --> 00:59:00.430
+Omar Mansour: Like a keyboard.
+
+617
+00:59:00.640 --> 00:59:06.719
+Omar Mansour: That would be feeding into a typical keyboard feeds into an 8-bit status register.
+
+618
+00:59:06.920 --> 00:59:09.300
+Omar Mansour: So that way, you can actually see
+
+619
+00:59:10.030 --> 00:59:14.979
+Omar Mansour: you know, what the keystroke was. You have 256 possible values.
+
+620
+00:59:17.290 --> 00:59:22.440
+Omar Mansour: Status registers could be other things, for example, a network interface card.
+
+621
+00:59:23.000 --> 00:59:28.769
+Omar Mansour: You can have a control register and a network interface card, and you can tell it to start transferring a packet.
+
+622
+00:59:29.580 --> 00:59:31.379
+Omar Mansour: Packet send, for example.
+
+623
+00:59:31.580 --> 00:59:34.280
+Omar Mansour: That would be a bit in a controlled register.
+
+624
+00:59:34.700 --> 00:59:43.170
+Omar Mansour: I can control an external motor, such as the one that just opened here. That screen opened and closed when we first came in.
+
+625
+00:59:43.770 --> 00:59:53.150
+Omar Mansour: This can be done by a computer, of course, because all we have here is a computer. I tell the computer to turn… to close the screen or to open the screen, and it does it.
+
+626
+00:59:53.840 --> 00:59:56.070
+Omar Mansour: And it does it by control registers.
+
+627
+00:59:56.720 --> 01:00:02.169
+Omar Mansour: Maybe it controls a motor. It tells the motor to rotate. It tells the motor to start.
+
+628
+01:00:03.170 --> 01:00:09.319
+Omar Mansour: Alternatively, I can have status registers. For example, if I have a network interface card, when a packet comes in.
+
+629
+01:00:10.200 --> 01:00:13.360
+Omar Mansour: When a packet comes in, there will be a status register.
+
+630
+01:00:13.800 --> 01:00:21.180
+Omar Mansour: that is set to a 1 means there's a packet that arrived. If no packet has ever come in, the status register will be as you.
+
+631
+01:00:22.850 --> 01:00:23.930
+Omar Mansour: Okay?
+
+632
+01:00:25.080 --> 01:00:29.830
+Omar Mansour: Very good. So… Registers can exist in two main locations.
+
+633
+01:00:30.190 --> 01:00:34.289
+Omar Mansour: They may exist inside the CPU, because we have talked about them already.
+
+634
+01:00:34.420 --> 01:00:37.069
+Omar Mansour: Every CPU has a bunch of registers.
+
+635
+01:00:37.620 --> 01:00:43.969
+Omar Mansour: Every register, in this case, could be… if it's a 64-bit system, the registers have 64 bits.
+
+636
+01:00:44.990 --> 01:00:47.760
+Omar Mansour: And yes, they hold value, just like memories do.
+
+637
+01:00:48.660 --> 01:00:54.529
+Omar Mansour: But also, those values can feed into some… Logic, some external logic function.
+
+638
+01:00:55.210 --> 01:01:00.169
+Omar Mansour: For example, There's a special register that controls the mode of the CPU.
+
+639
+01:01:01.470 --> 01:01:03.309
+Omar Mansour: Yeah, it's holding a value.
+
+640
+01:01:03.780 --> 01:01:13.059
+Omar Mansour: That value could be a 0 or a 1 for the mode, whether it's privileged or unprivileged, but that value goes to some external function that controls the mode of the CPU.
+
+641
+01:01:14.490 --> 01:01:23.379
+Omar Mansour: Alternatively, Another register bit, meaning another bit inside of the control register of the CPU, Can turn off interrupts.
+
+642
+01:01:24.330 --> 01:01:26.429
+Omar Mansour: So I can have a register.
+
+643
+01:01:27.150 --> 01:01:30.450
+Omar Mansour: A control register that says, disable interrupts.
+
+644
+01:01:31.190 --> 01:01:34.310
+Omar Mansour: Another control register that says, MODE.
+
+645
+01:01:34.790 --> 01:01:36.940
+Omar Mansour: Privileged versus unprivileged.
+
+646
+01:01:37.740 --> 01:01:40.580
+Omar Mansour: Privileged would be a 0, unprivileged would be a 1.
+
+647
+01:01:41.610 --> 01:01:45.370
+Omar Mansour: So registers could be inside the CPU, Indeed.
+
+648
+01:01:45.660 --> 01:01:48.229
+Omar Mansour: You can also be inside of device controllers.
+
+649
+01:01:49.050 --> 01:01:54.300
+Omar Mansour: Modern device controllers. We talked about them last week, who remembers? What's a device controller?
+
+650
+01:01:59.910 --> 01:02:01.820
+Omar Mansour: What is a device controller?
+
+651
+01:02:03.420 --> 01:02:07.380
+Omar Mansour: Is it, like, what connects to, I.O. peripherals?
+
+652
+01:02:07.870 --> 01:02:11.470
+Omar Mansour: It connects an I.O. device, To what?
+
+653
+01:02:11.970 --> 01:02:13.390
+Omar Mansour: So…
+
+654
+01:02:13.930 --> 01:02:20.550
+Omar Mansour: To your system. To my system. Meaning to my memory bus, meaning to my data bus, and to my address bus.
+
+655
+01:02:21.000 --> 01:02:32.100
+Omar Mansour: Going back here… a device controller, connects… External devices, like a keyboard.
+
+656
+01:02:33.980 --> 01:02:36.900
+Omar Mansour: Keyboard doesn't have a data bus, doesn't have an address bus.
+
+657
+01:02:37.310 --> 01:02:39.190
+Omar Mansour: Used to have a device controller.
+
+658
+01:02:39.770 --> 01:02:43.659
+Omar Mansour: And the device controller is then going to be able to
+
+659
+01:02:43.810 --> 01:02:50.610
+Omar Mansour: Accept an address, and either provide data, or accept data From the system bus.
+
+660
+01:02:51.700 --> 01:02:53.570
+Omar Mansour: A bus is a group of signals.
+
+661
+01:02:53.760 --> 01:02:54.770
+Omar Mansour: Okay?
+
+662
+01:02:55.820 --> 01:03:01.770
+Omar Mansour: So, device controller… allows me It connects from the assistant bus from one side.
+
+663
+01:03:02.010 --> 01:03:04.319
+Omar Mansour: And some device on the other side.
+
+664
+01:03:05.850 --> 01:03:08.230
+Omar Mansour: So it does contain registers.
+
+665
+01:03:09.490 --> 01:03:11.290
+Omar Mansour: Why does it contain registers?
+
+666
+01:03:12.640 --> 01:03:15.580
+Omar Mansour: Because that is how the CPU interacts with devices.
+
+667
+01:03:16.200 --> 01:03:19.209
+Omar Mansour: Using control and status registers.
+
+668
+01:03:23.680 --> 01:03:24.720
+Omar Mansour: Okay.
+
+669
+01:03:26.020 --> 01:03:27.440
+Omar Mansour: Whoa, hold on.
+
+670
+01:03:28.260 --> 01:03:32.359
+Omar Mansour: how does the CPU communicate, and how does it fight to those registers?
+
+671
+01:03:35.750 --> 01:03:36.690
+Omar Mansour: Two of us.
+
+672
+01:03:37.130 --> 01:03:41.650
+Omar Mansour: to a bus, yes, how can I do this in software? Let's say I ask you to write a program.
+
+673
+01:03:42.940 --> 01:03:45.579
+Omar Mansour: That controlled a particular register.
+
+674
+01:03:45.920 --> 01:03:54.290
+Omar Mansour: Maybe I tell you, One register is connected to the keyboard.
+
+675
+01:03:56.550 --> 01:04:01.299
+Omar Mansour: And it has the value of whatever key that you clicked.
+
+676
+01:04:01.440 --> 01:04:03.130
+Omar Mansour: How can I obtain that value?
+
+677
+01:04:03.910 --> 01:04:08.280
+Omar Mansour: in software, because the CPU has one and only one job, which is to
+
+678
+01:04:08.780 --> 01:04:13.269
+Omar Mansour: Run programs by fetching and executing instructions, one at a time.
+
+679
+01:04:13.520 --> 01:04:19.900
+Omar Mansour: And then go to the next instruction, that's how you execute a program. So, when I say the CPU, it means a program.
+
+680
+01:04:20.130 --> 01:04:23.750
+Omar Mansour: The CPU is executing a program at any given point of time.
+
+681
+01:04:23.980 --> 01:04:26.629
+Omar Mansour: So when I say, if the CPU wants to
+
+682
+01:04:27.340 --> 01:04:31.340
+Omar Mansour: Read the information in a register that is connected to a keyboard.
+
+683
+01:04:31.940 --> 01:04:35.700
+Omar Mansour: It means the program wants to read, meaning the software wants to read.
+
+684
+01:04:36.220 --> 01:04:38.910
+Omar Mansour: How can I read the information in a keyboard?
+
+685
+01:04:39.850 --> 01:04:42.199
+Omar Mansour: In using a program, that is.
+
+686
+01:04:45.730 --> 01:04:47.969
+Omar Mansour: Well, let's take it one step at a time.
+
+687
+01:04:49.810 --> 01:04:53.970
+Omar Mansour: How can I read information inside a particular memory location?
+
+688
+01:04:57.050 --> 01:04:58.739
+Omar Mansour: If I want to do this in seed.
+
+689
+01:05:02.220 --> 01:05:03.310
+Omar Mansour: Happressions?
+
+690
+01:05:03.570 --> 01:05:06.340
+Omar Mansour: Ampersand gives me the address of a variable.
+
+691
+01:05:08.250 --> 01:05:11.459
+Omar Mansour: Let's say I already know the address. I give you an address.
+
+692
+01:05:12.620 --> 01:05:17.550
+Omar Mansour: or a variable, and I wish to read the information in that memory address. How do I do it?
+
+693
+01:05:19.270 --> 01:05:24.230
+Omar Mansour: Yes. I have to dereference. Thank you so much. I have to dereference.
+
+694
+01:05:24.350 --> 01:05:32.310
+Omar Mansour: What is the… What is the symbol for dereferencing? Yes, sir. Asterk, exactly. I have to dereference the address.
+
+695
+01:05:33.330 --> 01:05:36.900
+Omar Mansour: So this allows me, if I give you any address within the memory.
+
+696
+01:05:38.220 --> 01:05:43.279
+Omar Mansour: you can say, oh, I'm gonna dereference and get the information there. No issues.
+
+697
+01:05:44.210 --> 01:05:47.609
+Omar Mansour: So we're going to use the same exact argument to be able to
+
+698
+01:05:47.890 --> 01:05:52.569
+Omar Mansour: Read from any register inside of any device controller.
+
+699
+01:05:53.100 --> 01:05:55.960
+Omar Mansour: by dereferencing the address of that CPU register.
+
+700
+01:05:56.270 --> 01:05:58.790
+Omar Mansour: Sorry, the address of that device list.
+
+701
+01:06:01.030 --> 01:06:02.459
+Omar Mansour: But hold on.
+
+702
+01:06:04.510 --> 01:06:09.629
+Omar Mansour: I thought the address bus and the address is something that pertains only to memories.
+
+703
+01:06:09.890 --> 01:06:13.779
+Omar Mansour: The answer is no. Addresses pertain to memories.
+
+704
+01:06:14.100 --> 01:06:17.600
+Omar Mansour: And also pertain to device registers.
+
+705
+01:06:17.780 --> 01:06:20.709
+Omar Mansour: Every device register has an address.
+
+706
+01:06:22.190 --> 01:06:28.310
+Omar Mansour: It must have an address. If it doesn't, I won't be able to read or write to that device register.
+
+707
+01:06:28.980 --> 01:06:31.500
+Omar Mansour: Every device register has an address.
+
+708
+01:06:32.270 --> 01:06:38.729
+Omar Mansour: Just like every memory byte has an address, every device register also has an address. Okay?
+
+709
+01:06:39.420 --> 01:06:41.279
+Omar Mansour: So let's go through this example.
+
+710
+01:06:43.020 --> 01:06:44.669
+Omar Mansour: And try to read.
+
+711
+01:06:51.690 --> 01:07:02.530
+Omar Mansour: from a particular investor. So in this particular case, I'm telling you, I have a memory, I'm assuming a 32-bit system, meaning the maximum amount of addressable units.
+
+712
+01:07:02.870 --> 01:07:10.380
+Omar Mansour: the maximum amount of bytes in total could be 4GB, so I'm saying, okay,
+
+713
+01:07:12.020 --> 01:07:24.160
+Omar Mansour: I'm going to be having 2 gigabytes of memory, whose address starts at 0 and it ends at 7FFFFFFF. Why am I specifying the address in hexadecimal?
+
+714
+01:07:26.290 --> 01:07:28.989
+Omar Mansour: Easier. Easier. Why is it easier?
+
+715
+01:07:29.330 --> 01:07:35.149
+Omar Mansour: Because a hexadecimal digit can have how many values?
+
+716
+01:07:36.400 --> 01:07:44.789
+Omar Mansour: How many values can you possibly have in the single hexadecimal digits? 16. 0 through 9, and then A, B, C, D, E, F.
+
+717
+01:07:45.010 --> 01:07:46.510
+Omar Mansour: I can have 16.
+
+718
+01:07:46.910 --> 01:07:50.729
+Omar Mansour: How many values can I possibly have in a single bit? Binary bit.
+
+719
+01:07:50.980 --> 01:07:53.150
+Omar Mansour: One, what about two binary bits?
+
+720
+01:07:56.240 --> 01:07:57.090
+Omar Mansour: Huh?
+
+721
+01:07:57.510 --> 01:08:00.310
+Omar Mansour: Okay, what about 4 binary bits?
+
+722
+01:08:00.930 --> 01:08:03.960
+Omar Mansour: 16, the same as a hexadecimal digit.
+
+723
+01:08:04.900 --> 01:08:10.150
+Omar Mansour: So every hexadecimal digit here Represents 4 bits.
+
+724
+01:08:10.290 --> 01:08:13.070
+Omar Mansour: How many digits? How many hexadecimal digits do we have here?
+
+725
+01:08:13.450 --> 01:08:15.620
+Omar Mansour: 8. I have 8!
+
+726
+01:08:16.029 --> 01:08:18.049
+Omar Mansour: Representing 32 bits.
+
+727
+01:08:18.649 --> 01:08:22.779
+Omar Mansour: So it's an easier way you know.
+
+728
+01:08:23.000 --> 01:08:29.809
+Omar Mansour: That maps very nicely into a binary system, because my computer is a binary system here.
+
+729
+01:08:30.090 --> 01:08:35.419
+Omar Mansour: So specifying the addresses in hexadecimal is always going to be the case.
+
+730
+01:08:35.580 --> 01:08:43.400
+Omar Mansour: So if you're ever using C++ or Java, and you're… well, not Java, C++, you're trying to print an address, or if you're trying to do it in C,
+
+731
+01:08:43.520 --> 01:08:46.300
+Omar Mansour: Always a good idea to print the address in hexadecile.
+
+732
+01:08:47.270 --> 01:08:50.060
+Omar Mansour: Okay, now, so this means…
+
+733
+01:08:50.490 --> 01:08:57.959
+Omar Mansour: This is 2GB minus 1, from 0 all the way to 2GB minus 1, that's my memory. I have 2GB of memory.
+
+734
+01:08:59.410 --> 01:09:05.960
+Omar Mansour: And then, at address, Hexadecimal 8000000.
+
+735
+01:09:06.310 --> 01:09:11.490
+Omar Mansour: At this one single location, I have a device register.
+
+736
+01:09:12.420 --> 01:09:16.069
+Omar Mansour: Because, again, that is how the CPU communicates with devices.
+
+737
+01:09:17.319 --> 01:09:26.499
+Omar Mansour: every register inside a device has a particular address, and the CPU can access that address by dereferencing… sorry, the CPU can access that device.
+
+738
+01:09:26.859 --> 01:09:28.670
+Omar Mansour: By dereferencing the address.
+
+739
+01:09:29.939 --> 01:09:40.019
+Omar Mansour: So this is the address. So here's what I'm going to be doing in my program. I'm going to declare an unsigned char. I'm going to call that the status. So I wish to read the status from this device register.
+
+740
+01:09:40.090 --> 01:09:51.149
+Omar Mansour: And not only that I need to do this, I also need to look at the most significant bit, bit number 7. I have bits 0, 1, 2, 3, 4, 5, 6, 7. Bit 7 is the most significant bit.
+
+741
+01:09:51.870 --> 01:10:00.630
+Omar Mansour: So in this device register, I have two control bits and one status bit, and I just need to make sure I read the status bit.
+
+742
+01:10:00.830 --> 01:10:07.480
+Omar Mansour: In fact, I need to wait in an infinite loop until the status bit flips from 0 to a 1.
+
+743
+01:10:08.430 --> 01:10:12.010
+Omar Mansour: The way I do it is I test for that bit.
+
+744
+01:10:12.120 --> 01:10:17.449
+Omar Mansour: So the first thing is, I read the entire content of the register by dereferencing.
+
+745
+01:10:19.030 --> 01:10:21.359
+Omar Mansour: So I'm gonna store the address of the register.
+
+746
+01:10:21.920 --> 01:10:24.150
+Omar Mansour: That is 8 and all zeros.
+
+747
+01:10:24.660 --> 01:10:27.129
+Omar Mansour: I'm gonna store that in a pointer.
+
+748
+01:10:27.870 --> 01:10:33.309
+Omar Mansour: You declare a pointer in this form, in the asterisk, and to the left of that, I need to have a type.
+
+749
+01:10:35.170 --> 01:10:39.219
+Omar Mansour: And then address, given that address is a pointer.
+
+750
+01:10:39.370 --> 01:10:47.049
+Omar Mansour: then I can deref that pointer to obtain the information stored in the register. I'm going to store it in a variable called status.
+
+751
+01:10:47.690 --> 01:10:50.229
+Omar Mansour: I'm gonna do this in every iteration of my loop.
+
+752
+01:10:50.960 --> 01:10:54.889
+Omar Mansour: And then I'm gonna be doing a bitwise ending.
+
+753
+01:10:56.270 --> 01:10:58.879
+Omar Mansour: A bitwise handling with an 8-0.
+
+754
+01:10:59.500 --> 01:11:01.459
+Omar Mansour: Why am I ending with an 8-0?
+
+755
+01:11:07.090 --> 01:11:08.490
+Omar Mansour: What does that do?
+
+756
+01:11:08.860 --> 01:11:10.120
+Omar Mansour: You're trucking me.
+
+757
+01:11:11.050 --> 01:11:15.750
+Omar Mansour: I'm zeroing all the bits, and in English.
+
+758
+01:11:15.910 --> 01:11:19.590
+Omar Mansour: So, first of all, a hexadecimal 8-0
+
+759
+01:11:20.280 --> 01:11:22.770
+Omar Mansour: If I convert that to binary, again.
+
+760
+01:11:23.920 --> 01:11:27.899
+Omar Mansour: Every digit in hexadecimal maps to 4 binary bits.
+
+761
+01:11:29.840 --> 01:11:33.080
+Omar Mansour: So, the lower 4 bits are zeros.
+
+762
+01:11:33.810 --> 01:11:39.470
+Omar Mansour: The upper 4 bits, R1000.
+
+763
+01:11:39.700 --> 01:11:46.830
+Omar Mansour: So only… one bit would be having a value of 1. So hexadecimal 80 means binary 1,
+
+764
+01:11:47.830 --> 01:11:50.800
+Omar Mansour: 000 zero zero zero zero.
+
+765
+01:11:51.850 --> 01:11:54.869
+Omar Mansour: Only one bit is going to be a 1.
+
+766
+01:11:55.470 --> 01:11:57.149
+Omar Mansour: That is the most significant bit.
+
+767
+01:11:58.250 --> 01:11:59.500
+Omar Mansour: You all agree?
+
+768
+01:12:03.350 --> 01:12:06.410
+Omar Mansour: I see a lot of sad faces here, like, they don't agree.
+
+769
+01:12:07.410 --> 01:12:08.869
+Omar Mansour: Everybody agrees?
+
+770
+01:12:10.350 --> 01:12:12.710
+Omar Mansour: Probably gonna say yes to make me go away.
+
+771
+01:12:13.000 --> 01:12:16.560
+Omar Mansour: Even though you probably do not agree, it's okay.
+
+772
+01:12:19.320 --> 01:12:20.930
+Omar Mansour: Let me repeat what you said?
+
+773
+01:12:22.160 --> 01:12:24.670
+Omar Mansour: Yes. I think last time.
+
+774
+01:12:25.700 --> 01:12:27.460
+Omar Mansour: The most significant bits.
+
+775
+01:12:28.160 --> 01:12:29.729
+Omar Mansour: It's going to be a 1.
+
+776
+01:12:29.950 --> 01:12:33.000
+Omar Mansour: in binary, when I say 8,0 in hex.
+
+777
+01:12:36.170 --> 01:12:40.689
+Omar Mansour: Because the least significant digit maps to the lower 4 bits.
+
+778
+01:12:41.130 --> 01:12:45.370
+Omar Mansour: The most significant digit, the 8, mapped to the upper 4 bits.
+
+779
+01:12:46.530 --> 01:12:49.430
+Omar Mansour: And 8 means 1, 0, 0.
+
+780
+01:12:50.620 --> 01:12:53.220
+Omar Mansour: So this means, ending
+
+781
+01:12:53.520 --> 01:13:02.280
+Omar Mansour: whatever value that I obtained from this register, I derefed ANV, ANVP has the address, I deref'd ANV,
+
+782
+01:13:02.470 --> 01:13:06.159
+Omar Mansour: So that means I got the value here, and then I'm bitwise ending
+
+783
+01:13:06.630 --> 01:13:11.709
+Omar Mansour: with a bunch of… with only a single one and a bunch of zeros. So that means…
+
+784
+01:13:12.000 --> 01:13:15.580
+Omar Mansour: What do I do with this bitwise ending? What does this result in?
+
+785
+01:13:20.620 --> 01:13:23.270
+Omar Mansour: The results in either that I will get
+
+786
+01:13:23.730 --> 01:13:28.010
+Omar Mansour: A value of 0 or a 1. Sorry, a 0 or an 8-0.
+
+787
+01:13:29.610 --> 01:13:33.700
+Omar Mansour: How do I get a value of 0 as a result of this bitwise ending?
+
+788
+01:13:35.000 --> 01:13:36.370
+Omar Mansour: What does that tell me?
+
+789
+01:13:36.800 --> 01:13:45.400
+Omar Mansour: Yes. That status isn't set. I'm sorry? That status isn't set. The status is not set. What if I get a value of 8-0, hex?
+
+790
+01:13:45.590 --> 01:13:47.690
+Omar Mansour: Means the status bit is set.
+
+791
+01:13:49.120 --> 01:13:51.110
+Omar Mansour: So that's how I contest.
+
+792
+01:13:51.720 --> 01:13:58.460
+Omar Mansour: When the status bit is set, That means… This equality is false.
+
+793
+01:13:59.520 --> 01:14:03.459
+Omar Mansour: Because I'm equaling it to… I'm doing an equality to a zero.
+
+794
+01:14:04.830 --> 01:14:08.850
+Omar Mansour: When the status bit is clear, that means this is true.
+
+795
+01:14:11.810 --> 01:14:15.910
+Omar Mansour: So, while the status bit is clear, I'm gonna continue looping.
+
+796
+01:14:16.580 --> 01:14:20.519
+Omar Mansour: only when the status bit is set that I'm gonna be exiting the loop.
+
+797
+01:14:21.130 --> 01:14:25.620
+Omar Mansour: So this loop has the job of waiting until the status bit is set.
+
+798
+01:14:26.680 --> 01:14:27.690
+Omar Mansour: Alright?
+
+799
+01:14:29.340 --> 01:14:38.199
+Omar Mansour: So that is one possible way of communicating with external devices, of looking at the status of an external device, by talking to registers inside of device controls.
+
+800
+01:14:39.770 --> 01:14:43.430
+Omar Mansour: Okay, now, that's one way, and it's called polling.
+
+801
+01:14:45.500 --> 01:14:50.750
+Omar Mansour: Another way of communicating with devices Is using interrupts.
+
+802
+01:14:52.740 --> 01:14:54.530
+Omar Mansour: So you control the device.
+
+803
+01:14:55.410 --> 01:15:01.480
+Omar Mansour: there's a control register inside the device that's called interrupt enable. You tell the device that
+
+804
+01:15:01.580 --> 01:15:03.249
+Omar Mansour: When the status change?
+
+805
+01:15:03.480 --> 01:15:05.399
+Omar Mansour: Assert the interrupt line.
+
+806
+01:15:05.630 --> 01:15:10.829
+Omar Mansour: For example, and this is actually a typical usage, I can tell the keyboard that
+
+807
+01:15:11.390 --> 01:15:14.669
+Omar Mansour: If nobody has clicked anything, do not assert an interrupt.
+
+808
+01:15:15.410 --> 01:15:20.419
+Omar Mansour: The moment a user clicks on a key, please assert an interrupt signal.
+
+809
+01:15:22.010 --> 01:15:27.559
+Omar Mansour: So that way, I don't have to be polling the keyboard on a regular basis. Instead.
+
+810
+01:15:28.940 --> 01:15:31.299
+Omar Mansour: I can just ignore the keyboard altogether.
+
+811
+01:15:31.470 --> 01:15:39.200
+Omar Mansour: and just create an interrupt service routine for the interrupt signal that comes from the keyboard, and just hook up that interrupt signal to the CPU,
+
+812
+01:15:39.550 --> 01:15:46.540
+Omar Mansour: And enter the address of the interrupt service routine and the interrupt service in the interrupt vector table.
+
+813
+01:15:47.400 --> 01:15:54.599
+Omar Mansour: And I should be able to know whenever somebody clicks on a key, because then this
+
+814
+01:15:54.710 --> 01:16:05.709
+Omar Mansour: device here, using the controller for it. The controller then, upon a key click, the controller would issue an interrupt, with a certain interrupt signal.
+
+815
+01:16:08.780 --> 01:16:16.249
+Omar Mansour: So that would be referred to as interrupted-driven I.O. The CPU moves on and executes other tasks. What's a task?
+
+816
+01:16:16.650 --> 01:16:22.799
+Omar Mansour: a process, Also means… a job also means… means…
+
+817
+01:16:23.650 --> 01:16:26.279
+Omar Mansour: attached. All three mean the same exact thing.
+
+818
+01:16:27.580 --> 01:16:38.969
+Omar Mansour: So all that means is, I need to have an operating system such that if I have a program that is trying to see… to wait for a keyboard input, how do you wait for a keyboard input in C?
+
+819
+01:16:40.450 --> 01:16:42.070
+Omar Mansour: You type SCANF.
+
+820
+01:16:43.000 --> 01:16:45.410
+Omar Mansour: ScanF actually is a blocking call.
+
+821
+01:16:46.130 --> 01:16:51.070
+Omar Mansour: your process… Will not proceed until somebody does something to the keyboard.
+
+822
+01:16:51.190 --> 01:16:55.889
+Omar Mansour: Whenever you have a scan F, it means your program will be stuck there.
+
+823
+01:16:56.400 --> 01:17:01.540
+Omar Mansour: It is not stuck there polling in a while loop like this, absolutely not.
+
+824
+01:17:03.320 --> 01:17:05.669
+Omar Mansour: That is not what ScanF does.
+
+825
+01:17:07.310 --> 01:17:11.120
+Omar Mansour: SCANF means… Your program would be…
+
+826
+01:17:12.620 --> 01:17:18.360
+Omar Mansour: releasing the CPU, telling the operating system that I cannot proceed.
+
+827
+01:17:18.600 --> 01:17:21.980
+Omar Mansour: Until a keyboard key is entered.
+
+828
+01:17:25.720 --> 01:17:26.790
+Omar Mansour: So then…
+
+829
+01:17:27.010 --> 01:17:33.030
+Omar Mansour: The operating system is going to run another process, also known as another task, also known as another job.
+
+830
+01:17:34.920 --> 01:17:36.340
+Omar Mansour: And only then…
+
+831
+01:17:39.920 --> 01:17:46.589
+Omar Mansour: And your process will never be resuming until somebody hits a key on the keyboard.
+
+832
+01:17:47.110 --> 01:17:50.060
+Omar Mansour: And when that happens, an interrupt signal will be asserted.
+
+833
+01:17:50.370 --> 01:17:58.949
+Omar Mansour: And when that happens, the operating system will know that your process is not blocked anymore, and it can actually resume, and that's called interrupt-driven idle.
+
+834
+01:17:59.450 --> 01:18:02.800
+Omar Mansour: And finally, before we move on to the next discussion.
+
+835
+01:18:03.110 --> 01:18:09.790
+Omar Mansour: probably going to be having a 5-minute break. Finally, we need to understand that every device controller has a device driver.
+
+836
+01:18:10.760 --> 01:18:14.220
+Omar Mansour: So really, all of that stuff happens inside the operating system.
+
+837
+01:18:14.690 --> 01:18:20.210
+Omar Mansour: Whether you wait for an interrupt, using… polling.
+
+838
+01:18:20.390 --> 01:18:22.419
+Omar Mansour: or using I.O,
+
+839
+01:18:22.880 --> 01:18:31.019
+Omar Mansour: interrupt-driven I.O. Either way, all of that… all of these operations happen inside the operating system. Your application
+
+840
+01:18:31.240 --> 01:18:36.080
+Omar Mansour: is gonna be invoking either as CANF, or something similar.
+
+841
+01:18:37.700 --> 01:18:42.979
+Omar Mansour: And that implementation of that ScanF is going to be inside the operating system.
+
+842
+01:18:44.060 --> 01:18:49.369
+Omar Mansour: Because also, what we said last week is that the job of the operating system is to provide an environment
+
+843
+01:18:49.970 --> 01:19:04.590
+Omar Mansour: for running applications, that is the first and very important job, but the second ultra-important job for an operating system is not to just provide an environment for running applications, meaning providing them with an ability to read from the keyboard using ScanF,
+
+844
+01:19:04.640 --> 01:19:14.750
+Omar Mansour: right to the screen using Printf, not just that environment, but also to manage system resources, Securely and efficiently.
+
+845
+01:19:15.740 --> 01:19:21.560
+Omar Mansour: Alright, so… I'm actually gonna be… Taking a 5-minute break.
+
+846
+01:19:25.630 --> 01:19:27.970
+Omar Mansour: So right now, it is 7.35,
+
+847
+01:19:28.430 --> 01:19:31.399
+Omar Mansour: Let's take a 5-minute break, and then we can talk.
+
+848
+01:19:32.180 --> 01:19:37.390
+Omar Mansour: About the very important topics, Topic of the type of operating systems we can have.
+
+849
+01:19:40.580 --> 01:19:44.679
+Omar Mansour: Okay, so let's take the break, and reconvene at 7.40.
+
+850
+01:19:46.160 --> 01:19:52.410
+Omar Mansour: It's a bathroom break, a water break, a snack break, which is what I'm going to be doing, or whatever you want it to be.
+
+851
+01:20:05.060 --> 01:20:11.839
+Omar Mansour: Sorry? When you add someone in IDP, what magic does?
+
+852
+01:20:12.170 --> 01:20:14.520
+Omar Mansour: At .37 portfolio.
+
+853
+01:20:15.500 --> 01:20:17.500
+Omar Mansour: Instructs.
+
+854
+01:20:17.700 --> 01:20:20.760
+Omar Mansour: Instruction, not instruction, interrupt.
+
+855
+01:20:21.120 --> 01:20:22.300
+Omar Mansour: Or an ice gate.
+
+856
+01:20:22.540 --> 01:20:27.810
+Omar Mansour: I used it correctly, it said that they're not… the traffic as Facebook functions.
+
+857
+01:20:28.620 --> 01:20:29.500
+Omar Mansour: Can you explain that?
+
+858
+01:20:30.860 --> 01:20:34.809
+Omar Mansour: No, I said, I didn't say that. I said they are interruptivist routines, which are functions.
+
+859
+01:20:35.070 --> 01:20:35.820
+Omar Mansour: Oh, fuckin'.
+
+860
+01:20:36.250 --> 01:20:38.250
+Omar Mansour: But he said… Nope.
+
+861
+01:20:38.410 --> 01:20:43.449
+Omar Mansour: No, I think you confused two things. I think later I asked, what's an entry point?
+
+862
+01:20:43.600 --> 01:20:49.589
+Omar Mansour: You said the entry point is the first instructor will function. I said the entry point is a terminology that is commonly used with programs.
+
+863
+01:20:50.000 --> 01:20:52.520
+Omar Mansour: There was nothing to do with the interrupt vector tape.
+
+864
+01:20:52.840 --> 01:20:56.800
+Omar Mansour: I think you could do two things. I was talking about the entry point, I had a very different question.
+
+865
+01:20:57.270 --> 01:20:58.090
+Omar Mansour: Thank you.
+
+866
+01:20:59.340 --> 01:21:00.470
+Omar Mansour: One sec.
+
+867
+01:21:00.940 --> 01:21:14.590
+Omar Mansour: I just joined this course today, so I didn't miss the last very much, but we have a recording? There is a recording, yes. Okay, and I haven't got… It's on Brightspace, did you get to Brightspace? No, I haven't. So you need to get to Brightspace, and you will see…
+
+868
+01:21:14.880 --> 01:21:18.510
+Omar Mansour: Everybody see the recording of the first lecture in Brightface?
+
+869
+01:21:20.050 --> 01:21:29.080
+Omar Mansour: It's under, I have a video, a content, and then video, then you can find it there, okay? Yeah, yeah. Yeah, another thing, it's like, I'm wondering if it's possible to, like.
+
+870
+01:21:29.190 --> 01:21:42.970
+Omar Mansour: join this course as an online section, because I found, like, it seems like most… all of the online sections are all… only offered to CS department, or DSM department. There are no online sections, maybe… is there an online section? I think so.
+
+871
+01:21:43.270 --> 01:21:47.120
+Omar Mansour: So, I have no idea. You can ask the…
+
+872
+01:21:47.530 --> 01:21:57.499
+Omar Mansour: CS department, if you can draw in the online section over there. I don't know, yeah. Sorry?
+
+873
+01:21:57.500 --> 01:22:11.339
+Omar Mansour: No, I'm just saying, like, there is an exception for students who are unable to pin their visa. That's the only exception. Gotcha. And I'm gonna be stopping the… Gotcha.
+
+874
+01:22:11.340 --> 01:22:18.850
+Omar Mansour: online thing very soon, and in all cases, I'm gonna be setting up quizzes, and for those who are missing the quizzes, I'm gonna… when they come back, I'm gonna…
+
+875
+01:22:18.900 --> 01:22:20.949
+Omar Mansour: Do an alternative way, okay?
+
+876
+01:22:21.070 --> 01:22:31.330
+Omar Mansour: But this is not an online course. Also, there are visa requirements. Okay, so it's a different, it's a different setup. Thank you.
+
+877
+01:22:32.090 --> 01:22:49.090
+Omar Mansour: Circle in Portsmouth, but… Omar… We should have missed.
+
+878
+01:23:32.640 --> 01:23:33.350
+Omar Mansour: Good.
+
+879
+01:23:35.740 --> 01:23:37.380
+Omar Mansour: With the full section of Market.
+
+880
+01:23:50.410 --> 01:23:51.610
+Omar Mansour: Pittsburgh, okay.
+
+881
+01:23:57.370 --> 01:23:58.260
+Omar Mansour: Automatic.
+
+882
+01:23:58.860 --> 01:23:59.600
+Omar Mansour: Nope.
+
+883
+01:24:24.610 --> 01:24:26.349
+Omar Mansour: Great control of my 30s.
+
+884
+01:24:30.250 --> 01:24:31.420
+Omar Mansour: breakfast, I mean?
+
+885
+01:24:36.090 --> 01:24:37.640
+Omar Mansour: Interesting.
+
+886
+01:24:40.460 --> 01:24:41.770
+Omar Mansour: What a control process.
+
+887
+01:25:19.900 --> 01:25:22.149
+Omar Mansour: Okay, let us reconvene.
+
+888
+01:25:22.600 --> 01:25:24.860
+Omar Mansour: Let's talk about operating system types.
+
+889
+01:25:26.950 --> 01:25:29.309
+Omar Mansour: There are two types of operating systems.
+
+890
+01:25:31.600 --> 01:25:37.050
+Omar Mansour: In one case, We can have cooperative.
+
+891
+01:25:39.830 --> 01:25:46.670
+Omar Mansour: Often called non-preemptive operating systems, also called Batch systems.
+
+892
+01:25:47.690 --> 01:25:51.609
+Omar Mansour: All three names mean the same exact thing.
+
+893
+01:25:52.440 --> 01:25:59.400
+Omar Mansour: The other type, It's called timesharing, or interactive, or preemptive.
+
+894
+01:25:59.510 --> 01:26:04.010
+Omar Mansour: That is the important keyword, preemptive versus non-preemptive.
+
+895
+01:26:05.650 --> 01:26:07.630
+Omar Mansour: Let's talk about each one of them.
+
+896
+01:26:08.080 --> 01:26:09.150
+Omar Mansour: Briefly.
+
+897
+01:26:09.930 --> 01:26:14.290
+Omar Mansour: And then we're gonna focus the entire attention of this course on the second type.
+
+898
+01:26:14.490 --> 01:26:16.959
+Omar Mansour: That is, preemptive operating systems.
+
+899
+01:26:19.340 --> 01:26:27.099
+Omar Mansour: Non-preemptive operating systems, Also known as cooperative or badge systems, are prehistoric.
+
+900
+01:26:28.280 --> 01:26:29.960
+Omar Mansour: But they're important to learn.
+
+901
+01:26:30.740 --> 01:26:39.850
+Omar Mansour: And in fact, even though almost every implementation of an operating system today is preemptive, in some cases they try to mimic
+
+902
+01:26:39.980 --> 01:26:42.629
+Omar Mansour: The behavior of an unpreemptive system.
+
+903
+01:26:43.820 --> 01:26:46.799
+Omar Mansour: So, if you're trying to mimic the behavior of something.
+
+904
+01:26:47.360 --> 01:26:54.949
+Omar Mansour: Maybe it's a good idea to know what that thing is. So that's why we need to study also a non-preemptive system very briefly, just today.
+
+905
+01:26:55.550 --> 01:26:57.329
+Omar Mansour: And we will do scheduling.
+
+906
+01:26:57.990 --> 01:27:00.010
+Omar Mansour: And a few other things.
+
+907
+01:27:00.140 --> 01:27:05.149
+Omar Mansour: But in general, our focus is on preemptive operating systems. So what is the difference?
+
+908
+01:27:05.780 --> 01:27:14.029
+Omar Mansour: Whoa… Non-preemptive systems were first developed For batch drops, meaning…
+
+909
+01:27:16.140 --> 01:27:21.830
+Omar Mansour: You have a bunch of jobs, processes, Ultronormous tasks.
+
+910
+01:27:22.150 --> 01:27:23.850
+Omar Mansour: Fed into the computer.
+
+911
+01:27:24.720 --> 01:27:28.259
+Omar Mansour: And you want to run each job all the way to its completion.
+
+912
+01:27:29.080 --> 01:27:39.680
+Omar Mansour: Now, unfortunately, Every job, every task, every process, at some point, It starts requesting a lengthy
+
+913
+01:27:39.990 --> 01:27:44.659
+Omar Mansour: I.O. operation. Such as what? Well, such as maybe reading from a file.
+
+914
+01:27:46.500 --> 01:27:49.820
+Omar Mansour: Reading 100 megabytes from a file.
+
+915
+01:27:50.820 --> 01:27:58.529
+Omar Mansour: Maybe reading 2 megabytes from a file, just reading from a file, is a lengthy I.O. operation compared to that, how many, you know.
+
+916
+01:27:58.840 --> 01:28:01.470
+Omar Mansour: computations the CPU could have done.
+
+917
+01:28:03.010 --> 01:28:08.819
+Omar Mansour: in any… read of an I.O. device, you could have probably executed
+
+918
+01:28:09.070 --> 01:28:17.510
+Omar Mansour: billions of computations at… for that exact same time. I.O. operations are very, very, very, very slow.
+
+919
+01:28:18.650 --> 01:28:21.809
+Omar Mansour: And you could have computed many, many, many things.
+
+920
+01:28:23.240 --> 01:28:29.539
+Omar Mansour: While you're still waiting for the disk to provide you the bytes within a file that you wish to read.
+
+921
+01:28:31.860 --> 01:28:35.650
+Omar Mansour: So whenever that happens, whenever a job
+
+922
+01:28:37.660 --> 01:28:46.869
+Omar Mansour: attempts to do a lengthy I.O operation, the CPU doesn't want to stay idle when it could have executed billions of computations instead.
+
+923
+01:28:48.550 --> 01:28:55.140
+Omar Mansour: So whenever the operating system sees that a job requests an IO operation, it says, oh, no problem.
+
+924
+01:28:56.290 --> 01:29:01.080
+Omar Mansour: You're gonna be sitting on the side, blocked.
+
+925
+01:29:02.180 --> 01:29:06.859
+Omar Mansour: Until the operation is complete, and in the meantime, I'm gonna be running another job.
+
+926
+01:29:08.580 --> 01:29:11.489
+Omar Mansour: So I'm gonna be using a scheduler
+
+927
+01:29:13.280 --> 01:29:17.830
+Omar Mansour: So the operating system invokes a scheduler, to select…
+
+928
+01:29:18.270 --> 01:29:21.289
+Omar Mansour: From one of the other tens?
+
+929
+01:29:21.690 --> 01:29:24.210
+Omar Mansour: Or maybe hundreds of available jobs.
+
+930
+01:29:24.400 --> 01:29:26.550
+Omar Mansour: And it starts running it instead.
+
+931
+01:29:27.690 --> 01:29:37.690
+Omar Mansour: So every job, Makes an attempt to run all the way until its completion, And the CPU… Sorry.
+
+932
+01:29:38.090 --> 01:29:41.859
+Omar Mansour: I misspoke. And the operating system doesn't intervene.
+
+933
+01:29:42.040 --> 01:29:48.530
+Omar Mansour: It allows a job to try and run all the way to completion, And only…
+
+934
+01:29:48.840 --> 01:29:55.869
+Omar Mansour: only when that job requests an I.O. operation from the operating system, Only then.
+
+935
+01:29:56.410 --> 01:30:12.369
+Omar Mansour: that the operating system intervenes and says, okay, you're requesting a lengthy I.O operation? Fine. I'm going to put you, push you on the side, I'm going to select another job that is actually ready to run. Because you're going to have to wait for the IO operation to complete. Be it sending a packet.
+
+936
+01:30:12.870 --> 01:30:14.560
+Omar Mansour: receiving a packet.
+
+937
+01:30:14.880 --> 01:30:22.019
+Omar Mansour: reading from a file, writing to a file, doing this or doing that. Any of these IO operations are lengthy.
+
+938
+01:30:22.450 --> 01:30:23.600
+Omar Mansour: And…
+
+939
+01:30:25.050 --> 01:30:32.000
+Omar Mansour: It's gonna result in the job being blocked, and the operating system invoking a scheduler to select another job.
+
+940
+01:30:32.310 --> 01:30:35.759
+Omar Mansour: To select one from the many other ready-to-run drops.
+
+941
+01:30:37.210 --> 01:30:38.320
+Omar Mansour: That is…
+
+942
+01:30:40.330 --> 01:30:55.630
+Omar Mansour: Non-preemptive, it's also called cooperative. The reason why it's called non-preemptive is because the operating system does not attempt to preempt a running job, it's the running job itself that invokes the operating system in order to do an I operation.
+
+943
+01:30:56.230 --> 01:31:01.749
+Omar Mansour: Because we have established that already in the first lecture. We have established that.
+
+944
+01:31:02.120 --> 01:31:06.150
+Omar Mansour: Every process is running in… What mode?
+
+945
+01:31:08.900 --> 01:31:11.379
+Omar Mansour: What mode is our processes running in?
+
+946
+01:31:12.230 --> 01:31:18.110
+Omar Mansour: Which CPU mode? Yes. User mode? User mode, thank you. Which is unprivileged.
+
+947
+01:31:18.840 --> 01:31:25.060
+Omar Mansour: So the process itself cannot access any of the hardware resources. It is running in an unprivileged mode.
+
+948
+01:31:25.340 --> 01:31:27.920
+Omar Mansour: It can't access any memory location.
+
+949
+01:31:28.070 --> 01:31:33.760
+Omar Mansour: Except its own memory space. Particularly, it cannot access device registers.
+
+950
+01:31:34.430 --> 01:31:36.290
+Omar Mansour: We can't really touch any of the hearts.
+
+951
+01:31:37.400 --> 01:31:41.269
+Omar Mansour: So, if it wishes to read from the hard drive, it cannot do it.
+
+952
+01:31:42.540 --> 01:31:44.719
+Omar Mansour: So how does it read from the hard drive, then?
+
+953
+01:31:45.560 --> 01:31:48.479
+Omar Mansour: How are you continuously doing reads and writes?
+
+954
+01:31:49.350 --> 01:31:54.259
+Omar Mansour: Into secondary storage, you're continuously reading reads and writes within your tasks.
+
+955
+01:31:54.820 --> 01:31:59.909
+Omar Mansour: Reading to files, writing to files, you're doing it all the time. How does that happen if you don't have access?
+
+956
+01:32:00.740 --> 01:32:02.050
+Omar Mansour: How is that happening?
+
+957
+01:32:02.750 --> 01:32:10.250
+Omar Mansour: Well, because you're not doing that, instead, every time you do a read from a file, every time you do a write to a file.
+
+958
+01:32:10.740 --> 01:32:14.500
+Omar Mansour: You're using a library, and what it does is a system call.
+
+959
+01:32:14.900 --> 01:32:16.489
+Omar Mansour: a system called…
+
+960
+01:32:17.230 --> 01:32:25.889
+Omar Mansour: So that way, the operating system can do that read or that write on your behalf. So you're invoking the operating system so you can do reads and writes.
+
+961
+01:32:26.330 --> 01:32:37.010
+Omar Mansour: That invocation of the operating system allows the operating system to kind of, push you on the side and pick another process. So that's a cooperative
+
+962
+01:32:37.500 --> 01:32:38.970
+Omar Mansour: voluntary.
+
+963
+01:32:39.520 --> 01:32:48.200
+Omar Mansour: releasing of the CPU, because you're the one who made that request, you're the one who made the system call, you're the one who requested that the operating system
+
+964
+01:32:48.390 --> 01:32:51.549
+Omar Mansour: Get involved, and try to read something on your behalf.
+
+965
+01:32:53.520 --> 01:32:56.349
+Omar Mansour: Now, you can easily see what the problem is.
+
+966
+01:32:57.860 --> 01:33:03.869
+Omar Mansour: This was actually, again, historic, because that's how computers were used a long, long time ago.
+
+967
+01:33:04.310 --> 01:33:07.790
+Omar Mansour: Scientists were the only users of computers at the time.
+
+968
+01:33:08.000 --> 01:33:13.630
+Omar Mansour: They want to have a computation, maybe a mathematical equation. Maybe they're trying to simulate an atom.
+
+969
+01:33:14.260 --> 01:33:21.440
+Omar Mansour: Maybe they're trying to, do a weather forecast. They would feed… they would feed their jobs into a computer.
+
+970
+01:33:21.760 --> 01:33:25.729
+Omar Mansour: That does the computations for them, that's what computers were only used for.
+
+971
+01:33:26.180 --> 01:33:28.119
+Omar Mansour: heavyweight computations.
+
+972
+01:33:28.260 --> 01:33:30.609
+Omar Mansour: And finally, they pick up the results.
+
+973
+01:33:31.570 --> 01:33:34.120
+Omar Mansour: That's called the batch system.
+
+974
+01:33:35.420 --> 01:33:38.839
+Omar Mansour: That's not the case no more. In many cases today.
+
+975
+01:33:38.990 --> 01:33:45.329
+Omar Mansour: You would have a computer, in not in many cases, in almost every case, You wanna have a computer.
+
+976
+01:33:46.380 --> 01:33:54.849
+Omar Mansour: that is… interacting, With the user. An interactive system.
+
+977
+01:33:57.810 --> 01:34:05.040
+Omar Mansour: And users, when they interact with a computer, of course, Hold on,
+
+978
+01:34:45.450 --> 01:34:47.309
+Omar Mansour: Alright, so users…
+
+979
+01:34:47.420 --> 01:34:53.090
+Omar Mansour: When they interact with the system, with the computer system, you want that system to be responsive.
+
+980
+01:34:54.410 --> 01:34:59.510
+Omar Mansour: So, I typically interact with my computer using some application.
+
+981
+01:35:00.610 --> 01:35:08.209
+Omar Mansour: That application could be maybe a command line interface, doesn't have to be. Maybe I'm facing via the GUI with some application.
+
+982
+01:35:08.400 --> 01:35:14.160
+Omar Mansour: like I'm doing right now, I'm, you know, I'm moving my mouse, I'm clicking here, I just clicked a few things.
+
+983
+01:35:14.590 --> 01:35:19.800
+Omar Mansour: Typically, when I click on something, I want to get a response, typically in a second.
+
+984
+01:35:20.510 --> 01:35:27.859
+Omar Mansour: You don't want to be waiting 5 seconds after a click for getting a response. Certainly don't want to be waiting 20 seconds to get a response.
+
+985
+01:35:29.090 --> 01:35:39.180
+Omar Mansour: So, this dictates that Non-preemptive systems are not good, because the system may be running a job.
+
+986
+01:35:39.400 --> 01:35:43.690
+Omar Mansour: And that job might be computing for a few minutes.
+
+987
+01:35:43.990 --> 01:35:46.250
+Omar Mansour: before it makes an I.O. operation.
+
+988
+01:35:46.870 --> 01:35:53.460
+Omar Mansour: And then, if I'm trying to communicate with another application, meaning with another task, as the user.
+
+989
+01:35:53.680 --> 01:35:55.610
+Omar Mansour: That task would not be responsive.
+
+990
+01:35:56.210 --> 01:35:57.750
+Omar Mansour: That's very frustrating.
+
+991
+01:35:58.130 --> 01:36:07.089
+Omar Mansour: So that's why… We came up with preemptive operating systems, also called interactive systems, interacting with the user.
+
+992
+01:36:07.240 --> 01:36:16.939
+Omar Mansour: They have a quick response time that is always typically, typically, typically, not always, typically desirable to have the response time less than a second.
+
+993
+01:36:19.460 --> 01:36:23.450
+Omar Mansour: So how do we do it? Well… On a regular interval.
+
+994
+01:36:24.300 --> 01:36:26.749
+Omar Mansour: We are going to be preempting
+
+995
+01:36:27.780 --> 01:36:33.410
+Omar Mansour: A running process on a regular interval, and invoking the operating system
+
+996
+01:36:33.570 --> 01:36:39.529
+Omar Mansour: And then the operating system is going to be taking a look and saying, okay, you ran for long enough.
+
+997
+01:36:40.160 --> 01:36:52.510
+Omar Mansour: So then it switches and cycles between the different processes, or the different tasks, or the different jobs. All three mean the same thing. It's going to be cycling between the different tasks that you have in the system. So, for example.
+
+998
+01:36:53.480 --> 01:37:02.210
+Omar Mansour: I may be having 50, indeed 50, tasks running on a single CPU, which is not uncommon at all.
+
+999
+01:37:02.890 --> 01:37:16.540
+Omar Mansour: In my system, I have 8 CPUs, I typically have 400 processes at any given point of time in my computer, so this means every one of my 8 CPUs at any given point is…
+
+1000
+01:37:17.260 --> 01:37:22.459
+Omar Mansour: switching between 50 processes. Why? Because 50 by 8 is 400.
+
+1001
+01:37:24.370 --> 01:37:30.450
+Omar Mansour: One CPU sighted between 50 processes. In an interactive system.
+
+1002
+01:37:31.120 --> 01:37:34.610
+Omar Mansour: You wish, for every one of those 50 processes.
+
+1003
+01:37:34.930 --> 01:37:37.309
+Omar Mansour: If it is interactive, you wish for it.
+
+1004
+01:37:37.470 --> 01:37:40.200
+Omar Mansour: To get a chance to run once per second.
+
+1005
+01:37:42.170 --> 01:37:46.719
+Omar Mansour: So, this means we have to cycle between them every how long?
+
+1006
+01:37:50.430 --> 01:37:52.059
+Omar Mansour: Yeah, what's that?
+
+1007
+01:37:56.050 --> 01:37:58.240
+Omar Mansour: If I have 50 processes.
+
+1008
+01:37:59.530 --> 01:38:03.630
+Omar Mansour: And I need to run all 50 of them, I need every one of them 50,
+
+1009
+01:38:03.770 --> 01:38:07.009
+Omar Mansour: To get a chance to run once in every one second.
+
+1010
+01:38:10.240 --> 01:38:14.310
+Omar Mansour: So for how long do I need to run each process before switching to another one?
+
+1011
+01:38:18.820 --> 01:38:26.260
+Omar Mansour: who wants to help me compute that? It's not a trivial… sorry, it's not a… it's not a difficult computation, it's… it's borderline trivial.
+
+1012
+01:38:30.110 --> 01:38:31.840
+Omar Mansour: 50 processes.
+
+1013
+01:38:32.640 --> 01:38:37.719
+Omar Mansour: Each needs to run at least once per second. Let's say each needs to run once per second.
+
+1014
+01:38:40.480 --> 01:38:44.090
+Omar Mansour: So, how often do I need… do I need to switch between them?
+
+1015
+01:38:47.050 --> 01:38:49.310
+Omar Mansour: So I need to run one process for…
+
+1016
+01:38:49.430 --> 01:38:52.630
+Omar Mansour: X amount of time, switch to process number 2,
+
+1017
+01:38:52.850 --> 01:39:01.809
+Omar Mansour: the same X amount of time, switch to process number 3 for the same X amount of time, switch to process number 4 all the way until I reach the 50th process.
+
+1018
+01:39:03.240 --> 01:39:06.690
+Omar Mansour: So switch every X amount of time. What is X?
+
+1019
+01:39:10.520 --> 01:39:15.879
+Omar Mansour: I have one second, I need to chop it, Into 50 time intervals.
+
+1020
+01:39:16.040 --> 01:39:17.700
+Omar Mansour: That is X. What is it?
+
+1021
+01:39:19.460 --> 01:39:21.340
+Omar Mansour: 20 milliseconds, right?
+
+1022
+01:39:22.950 --> 01:39:25.290
+Omar Mansour: It's not dead, it is 20 milliseconds.
+
+1023
+01:39:26.480 --> 01:39:38.289
+Omar Mansour: Okay, why? A second is 1,000 milliseconds, a thousand divided by 50 is 20. So 20 milliseconds. So that would be the switching time, and it's going to be called the tick time.
+
+1024
+01:39:39.200 --> 01:39:40.120
+Omar Mansour: For now.
+
+1025
+01:39:41.670 --> 01:39:42.829
+Omar Mansour: the tick time.
+
+1026
+01:39:43.190 --> 01:39:45.159
+Omar Mansour: That is, how often I switch.
+
+1027
+01:39:45.280 --> 01:39:49.009
+Omar Mansour: from one process to another, that's how often I preempt
+
+1028
+01:39:49.530 --> 01:39:52.109
+Omar Mansour: I'm gonna be letting a task run.
+
+1029
+01:39:53.520 --> 01:39:59.489
+Omar Mansour: for 20 milliseconds, that is my tick time, and then I'm going to preempt that task, and switch, and run another task.
+
+1030
+01:39:59.630 --> 01:40:03.850
+Omar Mansour: That way, every one of my 50 processes
+
+1031
+01:40:04.060 --> 01:40:08.789
+Omar Mansour: Gets a chance to run for 20 milliseconds, In every second.
+
+1032
+01:40:10.420 --> 01:40:11.780
+Omar Mansour: How do you do it?
+
+1033
+01:40:12.950 --> 01:40:15.409
+Omar Mansour: Well, how do you invoke the operating system?
+
+1034
+01:40:16.300 --> 01:40:17.210
+Omar Mansour: Whoa.
+
+1035
+01:40:18.770 --> 01:40:21.409
+Omar Mansour: The operating system has to be invoked.
+
+1036
+01:40:21.800 --> 01:40:28.660
+Omar Mansour: And it is typically invoked as… Or via interrupt.
+
+1037
+01:40:30.520 --> 01:40:36.420
+Omar Mansour: If I wish to actually have a particular interval of time, I need to have a timer.
+
+1038
+01:40:37.690 --> 01:40:39.810
+Omar Mansour: What is the timer? It's a chip.
+
+1039
+01:40:41.530 --> 01:40:42.750
+Omar Mansour: a device.
+
+1040
+01:40:44.790 --> 01:40:45.960
+Omar Mansour: Meaning?
+
+1041
+01:40:46.150 --> 01:40:48.309
+Omar Mansour: It has control registers.
+
+1042
+01:40:48.490 --> 01:40:56.920
+Omar Mansour: it may have an interrupt signal. The timer does have an interrupt signal. It must have an interrupt signal, because it has to interrupt the CPU.
+
+1043
+01:40:58.090 --> 01:41:04.430
+Omar Mansour: So there is an interrupt service routine for that interrupt signal. The timer interrupt service routine, okay?
+
+1044
+01:41:05.500 --> 01:41:13.179
+Omar Mansour: So the timer is hooked up into my CPU via an interrupt signal, and I have to control a bunch of registers.
+
+1045
+01:41:14.120 --> 01:41:18.730
+Omar Mansour: They appear, every CPU register has a location, has an address.
+
+1046
+01:41:18.900 --> 01:41:21.410
+Omar Mansour: and I need to configure the timer.
+
+1047
+01:41:22.360 --> 01:41:30.199
+Omar Mansour: I have to read the data sheet of that chip, and I have to configure, meaning write to the control registers, so I can tell this timer to
+
+1048
+01:41:30.480 --> 01:41:34.560
+Omar Mansour: A certain interrupt every 20 milliseconds.
+
+1049
+01:41:37.770 --> 01:41:43.969
+Omar Mansour: An interrupt is going to be asserted every 20 milliseconds, because I've programmed a timer chip to do so.
+
+1050
+01:41:44.730 --> 01:41:45.959
+Omar Mansour: Very good.
+
+1051
+01:41:46.500 --> 01:41:56.139
+Omar Mansour: That is one way of invoking the operating system. The other way is what is typically being used in cooperative multitasking, is using that TRAP instruction.
+
+1052
+01:42:00.370 --> 01:42:02.639
+Omar Mansour: Also known as the system request.
+
+1053
+01:42:03.350 --> 01:42:09.949
+Omar Mansour: Alternatively, the operating system may be invoked by an illegal operation. These two are called software interrupts.
+
+1054
+01:42:11.420 --> 01:42:17.679
+Omar Mansour: And every time you invoke the operating system, either by a timer or a software interrupt.
+
+1055
+01:42:18.580 --> 01:42:20.570
+Omar Mansour: Just as a system call.
+
+1056
+01:42:21.250 --> 01:42:24.010
+Omar Mansour: The scheduler may get involved, involved.
+
+1057
+01:42:25.710 --> 01:42:27.740
+Omar Mansour: And it's gonna be choosing
+
+1058
+01:42:27.970 --> 01:42:34.840
+Omar Mansour: from a list of processes that are ready to run, meaning they're not blocked waiting for some IO operation.
+
+1059
+01:42:35.580 --> 01:42:41.759
+Omar Mansour: He's gonna be choosing from the list of processes that are ready for one, and he's gonna then dispatch that process and start running.
+
+1060
+01:42:42.990 --> 01:42:52.020
+Omar Mansour: So… The point of this slide is to emphasize that the operating system may be invoked
+
+1061
+01:42:52.230 --> 01:43:01.909
+Omar Mansour: By a hardware interrupt, Invoke meaning, maybe running code, In kernel mode.
+
+1062
+01:43:02.200 --> 01:43:10.869
+Omar Mansour: In this case, what I mean by the operating system, I mean the kernel, which is the core of the operating system, as we emphasized last week in Lecture 1.
+
+1063
+01:43:11.620 --> 01:43:20.350
+Omar Mansour: The kernel is that part of the operating system that is called the core of the operating system, that is always running in a privileged mode, also referred to as kernel mode.
+
+1064
+01:43:22.710 --> 01:43:24.830
+Omar Mansour: Anytime you have an interrupt.
+
+1065
+01:43:25.330 --> 01:43:30.189
+Omar Mansour: whether it's a software interrupt or a hardware interrupt, what happens to the CPU mode?
+
+1066
+01:43:30.990 --> 01:43:32.180
+Omar Mansour: Last week?
+
+1067
+01:43:34.450 --> 01:43:36.440
+Omar Mansour: It switches to kernel mode.
+
+1068
+01:43:36.840 --> 01:43:37.980
+Omar Mansour: automatically.
+
+1069
+01:43:38.290 --> 01:43:40.460
+Omar Mansour: The moment you have an interrupt.
+
+1070
+01:43:40.730 --> 01:43:43.199
+Omar Mansour: The CPU mode switches to kernel mode.
+
+1071
+01:43:43.910 --> 01:43:44.890
+Omar Mansour: Automatic.
+
+1072
+01:43:46.680 --> 01:43:51.800
+Omar Mansour: And… the CPU starts running an interrupt service routine.
+
+1073
+01:43:52.120 --> 01:43:56.519
+Omar Mansour: And that service… interrupt service routine is inside the kernel, inside the Linux.
+
+1074
+01:43:57.090 --> 01:43:59.250
+Omar Mansour: Given that Linux is our case study.
+
+1075
+01:43:59.650 --> 01:44:00.720
+Omar Mansour: Okay?
+
+1076
+01:44:01.940 --> 01:44:07.610
+Omar Mansour: So, all of the interrupt service for teams are going to be inside the funeral.
+
+1077
+01:44:07.750 --> 01:44:15.940
+Omar Mansour: So, one approach is invoking the kernel, meaning running code inside the kernel via interrupt service routines.
+
+1078
+01:44:16.770 --> 01:44:23.650
+Omar Mansour: The other case, Is that the kernel itself Maybe having journal processes.
+
+1079
+01:44:23.810 --> 01:44:29.909
+Omar Mansour: they're actually going to be known as kernel threads. The kernel itself may be running its own processes.
+
+1080
+01:44:30.590 --> 01:44:34.090
+Omar Mansour: timesharing the CPU with other user processes.
+
+1081
+01:44:36.340 --> 01:44:44.869
+Omar Mansour: Debts… How the kernel starts running, either as an interrupter, a bunch of interrupt service routines, or kernel threads.
+
+1082
+01:44:45.590 --> 01:44:47.850
+Omar Mansour: Let's take a look at that.
+
+1083
+01:44:48.020 --> 01:44:54.189
+Omar Mansour: Further Pictorially, let's take a look at software interrupts, like system calls.
+
+1084
+01:44:58.360 --> 01:45:01.100
+Omar Mansour: How does a system call work?
+
+1085
+01:45:01.760 --> 01:45:02.760
+Omar Mansour: Well…
+
+1086
+01:45:06.490 --> 01:45:10.710
+Omar Mansour: If I have a job, also known as a process in this course.
+
+1087
+01:45:11.550 --> 01:45:16.639
+Omar Mansour: That is running, and that job is trying to make a system call.
+
+1088
+01:45:16.810 --> 01:45:25.360
+Omar Mansour: then one of the instructions is going to be a TRAP instruction. Again, TRAP is a theoretical name, SWI,
+
+1089
+01:45:25.710 --> 01:45:26.720
+Omar Mansour: is…
+
+1090
+01:45:27.080 --> 01:45:33.390
+Omar Mansour: the actual name of that machine instruction in ARM CPU, such as the ones you have in your Mac. Who has a Mac?
+
+1091
+01:45:34.780 --> 01:45:42.280
+Omar Mansour: One person? Two, three, four, oh, many people. If you have a Mac, you're running an ARM CPU.
+
+1092
+01:45:42.770 --> 01:45:44.630
+Omar Mansour: That's an ARM architecture.
+
+1093
+01:45:44.950 --> 01:45:47.660
+Omar Mansour: For example,
+
+1094
+01:45:48.580 --> 01:45:52.960
+Omar Mansour: you know, if you have an M5 or an M4 or an M5 that's an ARM architecture.
+
+1095
+01:45:53.120 --> 01:45:55.589
+Omar Mansour: And the name of the machine instruction
+
+1096
+01:45:56.380 --> 01:46:03.589
+Omar Mansour: that does the trapping, that, you know, the trap instruction, trap is the theoretical name. The actual name for ARM CPUs is SWI,
+
+1097
+01:46:04.730 --> 01:46:07.420
+Omar Mansour: SVC indoor ARM CPUs.
+
+1098
+01:46:09.280 --> 01:46:12.659
+Omar Mansour: INTS is the name for Intel CPUs.
+
+1099
+01:46:14.610 --> 01:46:17.320
+Omar Mansour: INT clearly is a short for interrupt.
+
+1100
+01:46:19.550 --> 01:46:22.850
+Omar Mansour: SWI is an acronym for Software Interrupt.
+
+1101
+01:46:23.070 --> 01:46:23.990
+Omar Mansour: Okay?
+
+1102
+01:46:25.480 --> 01:46:30.320
+Omar Mansour: So, if this track instruction is there, then the CPU says, oh, okay.
+
+1103
+01:46:30.710 --> 01:46:33.749
+Omar Mansour: I'm gonna pause the running process.
+
+1104
+01:46:35.720 --> 01:46:40.190
+Omar Mansour: Because I encountered a trap instruction, which is a form of a software interrupt.
+
+1105
+01:46:40.450 --> 01:46:44.040
+Omar Mansour: And then the CPU invokes an interrupt service routine.
+
+1106
+01:46:44.630 --> 01:46:50.429
+Omar Mansour: That is the software interrupt, interrupt service routine. When it's done, it may return back
+
+1107
+01:46:52.090 --> 01:46:58.820
+Omar Mansour: Into the next instruction that would have executed, meaning resuming the interrupted process.
+
+1108
+01:47:00.280 --> 01:47:05.149
+Omar Mansour: Now I want to ask you a question. How does the CPU figure out which interrupt service routine to run?
+
+1109
+01:47:08.570 --> 01:47:11.480
+Omar Mansour: How does it figure out where is the interrupt service routine?
+
+1110
+01:47:13.010 --> 01:47:13.990
+Omar Mansour: IVTs.
+
+1111
+01:47:15.420 --> 01:47:19.230
+Omar Mansour: Say the full name? Interrupt Table. The interrupt vector table.
+
+1112
+01:47:19.370 --> 01:47:28.760
+Omar Mansour: In the example we gave, where was the vector, meaning the pointer, for the… To wrap instruction?
+
+1113
+01:47:29.210 --> 01:47:30.199
+Omar Mansour: Oh, is that right?
+
+1114
+01:47:31.020 --> 01:47:35.539
+Omar Mansour: Yes, it was actually at the end of the table, in the example table we gave before.
+
+1115
+01:47:35.870 --> 01:47:37.610
+Omar Mansour: The final entry of the table.
+
+1116
+01:47:37.900 --> 01:47:44.010
+Omar Mansour: That was the… Vector for the… System call.
+
+1117
+01:47:44.340 --> 01:47:47.380
+Omar Mansour: Okay? For the system call, interrupt service fatigue.
+
+1118
+01:47:48.030 --> 01:47:49.000
+Omar Mansour: Very good.
+
+1119
+01:47:52.180 --> 01:47:53.250
+Omar Mansour: Alright.
+
+1120
+01:47:55.630 --> 01:48:05.360
+Omar Mansour: Another pictorial explanation here is… If I had a user process, such as what we did here.
+
+1121
+01:48:05.650 --> 01:48:08.850
+Omar Mansour: This is a user process, running in user mode.
+
+1122
+01:48:09.110 --> 01:48:27.379
+Omar Mansour: doing a trap instruction, meaning a machine instruction, whenever the CPU fetches and finds that the machine instruction has an op code, and that op code says this is a trap instruction, TRAP is a theoretical name, I could have actual different machine instruction names for different CPUs. Whenever this happens.
+
+1123
+01:48:27.480 --> 01:48:36.339
+Omar Mansour: This means the CPU Switches automatically the mode, Into a kernel mode.
+
+1124
+01:48:38.450 --> 01:48:47.450
+Omar Mansour: And via the interrupt vector table, it finds the interrupt service routine, and that interrupt service routine is inside the kernel.
+
+1125
+01:48:48.100 --> 01:48:57.409
+Omar Mansour: So, this guarantees… that… When we're running kernel mode, in kernel mode, we're running kernel code.
+
+1126
+01:48:58.400 --> 01:49:04.870
+Omar Mansour: Interrupt service routine is inside the kernel, the CPU switched automatically, meaning the hardware did it.
+
+1127
+01:49:05.920 --> 01:49:10.389
+Omar Mansour: Switch the mode bit to a 0 for a privileged operation.
+
+1128
+01:49:11.490 --> 01:49:12.540
+Omar Mansour: Okay?
+
+1129
+01:49:12.970 --> 01:49:15.130
+Omar Mansour: Now, here's the deal.
+
+1130
+01:49:15.430 --> 01:49:20.620
+Omar Mansour: A user mode process, Is running in an unprivileged mode.
+
+1131
+01:49:22.060 --> 01:49:29.790
+Omar Mansour: the mode… is controlled via a register that is inside the CPU. Not a generic register.
+
+1132
+01:49:29.890 --> 01:49:39.690
+Omar Mansour: But instead, a special register that controls the mode of the CPU, and that's, you know, one of the 128 possible registers that you can have.
+
+1133
+01:49:40.000 --> 01:49:43.519
+Omar Mansour: Roughly 3 or 4 of them are special purpose.
+
+1134
+01:49:43.660 --> 01:49:51.869
+Omar Mansour: The rest are generic, used for computations. These special purpose registers, such as the one that controls the mode.
+
+1135
+01:49:52.130 --> 01:49:59.690
+Omar Mansour: Or, the ones that control the disables or enables the interrupts, They're not accessible.
+
+1136
+01:50:00.770 --> 01:50:05.409
+Omar Mansour: Not accessible when you are in an unprivileged mode. So this means…
+
+1137
+01:50:06.420 --> 01:50:11.180
+Omar Mansour: A user-mode application, or a user-mode program, cannot
+
+1138
+01:50:11.320 --> 01:50:17.630
+Omar Mansour: Modify the mode to increase its privilege and make itself running in a privileged mode.
+
+1139
+01:50:17.760 --> 01:50:18.960
+Omar Mansour: It cannot.
+
+1140
+01:50:21.880 --> 01:50:24.060
+Omar Mansour: It… it can't access that register.
+
+1141
+01:50:24.250 --> 01:50:29.199
+Omar Mansour: The only way… To switch and start flooding in
+
+1142
+01:50:29.810 --> 01:50:37.389
+Omar Mansour: Kernel mode is to actually do or embed At draft instruction.
+
+1143
+01:50:39.900 --> 01:50:47.700
+Omar Mansour: And when that happens, the CPU hardware Having encountered a software interrupt.
+
+1144
+01:50:48.860 --> 01:50:59.279
+Omar Mansour: is going to start running an interrupt service routine that's inside the kernel, so it's running kernel code, and while it's running kernel code, the hardware switches the mode bits.
+
+1145
+01:51:00.250 --> 01:51:03.290
+Omar Mansour: Now… End to end.
+
+1146
+01:51:04.150 --> 01:51:07.939
+Omar Mansour: of the interrupt service routine, For the system call.
+
+1147
+01:51:08.510 --> 01:51:13.129
+Omar Mansour: At this point, we are running in a privilege mode, a kernel mode.
+
+1148
+01:51:13.500 --> 01:51:15.409
+Omar Mansour: So then we have Axis.
+
+1149
+01:51:16.020 --> 01:51:24.820
+Omar Mansour: to that special register that controls the mode. Then we can actually flip the bit back to the user mode and return back
+
+1150
+01:51:25.120 --> 01:51:29.020
+Omar Mansour: To the interrupted task, or interrupted process.
+
+1151
+01:51:30.810 --> 01:51:37.160
+Omar Mansour: That is the operation of a system call. Any question? This is actually… The most important fundamental
+
+1152
+01:51:37.440 --> 01:51:54.850
+Omar Mansour: you know, that we need to learn about operating systems, is that we have two different modes, user mode and kernel mode. While running in user mode, you cannot invoke subroutines inside the kernel. You don't have access to the memory of the kernel. This includes variables
+
+1153
+01:51:55.250 --> 01:51:58.279
+Omar Mansour: But it also includes functions and subroutines.
+
+1154
+01:51:58.560 --> 01:52:03.239
+Omar Mansour: You cannot just call a function inside the kernel, you don't have access to that memory.
+
+1155
+01:52:03.900 --> 01:52:08.740
+Omar Mansour: All you can do is… Do a system call.
+
+1156
+01:52:09.810 --> 01:52:10.810
+Omar Mansour: Alright?
+
+1157
+01:52:11.420 --> 01:52:15.260
+Omar Mansour: Any questions? A very important concept here we just introduced.
+
+1158
+01:52:17.490 --> 01:52:19.109
+Omar Mansour: Any questions about that?
+
+1159
+01:52:20.460 --> 01:52:21.490
+Omar Mansour: Okay.
+
+1160
+01:52:24.330 --> 01:52:25.440
+Omar Mansour: Very good.
+
+1161
+01:52:25.970 --> 01:52:31.580
+Omar Mansour: Now… It's important at this point to mention that there is not a single
+
+1162
+01:52:32.120 --> 01:52:34.890
+Omar Mansour: kernel mode. There are actually kernel modes.
+
+1163
+01:52:36.270 --> 01:52:42.569
+Omar Mansour: Linux uses, actually, 3 of them, one for threads, and a couple for interrupts.
+
+1164
+01:52:43.230 --> 01:52:52.979
+Omar Mansour: Meaning, whenever there's an interrupt for handling an external signal, It has a soft interrupt, And a hard interrupt.
+
+1165
+01:52:53.810 --> 01:52:58.569
+Omar Mansour: And then it has the normal system mode for running kernel threads.
+
+1166
+01:52:59.630 --> 01:53:01.339
+Omar Mansour: So, 3 different modes.
+
+1167
+01:53:01.450 --> 01:53:03.130
+Omar Mansour: Three different kernel modes.
+
+1168
+01:53:03.700 --> 01:53:05.560
+Omar Mansour: and Linux are being used.
+
+1169
+01:53:06.640 --> 01:53:19.470
+Omar Mansour: Not just a single kernel mode, but actually multiple kernel modes, that's why I'm saying mode set. By the same argument, I have multiple user modes. One of them is the user mode, the other one is virtual machine mode, and so on.
+
+1170
+01:53:40.030 --> 01:53:41.050
+Omar Mansour: Okay.
+
+1171
+01:53:44.050 --> 01:53:45.970
+Omar Mansour: How do timer interrupts work?
+
+1172
+01:53:46.760 --> 01:53:51.060
+Omar Mansour: In a very similar manner, We have a running process.
+
+1173
+01:53:56.910 --> 01:54:10.930
+Omar Mansour: And it is very possible that this task wants to run for a very, very long time, as in, you know, for example, if I have an image processing type software, like an MRI, who has ever done an MRI before?
+
+1174
+01:54:11.380 --> 01:54:14.819
+Omar Mansour: Anyone did it? Okay, a few. I've done a few myself.
+
+1175
+01:54:15.300 --> 01:54:20.880
+Omar Mansour: You know, when he goes on MRI, it takes, like, half an hour, 45 minutes, just to scan.
+
+1176
+01:54:21.490 --> 01:54:28.230
+Omar Mansour: And it takes, actually, some time also to process the image, actually. A few minutes.
+
+1177
+01:54:29.070 --> 01:54:37.490
+Omar Mansour: So, you have a process, a task that will be running for a good number of minutes, maybe 4 or 5 minutes, just to process the image.
+
+1178
+01:54:38.460 --> 01:54:41.860
+Omar Mansour: Now… In an interactive computer.
+
+1179
+01:54:42.710 --> 01:54:50.710
+Omar Mansour: It is very possible, again, most, if not all, I would argue all of today's operating systems are interactive.
+
+1180
+01:54:50.950 --> 01:54:58.370
+Omar Mansour: Meaning, they are preemptive, and they possibly have a user interface, I tell you the MRI machine does, and the user
+
+1181
+01:54:58.470 --> 01:55:10.679
+Omar Mansour: while it is processing, might still want to interact, might still want to hover the mouse and, you know, maybe look at different things in the computer. He doesn't want the computer to be completely stuck
+
+1182
+01:55:11.290 --> 01:55:14.350
+Omar Mansour: for 3 or 4 minutes to process the MRI image.
+
+1183
+01:55:16.670 --> 01:55:23.300
+Omar Mansour: So that's why we have preemption. See, even though the task Wants to completely run
+
+1184
+01:55:23.770 --> 01:55:31.550
+Omar Mansour: without any I.O. requests for a full 4 or 5 minutes to process data that is already in the main memory.
+
+1185
+01:55:32.150 --> 01:55:39.489
+Omar Mansour: the operating system wouldn't allow it. It's gonna interrupt it, it's gonna preempt it using the timer interrupt.
+
+1186
+01:55:40.650 --> 01:55:45.829
+Omar Mansour: So this is a running process, and it's going to be preempted by the timer interrupt.
+
+1187
+01:55:47.770 --> 01:55:50.179
+Omar Mansour: Running in user mode is in yellow.
+
+1188
+01:55:52.190 --> 01:55:54.939
+Omar Mansour: And blue as well. These are both in user mode.
+
+1189
+01:55:55.070 --> 01:55:57.390
+Omar Mansour: So then you have a timer interrupt.
+
+1190
+01:55:58.070 --> 01:56:03.650
+Omar Mansour: which then invokes a timer interrupt service routine. And where is the timer interrupt service routine?
+
+1191
+01:56:03.870 --> 01:56:07.679
+Omar Mansour: Is it inside the user mode preempted application?
+
+1192
+01:56:08.130 --> 01:56:14.779
+Omar Mansour: or the other user mode application that is not preempted that we're going to be executing next. Where is the interrupt service routine?
+
+1193
+01:56:18.790 --> 01:56:20.220
+Omar Mansour: Where is it located?
+
+1194
+01:56:21.360 --> 01:56:23.049
+Omar Mansour: Is it inside the caravan?
+
+1195
+01:56:23.420 --> 01:56:28.570
+Omar Mansour: Is it inside the user mode, the yellow user mode process, or the blue user mode process?
+
+1196
+01:56:39.540 --> 01:56:42.650
+Omar Mansour: It's inside the kernel. We've already established that.
+
+1197
+01:56:44.560 --> 01:56:46.909
+Omar Mansour: Every time you get an interrupt.
+
+1198
+01:56:48.490 --> 01:56:53.960
+Omar Mansour: the mode of the CPU switches to kernel mode, And you're running kernel code.
+
+1199
+01:56:54.820 --> 01:56:57.649
+Omar Mansour: And the interrupt service routine is inside the kernel.
+
+1200
+01:56:58.490 --> 01:57:03.240
+Omar Mansour: Not only that, the interrupt vector table is also inside the kernel now.
+
+1201
+01:57:04.900 --> 01:57:05.980
+Omar Mansour: Okay?
+
+1202
+01:57:07.320 --> 01:57:11.800
+Omar Mansour: So the moment we get an interrupt, That's a timer interrupt.
+
+1203
+01:57:11.980 --> 01:57:13.889
+Omar Mansour: That's a hardware interrupt.
+
+1204
+01:57:14.500 --> 01:57:19.620
+Omar Mansour: The timer chip is connected to one of those interrupt signals, feeding into the CPU,
+
+1205
+01:57:20.610 --> 01:57:23.189
+Omar Mansour: It interrupts every 20 milliseconds.
+
+1206
+01:57:23.820 --> 01:57:28.010
+Omar Mansour: And when that happens, We have a timer ISR.
+
+1207
+01:57:28.280 --> 01:57:32.089
+Omar Mansour: The timerICR is gonna then invoke a scheduler.
+
+1208
+01:57:33.330 --> 01:57:41.450
+Omar Mansour: The scheduler may decide Not to resume the preempted process, but instead.
+
+1209
+01:57:42.030 --> 01:57:46.040
+Omar Mansour: It may decide to resume another program.
+
+1210
+01:57:47.180 --> 01:57:55.139
+Omar Mansour: another process instead. That is the job of the scheduler. In fact, this is precisely how you're going to be cycling between processes
+
+1211
+01:57:55.300 --> 01:58:01.329
+Omar Mansour: Such that every process gets a chance to run once per second, as in the example that we gave.
+
+1212
+01:58:01.990 --> 01:58:05.499
+Omar Mansour: This is, by the way, running once per second was an example.
+
+1213
+01:58:06.060 --> 01:58:10.880
+Omar Mansour: It is not something that is a requirement for every operating system, it's an example that I gave.
+
+1214
+01:58:11.490 --> 01:58:15.230
+Omar Mansour: 50 processes, It's just an example.
+
+1215
+01:58:15.800 --> 01:58:27.679
+Omar Mansour: You don't have to be having 50 processes for every CPU. Maybe you have 24. Maybe you have 73, I don't know. It's an example. Don't be stuck with the examples, with the numbers I give in the examples, please.
+
+1216
+01:58:28.050 --> 01:58:30.699
+Omar Mansour: Goes without saying, but I just want to cover all the angles.
+
+1217
+01:58:31.300 --> 01:58:32.969
+Omar Mansour: Very good. So now…
+
+1218
+01:58:33.960 --> 01:58:38.439
+Omar Mansour: We know that we're gonna invoke the operating system every time we have a timer interrupt.
+
+1219
+01:58:38.700 --> 01:58:49.979
+Omar Mansour: That's how we achieve preemption. That's how we prevent an MRI software from running for a full 5 minutes without letting go of the CPU. We're gonna preempt it using a timer.
+
+1220
+01:58:51.120 --> 01:58:57.240
+Omar Mansour: Alternatively, Eddie, User mode program, user mode process.
+
+1221
+01:58:57.710 --> 01:59:01.640
+Omar Mansour: May do a system call to invoke services
+
+1222
+01:59:02.370 --> 01:59:09.229
+Omar Mansour: Indeed, to invoke services from the operating system. What are those services? Oh, we have all kinds of different services.
+
+1223
+01:59:10.140 --> 01:59:11.890
+Omar Mansour: Well, let's go through a few of them.
+
+1224
+01:59:17.270 --> 01:59:18.540
+Omar Mansour: I may…
+
+1225
+01:59:20.200 --> 01:59:27.270
+Omar Mansour: well, actually, before I go through services, let us actually explore some of the things that are in the operating system.
+
+1226
+01:59:28.080 --> 01:59:31.500
+Omar Mansour: As I emphasized in the past, in Lecture 1,
+
+1227
+01:59:32.340 --> 01:59:35.539
+Omar Mansour: Not all the operating system is running in kernel mode.
+
+1228
+01:59:36.840 --> 01:59:44.610
+Omar Mansour: The kernel is the component of the operating system that is running in kernel mode. It is the core of the operating system, but it's not the only component.
+
+1229
+01:59:46.040 --> 01:59:54.489
+Omar Mansour: Other operating system components may be running in user mode, such as what? Well, they're either libraries.
+
+1230
+01:59:54.780 --> 01:59:57.190
+Omar Mansour: or separate programs.
+
+1231
+01:59:57.760 --> 02:00:01.979
+Omar Mansour: Separate programs could be, for example, the command line interface.
+
+1232
+02:00:02.750 --> 02:00:10.040
+Omar Mansour: Often referred to in Unix-like systems as the shell. Who has ever heard that name before, the shell program?
+
+1233
+02:00:12.710 --> 02:00:14.580
+Omar Mansour: A few people, that's a good thing.
+
+1234
+02:00:16.170 --> 02:00:22.119
+Omar Mansour: In… I think in Mac, they call it the terminal. Who has ever used the terminal before, if you have a Mac?
+
+1235
+02:00:23.610 --> 02:00:29.760
+Omar Mansour: You've used the terminal, so you do type commands. It is a command line interface, a CLI.
+
+1236
+02:00:31.170 --> 02:00:36.279
+Omar Mansour: So the shell program in Unix-like systems, the terminal.
+
+1237
+02:00:36.440 --> 02:00:40.389
+Omar Mansour: in a Mac. In Windows, it's called CMD Command.
+
+1238
+02:00:40.520 --> 02:00:41.790
+Omar Mansour: PowerShell.
+
+1239
+02:00:42.110 --> 02:00:49.839
+Omar Mansour: Both of them are actually command line interfaced. That is a part of the operating system, it runs as a process, as a task. So it is a program.
+
+1240
+02:00:50.100 --> 02:00:56.539
+Omar Mansour: A user mode program is the command line interface. It is not running in kernel mode, it doesn't need to, and it doesn't.
+
+1241
+02:00:58.690 --> 02:01:04.120
+Omar Mansour: Another example, another component, is the graphics user interface.
+
+1242
+02:01:05.670 --> 02:01:13.920
+Omar Mansour: For example, now, I don't know what they have in Mac, I have never used a Mac, I have to admit, never ever used a Mac in my life. I don't know how they work, okay?
+
+1243
+02:01:14.340 --> 02:01:16.649
+Omar Mansour: Which is okay, I've used Linux and Windows.
+
+1244
+02:01:17.480 --> 02:01:21.180
+Omar Mansour: Graphics user interfaces in Windows rely
+
+1245
+02:01:21.440 --> 02:01:27.389
+Omar Mansour: on a user mode application that is called an X server. I mean, it has some drivers, yes.
+
+1246
+02:01:27.960 --> 02:01:30.009
+Omar Mansour: But it's an X server.
+
+1247
+02:01:30.570 --> 02:01:33.840
+Omar Mansour: That's actually running as a process.
+
+1248
+02:01:34.620 --> 02:01:36.049
+Omar Mansour: in user mode.
+
+1249
+02:01:36.200 --> 02:01:41.760
+Omar Mansour: it is accepting commands from other applications, maybe to draw. It is actually the sole
+
+1250
+02:01:43.550 --> 02:01:51.040
+Omar Mansour: It's the sole user mode process that is communicating with your monitor, with your GPU, with your graphics card.
+
+1251
+02:01:51.240 --> 02:02:00.710
+Omar Mansour: And every application, every graphics application that wishes to have a window, to draw on the screen, it has to actually send a request
+
+1252
+02:02:01.680 --> 02:02:04.959
+Omar Mansour: And we're gonna learn how to do that, not today.
+
+1253
+02:02:05.300 --> 02:02:07.569
+Omar Mansour: Maybe towards Lecture 5 or 6.
+
+1254
+02:02:07.740 --> 02:02:10.849
+Omar Mansour: is going to be sending a request to the GUI,
+
+1255
+02:02:11.910 --> 02:02:17.860
+Omar Mansour: program. It's gonna ask it to maybe draw a window on its behalf, and then put some stuff into that window.
+
+1256
+02:02:18.760 --> 02:02:28.549
+Omar Mansour: So that's another program, part of the operating system, running in user mode. Compilers and build tools, these are considered a part of the system.
+
+1257
+02:02:28.780 --> 02:02:35.590
+Omar Mansour: As well as API libraries. So these are all separate programs, but an API library clearly is not a separate program.
+
+1258
+02:02:35.910 --> 02:02:40.669
+Omar Mansour: This is actually a very important part. We're going to be using that a lot. In fact.
+
+1259
+02:02:41.030 --> 02:02:48.329
+Omar Mansour: We have already posted assignment number one. I hope all of you are working on it. I hope some of you have finished it. Who has finished Assignment 1?
+
+1260
+02:02:49.010 --> 02:02:52.630
+Omar Mansour: Very good. Who has started Assignment 1?
+
+1261
+02:02:54.340 --> 02:02:55.450
+Omar Mansour: Okay.
+
+1262
+02:02:56.750 --> 02:03:00.089
+Omar Mansour: What is due? I just… It is due next Monday.
+
+1263
+02:03:00.250 --> 02:03:02.770
+Omar Mansour: It is due in 6 days.
+
+1264
+02:03:03.460 --> 02:03:04.450
+Omar Mansour: Alright?
+
+1265
+02:03:05.850 --> 02:03:16.679
+Omar Mansour: Fantastic. In Assignment 1, you've all, even if you didn't know it, you've all used an API library.
+
+1266
+02:03:17.720 --> 02:03:20.080
+Omar Mansour: It's called libc.
+
+1267
+02:03:20.320 --> 02:03:25.360
+Omar Mansour: Now, it's there, inherently, it's there by default, when you type GCC,
+
+1268
+02:03:25.760 --> 02:03:32.949
+Omar Mansour: it actually plugs in this library without your knowledge. Well, you should… well… Without some of you knowing.
+
+1269
+02:03:33.630 --> 02:03:39.349
+Omar Mansour: Many of you would know, others wouldn't, but it's there. And this library actually is the one
+
+1270
+02:03:39.620 --> 02:03:47.150
+Omar Mansour: It's going to help you do the system calls for enlisting all of those kernel services, which I'm going to be discussing right now.
+
+1271
+02:03:47.810 --> 02:03:54.910
+Omar Mansour: So, there are other components of the operating system That is in kernel mode.
+
+1272
+02:03:55.510 --> 02:04:00.949
+Omar Mansour: And these are a bunch of services implemented as a bunch of functions
+
+1273
+02:04:01.060 --> 02:04:04.690
+Omar Mansour: subroutines, that is. In this course, a function is a subroutine.
+
+1274
+02:04:05.270 --> 02:04:09.150
+Omar Mansour: is a procedure. All three mean the same thing in this course.
+
+1275
+02:04:11.430 --> 02:04:16.439
+Omar Mansour: And they provide different services. For example, we can have a file system.
+
+1276
+02:04:17.190 --> 02:04:20.090
+Omar Mansour: set of subroutines. They allow you
+
+1277
+02:04:20.220 --> 02:04:25.159
+Omar Mansour: This is a part of the kernel. This is a part that is running in a privilege mode.
+
+1278
+02:04:25.490 --> 02:04:28.289
+Omar Mansour: They allow you to open a file.
+
+1279
+02:04:28.670 --> 02:04:34.799
+Omar Mansour: close a file, write to a file, and read from a file, and in fact, do an f-seq.
+
+1280
+02:04:35.360 --> 02:04:38.219
+Omar Mansour: I.O. control to move the file position.
+
+1281
+02:04:40.880 --> 02:04:54.149
+Omar Mansour: Now, you have to understand, this is running in privilege mode, because the storage device doesn't actually… the storage device, the actual physical storage device, is organized into cylinders, tracks, and sectors.
+
+1282
+02:04:54.940 --> 02:04:56.180
+Omar Mansour: And…
+
+1283
+02:04:56.860 --> 02:05:05.550
+Omar Mansour: You communicate by giving commands to the device controller that is called the disk controller, telling it, for example, I wish to read
+
+1284
+02:05:05.860 --> 02:05:12.339
+Omar Mansour: X number of bytes, From that track, that sector, and that cylinder, and it obliges.
+
+1285
+02:05:12.830 --> 02:05:20.170
+Omar Mansour: But that dictates that you should be able to read to some… read and write into some device registers that are not accessible
+
+1286
+02:05:20.310 --> 02:05:21.850
+Omar Mansour: From a user mode program.
+
+1287
+02:05:22.530 --> 02:05:25.660
+Omar Mansour: So the file system is a very important part of the kernel.
+
+1288
+02:05:25.920 --> 02:05:31.220
+Omar Mansour: It provides access to files, IOperations, are another component.
+
+1289
+02:05:32.290 --> 02:05:40.450
+Omar Mansour: Provides a bunch of services to user mode applications. It allows a user mode application to read from the keyboard, read from the mouse.
+
+1290
+02:05:40.580 --> 02:05:43.010
+Omar Mansour: Possibly put some output into the screen.
+
+1291
+02:05:44.970 --> 02:05:52.939
+Omar Mansour: Program execution. Every time you double-click on the graphics user interface to start a new program, this invokes
+
+1292
+02:05:53.550 --> 02:05:57.819
+Omar Mansour: A loader that is going to allocate memory for that new program.
+
+1293
+02:05:58.100 --> 02:06:03.619
+Omar Mansour: It's gonna add entry for the scheduler for that new program, and then that new program becomes a process.
+
+1294
+02:06:04.670 --> 02:06:14.439
+Omar Mansour: A program is a passive entity stored on secondary storage. The moment you load it into memory, add it with the scheduler, then it becomes a process. That is…
+
+1295
+02:06:15.040 --> 02:06:19.659
+Omar Mansour: Implemented using a component of the kernel disk that is there for program execution.
+
+1296
+02:06:21.190 --> 02:06:22.640
+Omar Mansour: Error detection.
+
+1297
+02:06:25.080 --> 02:06:36.000
+Omar Mansour: For example, if you have an illegal operation, and at this point, I hope you all remember what it was, what's an illegal… well, I mean, you can have different types of illegal operation. An invalid op code.
+
+1298
+02:06:36.180 --> 02:06:39.180
+Omar Mansour: Which we have discussed already earlier.
+
+1299
+02:06:39.630 --> 02:06:48.050
+Omar Mansour: A segmentation fault, meaning a process is trying to access a memory that is outside of its own memory space.
+
+1300
+02:06:48.230 --> 02:07:00.909
+Omar Mansour: Maybe you're trying to access a device register, which you don't have access to. Maybe a process is trying to access a memory area of the kernel, which is not allowed to. All of that
+
+1301
+02:07:01.100 --> 02:07:04.800
+Omar Mansour: All of these are errors, they're going to be causing exceptions.
+
+1302
+02:07:05.190 --> 02:07:10.279
+Omar Mansour: An illegal operation exception. Debugging, an ultra-important feature.
+
+1303
+02:07:10.380 --> 02:07:12.390
+Omar Mansour: Provided by the operating system.
+
+1304
+02:07:12.580 --> 02:07:14.410
+Omar Mansour: Who has used a debugger before?
+
+1305
+02:07:15.530 --> 02:07:18.179
+Omar Mansour: One person. Who else? Two.
+
+1306
+02:07:18.350 --> 02:07:25.860
+Omar Mansour: Alright, most of the class, that's a good thing to know. A debugger is… Another user mode process.
+
+1307
+02:07:26.120 --> 02:07:27.610
+Omar Mansour: Running right here.
+
+1308
+02:07:27.840 --> 02:07:31.149
+Omar Mansour: And you have your debugged program, the debuggy.
+
+1309
+02:07:31.530 --> 02:07:35.510
+Omar Mansour: So I have two processes running, a debugger and a debuggy.
+
+1310
+02:07:35.640 --> 02:07:38.809
+Omar Mansour: And the debugger actually is going to enlist
+
+1311
+02:07:40.120 --> 02:07:44.850
+Omar Mansour: Some services from the debugging module or part of the kernel.
+
+1312
+02:07:44.980 --> 02:07:53.939
+Omar Mansour: It's gonna allow it to set up some breakpoints in the process you're trying to debug, and whenever a breakpoint is hit, the debugger will be
+
+1313
+02:07:53.940 --> 02:08:07.050
+Omar Mansour: invoked, meaning you'll go back to the debugger, and then it allows you to inspect variables in another process. All of that is facilitated by the operating system. If you don't have debugging facility, that would be very problematic.
+
+1314
+02:08:09.340 --> 02:08:17.810
+Omar Mansour: communications between processes. For example, like I said, the X server, which is pretty much
+
+1315
+02:08:17.920 --> 02:08:21.390
+Omar Mansour: how graphics is implemented in a Unix-like system.
+
+1316
+02:08:21.570 --> 02:08:33.610
+Omar Mansour: needs to communicate with other applications, because other applications are going to tell it, oh, I want to draw a window, I want to put some buttons on that window, all of that stuff happens by communicating between
+
+1317
+02:08:33.920 --> 02:08:37.070
+Omar Mansour: a user mode process, and the GUI process.
+
+1318
+02:08:38.340 --> 02:08:42.809
+Omar Mansour: How does that happen? Well, two ways. Either by shared memory.
+
+1319
+02:08:43.650 --> 02:08:49.700
+Omar Mansour: That's one way, or the communication may happen by message passing.
+
+1320
+02:08:50.030 --> 02:08:53.049
+Omar Mansour: We're gonna study both of them in separate lectures.
+
+1321
+02:08:53.520 --> 02:08:57.610
+Omar Mansour: Message passing could be using sockets, it could be using pipes.
+
+1322
+02:08:57.820 --> 02:08:59.870
+Omar Mansour: And then we're gonna also study shared memory.
+
+1323
+02:09:00.350 --> 02:09:02.020
+Omar Mansour: Resource allocation.
+
+1324
+02:09:02.840 --> 02:09:07.750
+Omar Mansour: every process, Starts by having a certain amount of memory allocated to it.
+
+1325
+02:09:08.240 --> 02:09:15.059
+Omar Mansour: It is possible that the process will then request further memory as it continues running.
+
+1326
+02:09:15.190 --> 02:09:33.600
+Omar Mansour: And this is going to trigger a system request, meaning you're going to request a service from the kernel, you're going to be invoking a function here. Typically, it's either MMAP, which we're going to be using towards maybe Lecture 5, or there's another function called BRK Break.
+
+1327
+02:09:33.810 --> 02:09:42.439
+Omar Mansour: Both of them invoke A subroutine, meaning a service, in this module, in this kernel component right here.
+
+1328
+02:09:42.990 --> 02:09:44.270
+Omar Mansour: Accounting.
+
+1329
+02:09:45.520 --> 02:09:47.549
+Omar Mansour: every process
+
+1330
+02:09:47.940 --> 02:10:04.829
+Omar Mansour: would have some accounting and statistical information. How much CPU time did they use, how much memory did they use, how much network traffic did they use, and all that stuff. All of that accounting is kept inside another component of the operating system. So you can see here, there are lots and lots and lots of services
+
+1331
+02:10:05.350 --> 02:10:06.810
+Omar Mansour: That are gonna be invoked.
+
+1332
+02:10:06.940 --> 02:10:08.879
+Omar Mansour: Inside the VIM system.
+
+1333
+02:10:09.550 --> 02:10:14.560
+Omar Mansour: So now, we need to, in the next 5 to 10 minutes, focus a little bit more about
+
+1334
+02:10:16.510 --> 02:10:18.579
+Omar Mansour: System calls, actually.
+
+1335
+02:10:18.990 --> 02:10:23.049
+Omar Mansour: Please give me 10 more minutes. We still have, like, 5 minutes left on the lecture.
+
+1336
+02:10:23.260 --> 02:10:27.750
+Omar Mansour: And another 5 minutes that I need, please, because I need to finish this.
+
+1337
+02:10:28.060 --> 02:10:43.080
+Omar Mansour: For our next assignment. System calls. I want to cover them in more details. So we know how to make a system call. We're going to have a trap machine instruction. This is going to allow us to do a system call, and the system call allows us to invoke
+
+1338
+02:10:43.080 --> 02:10:51.050
+Omar Mansour: One of the many, many, many, many services of the operating systems, meaning every service here is implemented using some or a bunch of subroutines.
+
+1339
+02:10:51.540 --> 02:10:55.390
+Omar Mansour: The question is, let's take an example. File system.
+
+1340
+02:10:56.360 --> 02:11:01.470
+Omar Mansour: I have at least 4 subroutines that I use on a regular basis.
+
+1341
+02:11:02.750 --> 02:11:11.269
+Omar Mansour: File open, file close, file read, file write. These are four subroutines we use on a regular basis, right here in the file system.
+
+1342
+02:11:12.620 --> 02:11:20.519
+Omar Mansour: So, doing or inserting A trap instruction doesn't tell the operating system which
+
+1343
+02:11:20.670 --> 02:11:23.970
+Omar Mansour: Subroutine, meaning which servers do you wish to invoke?
+
+1344
+02:11:24.800 --> 02:11:27.829
+Omar Mansour: The question to all of you, how do we tell the kernel
+
+1345
+02:11:28.520 --> 02:11:35.440
+Omar Mansour: The kernel may be providing 70 or 80 Services, 70 or 80 subroutines.
+
+1346
+02:11:36.160 --> 02:11:41.199
+Omar Mansour: Such as 4 of them could be open, file open, file close, file read, file write.
+
+1347
+02:11:41.530 --> 02:11:46.740
+Omar Mansour: How can I tell the kernel which of the 70 services do I wish to invoke?
+
+1348
+02:11:47.040 --> 02:11:49.009
+Omar Mansour: when I'm doing a system call.
+
+1349
+02:11:54.260 --> 02:11:56.099
+Omar Mansour: How do you suggest we do that?
+
+1350
+02:12:01.490 --> 02:12:03.359
+Omar Mansour: Well, I'll give you a hint.
+
+1351
+02:12:03.480 --> 02:12:13.250
+Omar Mansour: The first step is… I, just like we did before, I have 70, Possible subroutines, 70 possible services.
+
+1352
+02:12:13.580 --> 02:12:15.749
+Omar Mansour: I'm gonna give a number to each one of them.
+
+1353
+02:12:16.610 --> 02:12:22.689
+Omar Mansour: Maybe I number, I enumerate them, I give… I encode them, each encoded to a different value.
+
+1354
+02:12:23.460 --> 02:12:27.710
+Omar Mansour: Maybe if I have 70, I will encode the two values between 0 and 69.
+
+1355
+02:12:28.460 --> 02:12:35.469
+Omar Mansour: So then, that FRAMP instruction Would need to pass some value that is between 0 and 69,
+
+1356
+02:12:36.360 --> 02:12:41.390
+Omar Mansour: So the instruction itself, the machine instruction itself, 64 bits as it is.
+
+1357
+02:12:41.820 --> 02:12:52.150
+Omar Mansour: Would need to have a field, maybe an immediate field, a value that is immediate, meaning a constant, embedded inside the instruction, telling me which function are we trying to invoke.
+
+1358
+02:12:53.460 --> 02:12:56.320
+Omar Mansour: How wide would that field need to be? How many beds?
+
+1359
+02:12:59.680 --> 02:13:04.040
+Omar Mansour: if I, in this example, if I have only 70, possible.
+
+1360
+02:13:05.060 --> 02:13:09.010
+Omar Mansour: subroutines, then how many bits do we need to have?
+
+1361
+02:13:09.260 --> 02:13:14.299
+Omar Mansour: Huh? Are you serving 7? Because I said 70, so you said, oh, 77?
+
+1362
+02:13:14.580 --> 02:13:15.350
+Omar Mansour: Huh.
+
+1363
+02:13:16.050 --> 02:13:19.500
+Omar Mansour: So, what do you think? You think… you look like you have an answer.
+
+1364
+02:13:19.810 --> 02:13:21.659
+Omar Mansour: Do you think it should be 7 or 8?
+
+1365
+02:13:22.340 --> 02:13:24.010
+Omar Mansour: Why?
+
+1366
+02:13:24.280 --> 02:13:25.070
+Omar Mansour: That's not true.
+
+1367
+02:13:25.770 --> 02:13:26.510
+Omar Mansour: Thanks.
+
+1368
+02:13:26.740 --> 02:13:33.109
+Omar Mansour: 2 to the part of what? 16, 16, 2 part of 7. It's 128, so you're both correct.
+
+1369
+02:13:33.500 --> 02:13:35.220
+Omar Mansour: I need 7 bits.
+
+1370
+02:13:35.390 --> 02:13:45.529
+Omar Mansour: if I wish to have 70 different subroutines, or 70 different services to be provided, and that may be encoded inside the trap instruction. So that's good.
+
+1371
+02:13:45.970 --> 02:13:48.410
+Omar Mansour: Now, how is the kernel going to implement this?
+
+1372
+02:13:49.820 --> 02:13:51.260
+Omar Mansour: won't occur, though.
+
+1373
+02:13:51.950 --> 02:13:56.920
+Omar Mansour: Please take note of this, it is not here. You have to take a note, you have to write some notes.
+
+1374
+02:13:57.100 --> 02:13:59.999
+Omar Mansour: That's how you know who's attending, who's not attending.
+
+1375
+02:14:02.240 --> 02:14:08.039
+Omar Mansour: The kernel is going to implement a table, yet another table, and what would you say about tables?
+
+1376
+02:14:09.050 --> 02:14:11.040
+Omar Mansour: In this course, what is a table?
+
+1377
+02:14:11.480 --> 02:14:14.169
+Omar Mansour: Typically, a table in this course is an array.
+
+1378
+02:14:16.120 --> 02:14:21.420
+Omar Mansour: Typically, that's what it is. An array… And the index…
+
+1379
+02:14:22.430 --> 02:14:29.589
+Omar Mansour: would be that encoding that we refer to, that 0 to 69 encoding. That would be the index of the array.
+
+1380
+02:14:30.990 --> 02:14:33.269
+Omar Mansour: And what do we have as the value?
+
+1381
+02:14:35.430 --> 02:14:40.900
+Omar Mansour: I need this value to point towards the subroutine implementing the service.
+
+1382
+02:14:42.260 --> 02:14:45.510
+Omar Mansour: So it's going to be a pointer to a function, again.
+
+1383
+02:14:46.940 --> 02:15:02.370
+Omar Mansour: So, as we emphasized in Lecture 1, pointers don't have to be, as we learned in our programming courses, don't have to be pointers to variables, don't have to be pointers to objects once you turn on arrays. We're going to learn in this course how to do this, but I can have pointers
+
+1384
+02:15:02.670 --> 02:15:04.039
+Omar Mansour: two functions.
+
+1385
+02:15:04.560 --> 02:15:12.129
+Omar Mansour: And indeed, this is called the system call table, please take note of that. The system call table
+
+1386
+02:15:14.020 --> 02:15:15.690
+Omar Mansour: We're gonna use the index.
+
+1387
+02:15:16.090 --> 02:15:21.999
+Omar Mansour: The index will have the system call number, and the value inside of this table is going to be a pointer.
+
+1388
+02:15:22.400 --> 02:15:37.389
+Omar Mansour: a function pointer, to be more accurate, towards the service… sorry, towards the subroutine implementing the service. So if I wish to open, I would need to have a subroutine that does the open, and I have a pointer to that subroutine, and it implements the open system call.
+
+1389
+02:15:39.020 --> 02:15:40.660
+Omar Mansour: Sounds easy and simple.
+
+1390
+02:15:40.960 --> 02:15:42.269
+Omar Mansour: Would you agree?
+
+1391
+02:15:44.690 --> 02:15:45.960
+Omar Mansour: Any questions?
+
+1392
+02:15:46.840 --> 02:15:48.640
+Omar Mansour: Well, I have a question, then.
+
+1393
+02:15:50.300 --> 02:15:53.039
+Omar Mansour: The open system call, typically.
+
+1394
+02:15:53.170 --> 02:15:59.049
+Omar Mansour: Do you just say, oh, I want to open, or do you actually give it parameters? Who has not opened before?
+
+1395
+02:16:00.930 --> 02:16:04.330
+Omar Mansour: Who has opened the file before? You didn't. Who else?
+
+1396
+02:16:05.400 --> 02:16:13.869
+Omar Mansour: Nobody else, a few in the back I can see, but I feel like half the people didn't open a file before. Is that true? Did you open a file before?
+
+1397
+02:16:15.770 --> 02:16:17.400
+Omar Mansour: Did you open a file before?
+
+1398
+02:16:17.860 --> 02:16:20.650
+Omar Mansour: What parameter did you pass to open a file?
+
+1399
+02:16:25.290 --> 02:16:35.919
+Omar Mansour: What parameters you pass? The name of the file. What about that? What about the name of the file? How about that for an idea? I want to pass the name of the file. I want to tell…
+
+1400
+02:16:36.080 --> 02:16:40.639
+Omar Mansour: the open subroutine, I… maybe I want to tell it… I want to give it a name.
+
+1401
+02:16:41.250 --> 02:16:46.049
+Omar Mansour: Maybe the mode of how you open the file. Do you want to open it for read-only?
+
+1402
+02:16:46.299 --> 02:16:48.329
+Omar Mansour: You want to open it for reading and writing?
+
+1403
+02:16:48.530 --> 02:16:53.409
+Omar Mansour: Maybe two parameters, really, I want to pass it. Okay, huh. Interesting.
+
+1404
+02:16:54.530 --> 02:16:58.179
+Omar Mansour: So, we have explained that if I have
+
+1405
+02:16:58.600 --> 02:17:02.599
+Omar Mansour: A machine instruction, a trap machine instruction, followed by some code.
+
+1406
+02:17:02.959 --> 02:17:06.190
+Omar Mansour: I can get into the open, but how do I pass those parameters?
+
+1407
+02:17:07.680 --> 02:17:09.610
+Omar Mansour: How do I pass those parameters?
+
+1408
+02:17:10.270 --> 02:17:12.539
+Omar Mansour: I have two forevers that I wish to pass.
+
+1409
+02:17:13.650 --> 02:17:18.239
+Omar Mansour: Maybe… let's take an easier example. What happens if I wish to write?
+
+1410
+02:17:18.740 --> 02:17:25.730
+Omar Mansour: If I wish to write, and you gotta do this in assignment number 2, I wish to pass three parameters. One of them is the file descriptor.
+
+1411
+02:17:26.850 --> 02:17:28.879
+Omar Mansour: which I get back from opening
+
+1412
+02:17:29.000 --> 02:17:31.820
+Omar Mansour: the file. I want to pass the…
+
+1413
+02:17:32.129 --> 02:17:41.090
+Omar Mansour: address of some buffer. A buffer in this course means, if you haven't encountered that name before, most of you would have encountered the name. A buffer means a block of memory.
+
+1414
+02:17:42.240 --> 02:17:47.439
+Omar Mansour: I can say a buffer for an array, you know, just an area of memory that's called a buffer.
+
+1415
+02:17:48.530 --> 02:17:49.979
+Omar Mansour: So I want to pass…
+
+1416
+02:17:50.240 --> 02:17:55.430
+Omar Mansour: to the right parameter, I want to pass the final descriptor, I want to pass the…
+
+1417
+02:17:56.120 --> 02:18:00.889
+Omar Mansour: pointer to the beginning of the buffer that I wish to write into the file.
+
+1418
+02:18:01.700 --> 02:18:05.549
+Omar Mansour: And the third parameter is going to be the size, the number of bytes.
+
+1419
+02:18:05.760 --> 02:18:07.569
+Omar Mansour: I want to pass 3 parameters.
+
+1420
+02:18:07.680 --> 02:18:09.659
+Omar Mansour: How do I pass those three parameters?
+
+1421
+02:18:09.850 --> 02:18:13.820
+Omar Mansour: into the right system call. How do I pass the three parameters?
+
+1422
+02:18:18.360 --> 02:18:22.600
+Omar Mansour: by magic, Can I use magic? No, I cannot.
+
+1423
+02:18:23.730 --> 02:18:26.160
+Omar Mansour: How do you pass parameters to a system called?
+
+1424
+02:18:26.610 --> 02:18:36.229
+Omar Mansour: So I have a system called here, I know it's a trap instruction, I know I'm giving and specifying the particular service I'm invoking.
+
+1425
+02:18:37.580 --> 02:18:40.469
+Omar Mansour: Using some cord, some encoding.
+
+1426
+02:18:40.760 --> 02:18:45.580
+Omar Mansour: How do I pass the parameters? How do I get them past this system call?
+
+1427
+02:18:46.000 --> 02:18:47.999
+Omar Mansour: A register is one example.
+
+1428
+02:18:48.110 --> 02:18:51.350
+Omar Mansour: But I have 3 parameters. Can I use 3 registers?
+
+1429
+02:18:52.080 --> 02:18:57.629
+Omar Mansour: Yes, I can use 3 registers. That's one approach, is using some CPU registers.
+
+1430
+02:18:57.730 --> 02:19:10.940
+Omar Mansour: Maybe if I have 3 parameters, I can pass them using 3 CPU registers. In my first one is the file descriptor, the second CPU register, maybe I can use R0 for the file descriptor, maybe I can use CPU register R1,
+
+1431
+02:19:11.830 --> 02:19:16.270
+Omar Mansour: for the pointer to the block of memory that I wish to write to the file.
+
+1432
+02:19:16.639 --> 02:19:24.920
+Omar Mansour: And maybe the number of bytes should be in the third CPU register number R2, R0, R1, and R2. That's one approach.
+
+1433
+02:19:26.139 --> 02:19:29.689
+Omar Mansour: Okay? But it's not the only approach.
+
+1434
+02:19:31.070 --> 02:19:38.039
+Omar Mansour: it's not the best approach, because in some cases, in some CPUs, I may have only 32
+
+1435
+02:19:38.360 --> 02:19:45.289
+Omar Mansour: CPU registers, and I may be… they might be really congested and already in use. Maybe the parameters are so many.
+
+1436
+02:19:45.400 --> 02:19:53.509
+Omar Mansour: It's a good approach, but in many CPUs, it may not be the best. So the other approach is to actually use a block of memory.
+
+1437
+02:19:53.790 --> 02:20:01.050
+Omar Mansour: Inside the user… Mode application's memory, and put all the parameters there.
+
+1438
+02:20:01.490 --> 02:20:03.440
+Omar Mansour: So if I have 3 parameters.
+
+1439
+02:20:04.730 --> 02:20:14.070
+Omar Mansour: And I'm telling you, each parameter is an integer, the number of bytes is an integer. The pointer is not an integer, the pointer in a 64-bit system is going to be 8 bytes.
+
+1440
+02:20:14.810 --> 02:20:24.789
+Omar Mansour: So that's 4 and 8 is 12, and then the file descriptor is another integer, that's another 4, so I need to pass 16 bytes. So I can create a block of memory that is 16 bytes.
+
+1441
+02:20:25.360 --> 02:20:30.930
+Omar Mansour: And only use one register, To pass that block… the address of that block of memory.
+
+1442
+02:20:32.990 --> 02:20:37.549
+Omar Mansour: That is the second approach for passing. The third approach is to push
+
+1443
+02:20:38.450 --> 02:20:44.320
+Omar Mansour: every one of the three parameters that I wish to pass, I can push them into the stack.
+
+1444
+02:20:44.980 --> 02:20:46.240
+Omar Mansour: sometimes.
+
+1445
+02:20:46.360 --> 02:20:55.870
+Omar Mansour: Often referred to as the call stack. Yes, I can push parameters into the call stack, just like I would do with normal function calls.
+
+1446
+02:20:56.720 --> 02:21:01.500
+Omar Mansour: I can push parameters into the call stack, Trigger a software interrupt.
+
+1447
+02:21:01.600 --> 02:21:10.719
+Omar Mansour: passing the encoding of the particular service I wish to invoke. Off I go. The… Routine, implementing this.
+
+1448
+02:21:14.390 --> 02:21:15.799
+Omar Mansour: And then pop.
+
+1449
+02:21:16.250 --> 02:21:26.219
+Omar Mansour: The three parameters from the stack, because it knows… every routine knows exactly the parameters it should be expecting, so it knows exactly what to pop from the stack and how many.
+
+1450
+02:21:26.890 --> 02:21:35.240
+Omar Mansour: So these are the three approaches for passing system calls. Gladly, when you're doing your assignment, you don't have to worry about that. Instead.
+
+1451
+02:21:35.290 --> 02:21:50.939
+Omar Mansour: you're going to be invoking an API library, and inside the API library is going to be using the interrupt, the trap instruction for you, is going to be doing the encoding of the particular service for you.
+
+1452
+02:21:51.190 --> 02:22:07.960
+Omar Mansour: And it's going to be pushing the parameters to the stack for you as well. So really, all you have to do is do a function call into the library, libc, and that libc is going to do the system call, it's gonna be crossing the system call interface on your behalf. Libsy is not the only one.
+
+1453
+02:22:08.100 --> 02:22:15.939
+Omar Mansour: This is actually called POSIX. Libsy implements the POSIX portable operating system inter-exchange.
+
+1454
+02:22:16.900 --> 02:22:26.219
+Omar Mansour: This is what's used in Unix, Linux, and macOS. There's also the Java APIs, also Win32 if you're doing Win. I'm gonna stop here.
+
+1455
+02:22:26.220 --> 02:22:41.210
+Omar Mansour: And this concludes our lecture. Assignment number two is going to be posted next Monday. Not yet, but I'm warning you, it will pertain to exercising the system call interface.
+
+1456
+02:22:42.290 --> 02:22:46.510
+Omar Mansour: Please work on your assignments, do not waste… wait until the last minute.
+
+1457
+02:22:46.830 --> 02:22:59.360
+Omar Mansour: Because then, it's going to be the weekend, and it's… I'm not going to be able to respond for you… with you through the weekend. Of course, you have Slack channels, you have TAs, but please work early on your assignments. So thank you so much, and I'll see you next week.
+
+1458
+02:23:05.550 --> 02:23:08.520
+Omar Mansour: And I'm like, no biggie!
+
+1459
+02:23:13.010 --> 02:23:16.290
+Omar Mansour: I'm talking about nothing, guys.
+
+1460
+02:23:23.280 --> 02:23:23.960
+Omar Mansour: Wow.
+

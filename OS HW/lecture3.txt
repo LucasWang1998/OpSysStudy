@@ -1,0 +1,5194 @@
+WEBVTT
+
+1
+00:00:02.970 --> 00:00:04.930
+Omar Mansour: Very, very good.
+
+2
+00:00:11.100 --> 00:00:16.420
+Omar Mansour: Okay, so now… the third table that I wish to talk about
+
+3
+00:00:18.660 --> 00:00:27.389
+Omar Mansour: Aside from the interim vector table, aside from the system call table, now I want to talk about a table that is very important
+
+4
+00:00:27.530 --> 00:00:36.459
+Omar Mansour: for your… Second, a silent. It is called… The open file theme.
+
+5
+00:00:36.780 --> 00:00:42.230
+Omar Mansour: But is it? Why do we need it? Well, first things first, you need to understand
+
+6
+00:00:42.680 --> 00:00:47.050
+Omar Mansour: that every process in a Unix-like system, which means
+
+7
+00:00:47.310 --> 00:00:51.329
+Omar Mansour: also a POSIX compliant systems, such as Linux.
+
+8
+00:00:53.100 --> 00:00:58.830
+Omar Mansour: Such as Unix, of course. A Unix-like system would dictate that Unix is one of these.
+
+9
+00:01:01.910 --> 00:01:07.069
+Omar Mansour: In every Unix-like system, Whenever you're infecting every system.
+
+10
+00:01:07.720 --> 00:01:16.230
+Omar Mansour: In every operating system, whenever you create a new process, You're also gonna create… an object.
+
+11
+00:01:16.980 --> 00:01:18.330
+Omar Mansour: For that process.
+
+12
+00:01:19.640 --> 00:01:22.470
+Omar Mansour: That object is of a certain type.
+
+13
+00:01:23.130 --> 00:01:28.829
+Omar Mansour: The theoretical name for that type is PCB, Process Control Block.
+
+14
+00:01:30.480 --> 00:01:32.169
+Omar Mansour: That is the theoretical name.
+
+15
+00:01:33.510 --> 00:01:39.270
+Omar Mansour: Which means actual names differ depending on the operating system. In Linux.
+
+16
+00:01:39.720 --> 00:01:47.410
+Omar Mansour: That theoretical name is not used. In Linux, the type of the object is called task underscore struct.
+
+17
+00:01:47.790 --> 00:01:53.680
+Omar Mansour: You can search for task underscore struct. That is the actual name used in Linux.
+
+18
+00:01:53.810 --> 00:01:58.529
+Omar Mansour: The return name is Process Control Block. That is the type of the object.
+
+19
+00:01:58.720 --> 00:02:02.010
+Omar Mansour: We're going to study this object, But not now.
+
+20
+00:02:02.600 --> 00:02:03.760
+Omar Mansour: Next lecture.
+
+21
+00:02:03.930 --> 00:02:10.500
+Omar Mansour: For now, we need to care only about one particular and very important field.
+
+22
+00:02:10.789 --> 00:02:12.110
+Omar Mansour: data member.
+
+23
+00:02:12.410 --> 00:02:14.480
+Omar Mansour: inside of that object. What is it?
+
+24
+00:02:15.510 --> 00:02:16.880
+Omar Mansour: It's a pointer.
+
+25
+00:02:17.020 --> 00:02:18.750
+Omar Mansour: To an open file table.
+
+26
+00:02:19.670 --> 00:02:23.690
+Omar Mansour: Which also means, every time you create a brand new process.
+
+27
+00:02:24.090 --> 00:02:29.260
+Omar Mansour: You create an object, a PCB object, you also create an open file table.
+
+28
+00:02:29.730 --> 00:02:35.920
+Omar Mansour: Not only that, When I say you, meaning the colonel, Of course, the kernel first
+
+29
+00:02:36.020 --> 00:02:50.039
+Omar Mansour: allocates memory for the process, loads the executable from secondary storage into that memory, creates the PCB, creates the open file tape. All of that happens during process creation.
+
+30
+00:02:52.530 --> 00:02:53.720
+Omar Mansour: Okay.
+
+31
+00:02:55.060 --> 00:02:56.480
+Omar Mansour: That is fantastic.
+
+32
+00:02:57.680 --> 00:03:05.049
+Omar Mansour: In addition, the kernel, when it creates a new process, it's also going to populate the first three entries.
+
+33
+00:03:05.620 --> 00:03:08.050
+Omar Mansour: That would have an index 0, 1, and 2.
+
+34
+00:03:08.190 --> 00:03:12.990
+Omar Mansour: Because, of course, arrays in C, C++, Python.
+
+35
+00:03:13.100 --> 00:03:16.539
+Omar Mansour: Are indexed in a zero-based manner.
+
+36
+00:03:16.820 --> 00:03:21.600
+Omar Mansour: The first entry would have an index of 0. So the kernel populates the first three entries.
+
+37
+00:03:22.910 --> 00:03:26.509
+Omar Mansour: And what do you think… Are inside the entries.
+
+38
+00:03:27.290 --> 00:03:35.049
+Omar Mansour: Again, we have pointers. For the third time in a row, we have tables containing pointers, but this time, the pointers are different.
+
+39
+00:03:35.820 --> 00:03:39.189
+Omar Mansour: Unlike… The interrupt vector table.
+
+40
+00:03:40.640 --> 00:03:46.259
+Omar Mansour: Unlike… the system called Table, Now we don't have pointers to functions.
+
+41
+00:03:46.740 --> 00:03:59.980
+Omar Mansour: We actually have pointers to objects, so that's different. These are the types of pointers that you're all used to. Pointers to objects, pointers to variables. You're not used to function pointers, but you will be in this course.
+
+42
+00:04:01.810 --> 00:04:09.579
+Omar Mansour: So now, the first three entries, in fact, every entry is a pointer to an object, but only the first three entries are valid.
+
+43
+00:04:09.820 --> 00:04:12.139
+Omar Mansour: When the process is first created.
+
+44
+00:04:13.650 --> 00:04:21.780
+Omar Mansour: The first entry is a pointer to the standard in objects. These are actually not just objects, they are file objects.
+
+45
+00:04:24.360 --> 00:04:36.520
+Omar Mansour: So the first entry is a pointer to the standard in file object, the second entry is a pointer to the standard out file object, the third entry is a pointer to the standard error file object.
+
+46
+00:04:36.930 --> 00:04:39.499
+Omar Mansour: Why? Because every process
+
+47
+00:04:40.130 --> 00:04:44.970
+Omar Mansour: for it to run properly, it needs to have all three. That way, when you do a printf.
+
+48
+00:04:45.100 --> 00:04:47.529
+Omar Mansour: It goes to the standard output.
+
+49
+00:04:47.820 --> 00:04:49.560
+Omar Mansour: What is the standard in?
+
+50
+00:04:50.340 --> 00:04:52.010
+Omar Mansour: By default, in our system.
+
+51
+00:04:53.460 --> 00:04:54.700
+Omar Mansour: What is it?
+
+52
+00:04:56.490 --> 00:04:57.680
+Omar Mansour: Yeah, what is it?
+
+53
+00:04:58.010 --> 00:05:03.759
+Omar Mansour: I know it's an input, it's called a standard in, that's intuitive, it's an input. That's not specific enough. What is it?
+
+54
+00:05:07.540 --> 00:05:08.830
+Omar Mansour: It's a keyboard.
+
+55
+00:05:09.270 --> 00:05:11.579
+Omar Mansour: The standard input is a keyboard.
+
+56
+00:05:11.920 --> 00:05:13.000
+Omar Mansour: Okay?
+
+57
+00:05:14.300 --> 00:05:17.389
+Omar Mansour: Meaning, when your program says KNF,
+
+58
+00:05:18.530 --> 00:05:21.269
+Omar Mansour: You're obtaining that input from the keyboard.
+
+59
+00:05:23.340 --> 00:05:26.190
+Omar Mansour: printf goes to the standard out.
+
+60
+00:05:29.440 --> 00:05:33.800
+Omar Mansour: And the standard out is actually the screen.
+
+61
+00:05:35.910 --> 00:05:39.850
+Omar Mansour: But hold on for a second. Why am I calling this a file object?
+
+62
+00:05:40.130 --> 00:05:46.289
+Omar Mansour: If it's an object, that describes a keyboard. Why would I call it a file object?
+
+63
+00:05:49.220 --> 00:05:59.980
+Omar Mansour: Well… Because in Unix-like systems, We like to represent every object in the system, using…
+
+64
+00:06:00.110 --> 00:06:03.800
+Omar Mansour: A file object, even if the object itself is not a file.
+
+65
+00:06:04.470 --> 00:06:06.409
+Omar Mansour: So we're gonna refer to these.
+
+66
+00:06:07.370 --> 00:06:15.149
+Omar Mansour: If they are true files, they're going to be called files. These are file objects. And if it's not really a file, like it's a keyboard.
+
+67
+00:06:16.590 --> 00:06:18.809
+Omar Mansour: We're going to refer to that as a virtual file.
+
+68
+00:06:19.590 --> 00:06:23.309
+Omar Mansour: And you're gonna create one in Assignment 7 or something, okay?
+
+69
+00:06:24.840 --> 00:06:29.800
+Omar Mansour: So the keyboard should be visualized. In fact, every resource in the system
+
+70
+00:06:30.420 --> 00:06:40.939
+Omar Mansour: every resource in a Unix-like system, this is not always the case, this is not the case in every operating system. In every Unix-like system, every resource that you have in your computer.
+
+71
+00:06:41.430 --> 00:06:43.809
+Omar Mansour: It's mapped into a file object.
+
+72
+00:06:45.980 --> 00:06:49.400
+Omar Mansour: Objects have two things, in general.
+
+73
+00:06:50.310 --> 00:06:52.309
+Omar Mansour: Two types of things are in objects.
+
+74
+00:06:53.560 --> 00:06:56.920
+Omar Mansour: They have data members, and what else? I think I'm giving you a hint.
+
+75
+00:06:57.090 --> 00:07:02.409
+Omar Mansour: What is the second type of thing that you can have in objects, aside from data members?
+
+76
+00:07:08.490 --> 00:07:15.320
+Omar Mansour: I could have function members, methods, Right?
+
+77
+00:07:16.810 --> 00:07:17.930
+Omar Mansour: Okay?
+
+78
+00:07:18.320 --> 00:07:21.900
+Omar Mansour: Function members could be… Open.
+
+79
+00:07:24.470 --> 00:07:29.200
+Omar Mansour: Function members could be closed, Because these are virtual files.
+
+80
+00:07:29.740 --> 00:07:31.689
+Omar Mansour: I am to be able to open and close.
+
+81
+00:07:31.840 --> 00:07:35.300
+Omar Mansour: I should be able to read, I should be able to write.
+
+82
+00:07:37.390 --> 00:07:44.889
+Omar Mansour: Now, the moment your process Opens a file, or a virtual file.
+
+83
+00:07:45.460 --> 00:07:48.850
+Omar Mansour: A brand new entry in the open file table is added.
+
+84
+00:07:50.110 --> 00:07:54.489
+Omar Mansour: And the kernel picks the first available entry in the table.
+
+85
+00:07:54.730 --> 00:08:07.189
+Omar Mansour: So the first three are used, so the fourth entry is the one with index number three. That's the one going to be used, it's going to be used for the first file you open, or for the first virtual file, or file that you open.
+
+86
+00:08:08.190 --> 00:08:14.370
+Omar Mansour: If you open another file, a second file, it's going to occupy the fifth entry in the open file tape.
+
+87
+00:08:18.280 --> 00:08:19.600
+Omar Mansour: Okay.
+
+88
+00:08:19.830 --> 00:08:24.340
+Omar Mansour: What happens if I open a third file? Which entry will it occupy?
+
+89
+00:08:26.510 --> 00:08:27.460
+Omar Mansour: Whoa.
+
+90
+00:08:27.650 --> 00:08:36.769
+Omar Mansour: the sixth entry, which would have an index of 5. Okay, so let's ignore that. Let's say that never happened. Let's say I closed the first file.
+
+91
+00:08:37.960 --> 00:08:41.580
+Omar Mansour: And then I open, another file.
+
+92
+00:08:42.590 --> 00:08:48.590
+Omar Mansour: where would it be placed? Would it be placed on the first available entry, or the sixth entry?
+
+93
+00:08:49.040 --> 00:08:54.700
+Omar Mansour: The answer is, The kernel finds the first available entry that is free.
+
+94
+00:08:54.920 --> 00:08:57.080
+Omar Mansour: And then that's the one it uses.
+
+95
+00:08:57.370 --> 00:08:58.660
+Omar Mansour: For an open file.
+
+96
+00:08:58.840 --> 00:09:02.090
+Omar Mansour: For the file that you're trying to open, using the open system call.
+
+97
+00:09:03.580 --> 00:09:05.569
+Omar Mansour: So if you're opening it again, what happens?
+
+98
+00:09:06.500 --> 00:09:08.590
+Omar Mansour: You cannot open the same file again.
+
+99
+00:09:11.380 --> 00:09:13.670
+Omar Mansour: Huh? It's just close?
+
+100
+00:09:14.020 --> 00:09:15.759
+Omar Mansour: You can close the file, yes.
+
+101
+00:09:16.190 --> 00:09:20.469
+Omar Mansour: You close the file and you open the same file again, it goes to the first available entry.
+
+102
+00:09:20.870 --> 00:09:25.610
+Omar Mansour: Because once you close, then the entry is gone, then you just open it in the first available entry.
+
+103
+00:09:29.580 --> 00:09:31.840
+Omar Mansour: Okay, any questions?
+
+104
+00:09:33.010 --> 00:09:36.029
+Omar Mansour: Well, there's something very important here that I need to emphasize.
+
+105
+00:09:37.330 --> 00:09:39.889
+Omar Mansour: First of all, in assignment number two.
+
+106
+00:09:40.190 --> 00:09:45.920
+Omar Mansour: you are required to use Unix codes, not the standard C library codes, meaning
+
+107
+00:09:46.010 --> 00:10:01.250
+Omar Mansour: To open a file, you're not gonna use FOPEN. We're not gonna do that. We're gonna do open. Open is a UNIX call, FOPEN is a C standard library call. We're gonna be using the Unix calls, okay? We're not gonna be using… we're not gonna be doing F, right?
+
+108
+00:10:01.590 --> 00:10:07.110
+Omar Mansour: We're gonna be using Write. Write is a system… sorry, write is a UNIX call.
+
+109
+00:10:07.290 --> 00:10:10.139
+Omar Mansour: Fright is a C standard library call.
+
+110
+00:10:10.420 --> 00:10:15.650
+Omar Mansour: So we're not going to be using the C standard library calls, we're going to be using UNIX calls.
+
+111
+00:10:15.970 --> 00:10:20.589
+Omar Mansour: We're gonna be using open, close, Write and read.
+
+112
+00:10:21.230 --> 00:10:25.759
+Omar Mansour: We are… it's totally okay to use printf and scanf.
+
+113
+00:10:26.660 --> 00:10:31.519
+Omar Mansour: But don't use F right, don't use F3, don't use FOPEN, don't use FCLOSE, okay?
+
+114
+00:10:31.850 --> 00:10:37.049
+Omar Mansour: Now, the open system call returns back what is called a file descriptor.
+
+115
+00:10:39.050 --> 00:10:43.400
+Omar Mansour: A file descriptor is merely an integer, that's exactly what it is, nothing but an integer.
+
+116
+00:10:43.960 --> 00:10:47.650
+Omar Mansour: So every time you try to open, you're gonna have to give…
+
+117
+00:10:48.330 --> 00:10:54.900
+Omar Mansour: that system call, that open UIX call, we're gonna have to give it a file name and a mode.
+
+118
+00:10:55.740 --> 00:11:01.400
+Omar Mansour: you get something back. What you get back is the file descriptor, which is merely an integer
+
+119
+00:11:01.900 --> 00:11:06.310
+Omar Mansour: And it is actually the index to the open file table. So this means…
+
+120
+00:11:06.520 --> 00:11:12.040
+Omar Mansour: The file descriptor you get back from the first file you ever opened, It's gonna be 3.
+
+121
+00:11:12.800 --> 00:11:19.229
+Omar Mansour: the file descriptor You will be getting, from the second time you… the second… the second file you open.
+
+122
+00:11:19.330 --> 00:11:22.360
+Omar Mansour: Assuming you never closed the first file.
+
+123
+00:11:22.690 --> 00:11:27.609
+Omar Mansour: The second file you open is going to be getting a file descriptor with a value of 4.
+
+124
+00:11:28.910 --> 00:11:33.720
+Omar Mansour: So the file descriptor is the index, so the open file table.
+
+125
+00:11:33.910 --> 00:11:43.519
+Omar Mansour: which does contain a pointer to a file object that describes the file. Information about the file could be the position that you currently read it, that you're currently reading from.
+
+126
+00:11:43.520 --> 00:11:56.229
+Omar Mansour: the owner of the file, how many bytes are in the file, all of that information is inside the file object, these are attributes, but also there's also the read and write methods. All of that is inside the file object.
+
+127
+00:11:57.110 --> 00:11:58.460
+Omar Mansour: Any questions?
+
+128
+00:11:58.660 --> 00:12:02.020
+Omar Mansour: This is important for your second assignment, please, okay?
+
+129
+00:12:22.850 --> 00:12:26.710
+Omar Mansour: Okay, so now, I want to continue talking about system calls briefly.
+
+130
+00:12:27.740 --> 00:12:31.470
+Omar Mansour: I want to talk about the types of system calls we can have.
+
+131
+00:12:32.400 --> 00:12:36.519
+Omar Mansour: We can have system calls for opening processes.
+
+132
+00:12:36.970 --> 00:12:38.879
+Omar Mansour: So if we're creating a new process.
+
+133
+00:12:39.110 --> 00:12:42.470
+Omar Mansour: In Unix, this is called fork.
+
+134
+00:12:43.350 --> 00:12:59.259
+Omar Mansour: I can have system calls for terminating my own process using exit, or maybe aborting or ending another process. I can have system calls for loading another executable. Typically, creating a new process does not involve
+
+135
+00:13:00.260 --> 00:13:05.780
+Omar Mansour: Loading a brand new executable, but if you wish to load a brand new executable, you would have to
+
+136
+00:13:06.450 --> 00:13:22.079
+Omar Mansour: use another system call for doing so, and a UNIX-like system is called the exec, and there are 6 flavors of the exec system called. Alternatively, I may be able to get or set the process attributes, such as, for example, scheduling priority.
+
+137
+00:13:23.350 --> 00:13:30.380
+Omar Mansour: wait for a particular time. That's… all of these are for process… supports.
+
+138
+00:13:32.320 --> 00:13:38.419
+Omar Mansour: Wait, for some time, could be using some system calls, like, sleep, or use LEAP.
+
+139
+00:13:38.570 --> 00:13:41.089
+Omar Mansour: This allows the process to wait for some time.
+
+140
+00:13:41.330 --> 00:13:43.630
+Omar Mansour: I can wait instead for an event.
+
+141
+00:13:45.440 --> 00:13:48.990
+Omar Mansour: I can signal an event, we're gonna talk about these some other time.
+
+142
+00:13:49.460 --> 00:14:00.890
+Omar Mansour: I can allocate and free memory. These are system calls. Allocating memory typically happens using two system calls, the BRK system call, as well as the MMAP system call, either one of them.
+
+143
+00:14:01.520 --> 00:14:06.110
+Omar Mansour: I can dump the memory, I can also use the debugger to support
+
+144
+00:14:06.870 --> 00:14:21.959
+Omar Mansour: debugging a process, it allows you to… it actually attaches a debugging process, so now I have two processes, the process that was running, and a debugger process that is there to set breakpoints and inspect variables inside the process that we want to debug.
+
+145
+00:14:22.370 --> 00:14:24.159
+Omar Mansour: Also, I can have locks.
+
+146
+00:14:24.620 --> 00:14:35.950
+Omar Mansour: Because if I have shared data between two processes, I may be able to lock that critical section and then unlock it. We're going to be talking about these later on, maybe two lectures from today.
+
+147
+00:14:38.470 --> 00:14:39.940
+Omar Mansour: File management.
+
+148
+00:14:40.420 --> 00:14:47.920
+Omar Mansour: In a units-like system, File management and device management are both They are both used.
+
+149
+00:14:48.050 --> 00:14:50.570
+Omar Mansour: With the same exact set of lifting poles.
+
+150
+00:14:51.750 --> 00:14:55.790
+Omar Mansour: In other systems, that is not the case. Like, in Windows, that is not the case.
+
+151
+00:14:56.610 --> 00:15:00.679
+Omar Mansour: But… in Unix, and Unix-like systems.
+
+152
+00:15:01.530 --> 00:15:04.330
+Omar Mansour: These two are pretty much mirrored.
+
+153
+00:15:04.340 --> 00:15:22.689
+Omar Mansour: you can create or open a file. You can open the file for a file that's already existing, or you can open it for creation. These are actually more or less the same system called. You can close a file, you can delete a file, you can read, write, or reposition the file in GET or set the file attributes. And you can see here that all of these also exist.
+
+154
+00:15:23.320 --> 00:15:24.660
+Omar Mansour: for devices.
+
+155
+00:15:27.510 --> 00:15:34.469
+Omar Mansour: That is why UNIX has a unified approach to resources in the system, whether they are files.
+
+156
+00:15:34.600 --> 00:15:36.740
+Omar Mansour: Real files or virtual files.
+
+157
+00:15:37.420 --> 00:15:43.879
+Omar Mansour: In other systems, we want you to request the device, and then release the device, as opposed to open and close.
+
+158
+00:15:45.280 --> 00:15:53.770
+Omar Mansour: You can still read and write and reposition just like you did with files. And for devices, you can get the attributes and set the attributes just like you did with files.
+
+159
+00:15:54.510 --> 00:15:59.730
+Omar Mansour: So one would ask, why not do the same exact interface, and that's what a UNIX-like system would do.
+
+160
+00:16:02.230 --> 00:16:05.770
+Omar Mansour: Information, such as getting information about the system.
+
+161
+00:16:06.230 --> 00:16:14.099
+Omar Mansour: There's a system called Uname. It gets you information about the kernel, how many CPUs you have, a lot of information from the kernel.
+
+162
+00:16:14.250 --> 00:16:17.240
+Omar Mansour: about the system
+
+163
+00:16:18.490 --> 00:16:23.550
+Omar Mansour: You can get the time. There's actually a system called us called Get Time. We're going to be using that
+
+164
+00:16:23.850 --> 00:16:30.619
+Omar Mansour: Actually, an assignment number… Number 3.
+
+165
+00:16:30.890 --> 00:16:37.569
+Omar Mansour: Except that we are not going to be, except in assignment number 3, you're going to create a kernel environment. You're going to actually create
+
+166
+00:16:38.170 --> 00:16:40.360
+Omar Mansour: A module that's part of the operating system.
+
+167
+00:16:40.730 --> 00:16:41.939
+Omar Mansour: No, Simon Street.
+
+168
+00:16:47.250 --> 00:16:56.389
+Omar Mansour: And in Assignment 3, we're going to be using some routines inside the kernel that allow you to get the current time, from the timer, possibly, or some other way.
+
+169
+00:16:58.380 --> 00:17:07.759
+Omar Mansour: There are system calls that allow two processes to communicate, and as we have emphasized before, they allow two processes to communicate, possibly.
+
+170
+00:17:07.940 --> 00:17:15.659
+Omar Mansour: Using message passing, We're gonna talk about pipes, we're gonna talk about sockets, possibly message queues.
+
+171
+00:17:15.839 --> 00:17:23.980
+Omar Mansour: But there are also other… System calls for communicating between two processes by creating a shared memory.
+
+172
+00:17:28.079 --> 00:17:30.820
+Omar Mansour: And we're gonna talk about that as well, but not today.
+
+173
+00:17:32.420 --> 00:17:33.520
+Omar Mansour: Protection.
+
+174
+00:17:37.170 --> 00:17:42.859
+Omar Mansour: There are system calls also for controlling access to resources, maybe setting a different user.
+
+175
+00:17:43.170 --> 00:17:54.839
+Omar Mansour: maybe permissions for other, you know, general users of the file, or what have you. So getting and setting permissions as well, allowing and denying user access to resources.
+
+176
+00:17:58.610 --> 00:18:04.919
+Omar Mansour: System calls, clearly, as we have emphasized last week.
+
+177
+00:18:05.200 --> 00:18:07.989
+Omar Mansour: You don't need to memorize a system call number.
+
+178
+00:18:08.230 --> 00:18:12.069
+Omar Mansour: You don't need to learn… well, I mean, if you're the application.
+
+179
+00:18:12.420 --> 00:18:25.319
+Omar Mansour: Because we're studying operating system, we have to learn all of that. We have to learn about the system call numbers, we have to learn about how you pass parameters into a system call, and how you return parameters from a system call. Because we're developing operating systems.
+
+180
+00:18:26.640 --> 00:18:31.779
+Omar Mansour: But a user process doesn't need that, doesn't need to know that, doesn't need to learn that.
+
+181
+00:18:32.180 --> 00:18:34.500
+Omar Mansour: So if you're just doing application programming.
+
+182
+00:18:34.760 --> 00:18:41.789
+Omar Mansour: All you need to know is not really how you can do a system call yourself, because you're not going to do it yourself if you're doing an application.
+
+183
+00:18:42.190 --> 00:18:45.879
+Omar Mansour: You're gonna invoke a library. What did we call that library last week?
+
+184
+00:18:53.070 --> 00:18:54.300
+Omar Mansour: In fact.
+
+185
+00:19:06.360 --> 00:19:10.620
+Omar Mansour: That's an important thing to miss. I don't want to miss it. Let's actually review this very briefly.
+
+186
+00:19:34.810 --> 00:19:43.690
+Omar Mansour: Last week, we have emphasized That you typically… Typically, application programs, communicate…
+
+187
+00:19:45.310 --> 00:19:48.159
+Omar Mansour: with the kernel, using an API library.
+
+188
+00:19:49.780 --> 00:19:53.489
+Omar Mansour: Meaning, applications, or meaning user…
+
+189
+00:19:53.640 --> 00:20:04.120
+Omar Mansour: mode programs, they could be application programs, they could be system programs. Both of them are running in user mode. They're called user mode programs, or just user programs. User mode programs.
+
+190
+00:20:04.640 --> 00:20:07.389
+Omar Mansour: Do not need to actually insert
+
+191
+00:20:08.510 --> 00:20:16.160
+Omar Mansour: If you're actually programming or developing a user mode program, you don't really need to embed a machine instruction.
+
+192
+00:20:16.370 --> 00:20:21.080
+Omar Mansour: that does the track. You don't need to memorize the system call number
+
+193
+00:20:24.180 --> 00:20:30.170
+Omar Mansour: for the subroutine or the service that you wish to invoke. You don't need to do that if you're doing applications.
+
+194
+00:20:31.710 --> 00:20:34.289
+Omar Mansour: You don't need to know how you pass parameters.
+
+195
+00:20:34.640 --> 00:20:40.710
+Omar Mansour: to that particular system called the open, these two parameters, the…
+
+196
+00:20:41.410 --> 00:20:46.589
+Omar Mansour: Write system call, or the read system call, requires even more parameters.
+
+197
+00:20:47.000 --> 00:20:49.420
+Omar Mansour: Let's take a look at the,
+
+198
+00:20:50.730 --> 00:20:54.150
+Omar Mansour: The read system call requires 3 parameters from last week.
+
+199
+00:20:55.700 --> 00:21:04.439
+Omar Mansour: The first parameter is an integer, as we've emphasized. The second parameter is a pointer. The third parameter is the count, meaning the number of bytes that you wish to read.
+
+200
+00:21:05.310 --> 00:21:09.210
+Omar Mansour: You don't need, if you're writing applications, you don't need to memorize
+
+201
+00:21:09.920 --> 00:21:15.910
+Omar Mansour: the system called numbers. You don't need to memorize how to embed a machine instruction that does a trap.
+
+202
+00:21:16.260 --> 00:21:19.729
+Omar Mansour: You don't need to memorize how you're going to be passing
+
+203
+00:21:19.920 --> 00:21:24.310
+Omar Mansour: parameters into the kernel for that particular system call.
+
+204
+00:21:29.190 --> 00:21:37.209
+Omar Mansour: All you need to know is that you're going to be invoking a subroutine in an API library, and it's going to do that magic for you.
+
+205
+00:21:38.240 --> 00:21:40.759
+Omar Mansour: That's if you're doing applications.
+
+206
+00:21:41.250 --> 00:21:49.259
+Omar Mansour: We're not doing applications here, we're gonna explore some applications, and Try to explore the kernel.
+
+207
+00:21:49.540 --> 00:21:54.470
+Omar Mansour: From a user mode program, but we're also going to be writing our own kernel modules.
+
+208
+00:21:55.050 --> 00:21:59.290
+Omar Mansour: So we are… kernel developers, we are…
+
+209
+00:21:59.390 --> 00:22:05.609
+Omar Mansour: Operating system developers, but if you were just an application developer, all you need to know is this interface.
+
+210
+00:22:11.030 --> 00:22:15.300
+Omar Mansour: And this interface… We'll have some subroutines.
+
+211
+00:22:15.540 --> 00:22:23.449
+Omar Mansour: And the names of these subroutines, differs between a UNIX-like system versus
+
+212
+00:22:23.660 --> 00:22:32.660
+Omar Mansour: a non-UNIX-like system, also known as a POSIX or Non-POSIX. So, in Windows, The names are very different.
+
+213
+00:22:35.640 --> 00:22:40.239
+Omar Mansour: The API library in a Unix Lack system would have a fork.
+
+214
+00:22:40.390 --> 00:22:44.519
+Omar Mansour: subroutine, an exit, await subroutine. In Windows.
+
+215
+00:22:45.120 --> 00:22:47.259
+Omar Mansour: You will still have an API library.
+
+216
+00:22:47.820 --> 00:22:49.779
+Omar Mansour: But it will have a very different name.
+
+217
+00:22:49.880 --> 00:22:53.959
+Omar Mansour: For functions, for subroutines that you can invoke, for the system calls.
+
+218
+00:22:54.460 --> 00:22:57.209
+Omar Mansour: For example, create process instead of fork.
+
+219
+00:22:58.390 --> 00:23:06.159
+Omar Mansour: Exit process instead of just exit. Create file instead of open. Read file instead of read. Write file instead of write.
+
+220
+00:23:06.280 --> 00:23:07.990
+Omar Mansour: But you get the hang of it.
+
+221
+00:23:08.390 --> 00:23:09.610
+Omar Mansour: every…
+
+222
+00:23:10.150 --> 00:23:20.040
+Omar Mansour: system call that you invoke via a library subroutine would have one name in a Unix-like system, and a very different, but somewhat similar name in a Windows system.
+
+223
+00:23:20.430 --> 00:23:21.440
+Omar Mansour: Okay?
+
+224
+00:23:22.320 --> 00:23:25.390
+Omar Mansour: These names pertain to the API layer.
+
+225
+00:23:26.000 --> 00:23:27.279
+Omar Mansour: Any questions?
+
+226
+00:23:29.750 --> 00:23:36.710
+Omar Mansour: So, these are the ones you're going to be using for Assignment 2. You're going to be using open, read, write, and Close.
+
+227
+00:23:37.250 --> 00:23:39.020
+Omar Mansour: You're not going to be using
+
+228
+00:23:39.580 --> 00:23:48.780
+Omar Mansour: the standard C library. The standard C library doesn't use this, doesn't use that. The standard C library is F open, F read, FWrite, and F close.
+
+229
+00:23:49.330 --> 00:23:51.499
+Omar Mansour: So the standard C-Live rewards.
+
+230
+00:23:51.720 --> 00:23:56.030
+Omar Mansour: the same exact way for Windows, and of course the same exact way for Unix.
+
+231
+00:23:57.160 --> 00:24:00.350
+Omar Mansour: But that's not the goal of this course. We want to study UNIX,
+
+232
+00:24:00.550 --> 00:24:06.720
+Omar Mansour: or a Unix-like system, like Linux, that is the case study. So we're going to be directly invoking
+
+233
+00:24:06.840 --> 00:24:09.580
+Omar Mansour: the actual Unix system calls.
+
+234
+00:24:10.700 --> 00:24:12.509
+Omar Mansour: Okay, any questions?
+
+235
+00:24:13.760 --> 00:24:15.899
+Omar Mansour: Now, it is important to realize
+
+236
+00:24:16.930 --> 00:24:19.790
+Omar Mansour: That, as we talked about before.
+
+237
+00:24:22.700 --> 00:24:26.079
+Omar Mansour: The operating system is not just the kernel.
+
+238
+00:24:26.730 --> 00:24:29.330
+Omar Mansour: The operating system is the kernel, yes.
+
+239
+00:24:31.600 --> 00:24:44.740
+Omar Mansour: And also contains a bunch of other stuff in the user mode, meaning a bunch of stuff that runs in an unprivileged mode. Like what? API libraries, that's what we just discussed. These are the ones
+
+240
+00:24:45.290 --> 00:24:57.150
+Omar Mansour: that you're going to be invoking from an application, and they're going to be embedding the trap machine instruction, which includes the system call number. You're going to be passing the parameters, and then issuing the TRAP,
+
+241
+00:24:57.530 --> 00:25:04.399
+Omar Mansour: So then the kernel would invoke the system called table and figure out which service is being, which service is being requested.
+
+242
+00:25:05.010 --> 00:25:06.780
+Omar Mansour: So that's the API library.
+
+243
+00:25:07.370 --> 00:25:16.089
+Omar Mansour: But also, A part of the operating system is the GUI and the command line interface. Go back…
+
+244
+00:25:16.360 --> 00:25:18.410
+Omar Mansour: And continue talking about this.
+
+245
+00:25:19.430 --> 00:25:25.470
+Omar Mansour: So the command line interface, or the command interpreter, is actually…
+
+246
+00:25:26.510 --> 00:25:29.229
+Omar Mansour: You know, one of the two possible ways.
+
+247
+00:25:29.440 --> 00:25:33.309
+Omar Mansour: That the user has for interacting with the computer system.
+
+248
+00:25:34.000 --> 00:25:36.729
+Omar Mansour: One way is by typing commands.
+
+249
+00:25:37.500 --> 00:25:42.820
+Omar Mansour: Typically, the name of this in Linux is called a shell program.
+
+250
+00:25:43.750 --> 00:25:47.430
+Omar Mansour: If you have Macs, I see a few people with Macs in here.
+
+251
+00:25:47.590 --> 00:25:50.199
+Omar Mansour: Then you're probably going to be running a terminal.
+
+252
+00:25:50.560 --> 00:25:55.050
+Omar Mansour: The terminal is a command interpreter, where you can type some commands.
+
+253
+00:25:55.970 --> 00:25:58.109
+Omar Mansour: Has anyone used the terminal before?
+
+254
+00:25:59.790 --> 00:26:03.029
+Omar Mansour: Did you type commands? Yeah. Okay, very good.
+
+255
+00:26:03.250 --> 00:26:10.750
+Omar Mansour: So that's called the command interpreter. The Unix name, or the Unix-like name, is shell. It's called the shell program.
+
+256
+00:26:11.440 --> 00:26:24.760
+Omar Mansour: And there are different flavors of the shell program. There's the C-Shell, that's what I used to use in the past, but not anymore. Everybody now is not using that. Everybody's using Bash. In fact, if you have a Mac, you're probably using a Bash shell.
+
+257
+00:26:25.330 --> 00:26:31.580
+Omar Mansour: There's also… Of course, the born. Bash usually was a short for Born Again Shell.
+
+258
+00:26:31.730 --> 00:26:39.100
+Omar Mansour: But then the chord shell, and the Alquist shell, this is the one used in Android, this is the one used for embedded systems.
+
+259
+00:26:40.810 --> 00:26:44.320
+Omar Mansour: And actually, it has the same exact set of commands as Bash.
+
+260
+00:26:45.200 --> 00:26:50.590
+Omar Mansour: And what happens here is… Every time you type a command.
+
+261
+00:26:52.070 --> 00:27:00.109
+Omar Mansour: then the command executes. For example, I can say, LS. Who has used the LS command before, if you have a man?
+
+262
+00:27:00.810 --> 00:27:05.270
+Omar Mansour: Okay, who is using… who uses Windows here? Anyone who uses Windows?
+
+263
+00:27:05.660 --> 00:27:10.320
+Omar Mansour: One person, who else uses Windows? Anyone here uses… you use Windows? Okay.
+
+264
+00:27:11.190 --> 00:27:16.680
+Omar Mansour: Now, have you ever used the command, CMD, or the PowerShell?
+
+265
+00:27:17.360 --> 00:27:22.499
+Omar Mansour: If you want to see the list of files in the directory. What would you type?
+
+266
+00:27:24.560 --> 00:27:28.690
+Omar Mansour: Huh? LS. LS? No, it's not gonna work at Windows.
+
+267
+00:27:30.410 --> 00:27:33.810
+Omar Mansour: LS would work in a Unix-like system.
+
+268
+00:27:34.060 --> 00:27:36.579
+Omar Mansour: And when does he type DER, D-I-R?
+
+269
+00:27:37.520 --> 00:27:39.279
+Omar Mansour: Are you sure you're using Windows?
+
+270
+00:27:41.970 --> 00:27:46.430
+Omar Mansour: You probably didn't use the command interpreter. Okay, so you would have to use
+
+271
+00:27:46.880 --> 00:27:50.559
+Omar Mansour: In Windows, the commands are different.
+
+272
+00:27:51.490 --> 00:27:53.970
+Omar Mansour: you would use DIR, okay?
+
+273
+00:27:54.230 --> 00:27:56.609
+Omar Mansour: Of course, in Windows, you can also run
+
+274
+00:27:57.000 --> 00:28:04.540
+Omar Mansour: some, you know, WSL, Windows Assistant for Linux, and from there, you can run a Unix shell.
+
+275
+00:28:05.210 --> 00:28:06.390
+Omar Mansour: like Bash.
+
+276
+00:28:06.540 --> 00:28:09.710
+Omar Mansour: That is very possible, but I'm just saying, in general.
+
+277
+00:28:11.540 --> 00:28:17.930
+Omar Mansour: Okay, very good. Now, the commands, like LS, the LS command, there are two ways of implementing this.
+
+278
+00:28:20.060 --> 00:28:28.079
+Omar Mansour: One way… is to implement the command inside the shell, inside the command interpreter. That is one approach.
+
+279
+00:28:28.630 --> 00:28:35.680
+Omar Mansour: That is not the approach taken in Linux. Well, in the standard Linux distribution.
+
+280
+00:28:35.950 --> 00:28:37.190
+Omar Mansour: Like, Ubuntu.
+
+281
+00:28:40.430 --> 00:28:45.409
+Omar Mansour: The approach taken is… Every time you type a command like ls.
+
+282
+00:28:46.600 --> 00:28:51.059
+Omar Mansour: It is implemented in another executable, another program.
+
+283
+00:28:53.200 --> 00:28:57.590
+Omar Mansour: Where is that program? Who has ever… Explored that feature.
+
+284
+00:29:01.390 --> 00:29:04.230
+Omar Mansour: What about if I type a command like cp, copy?
+
+285
+00:29:05.590 --> 00:29:13.830
+Omar Mansour: or make their MKGIR, making a new directory. All of these commands are not implemented inside Bash.
+
+286
+00:29:15.220 --> 00:29:18.179
+Omar Mansour: There's the command interpreter that comes with Ubunto.
+
+287
+00:29:18.950 --> 00:29:24.259
+Omar Mansour: you're all using Ubunto at this point in your virtual machines, In fact.
+
+288
+00:29:24.400 --> 00:29:33.879
+Omar Mansour: the command is implemented in separate executables. So you have many, many, many commands implemented as many, many, many separate executables. Where are they?
+
+289
+00:29:34.690 --> 00:29:40.870
+Omar Mansour: Well, there are in a directory that is either slash bin or slash user slash bin.
+
+290
+00:29:41.600 --> 00:29:48.430
+Omar Mansour: So that's an approach that is taken in Ovanto and similar distributions, in which the commands
+
+291
+00:29:48.630 --> 00:29:52.029
+Omar Mansour: Are just names of other programs that execute the command.
+
+292
+00:29:52.830 --> 00:29:58.270
+Omar Mansour: And they're typically under slash VIN, or maybe slash user slash VIN.
+
+293
+00:30:01.710 --> 00:30:03.330
+Omar Mansour: Okay, any questions?
+
+294
+00:30:03.840 --> 00:30:13.059
+Omar Mansour: But another approach is to actually implement the command inside the shell. Every time you want to copy, there's a copy subroutine inside the shell.
+
+295
+00:30:14.660 --> 00:30:23.740
+Omar Mansour: And that is an approach taken in embedded systems, such as Android. Android is using a Linux kernel, And…
+
+296
+00:30:23.910 --> 00:30:27.139
+Omar Mansour: the shell here, it uses an A shell.
+
+297
+00:30:27.320 --> 00:30:32.690
+Omar Mansour: implemented an executable that's called BusyBox. So BusyBox is using
+
+298
+00:30:32.900 --> 00:30:42.780
+Omar Mansour: embedded systems such as Android, and actually, it does implement all the commands inside the shell program itself, not as separate executables.
+
+299
+00:30:45.030 --> 00:30:46.720
+Omar Mansour: Any questions about that?
+
+300
+00:30:48.060 --> 00:30:49.420
+Omar Mansour: Okay, very good.
+
+301
+00:30:49.890 --> 00:31:01.669
+Omar Mansour: Here are some examples. Deblo kind of gives you information about the, all the users of the system, and, you know, gives you load averages in 1 minute, 5 minutes, and, 15 minutes.
+
+302
+00:31:03.380 --> 00:31:06.570
+Omar Mansour: By the same argument, IOstat gives you statistics.
+
+303
+00:31:08.890 --> 00:31:17.369
+Omar Mansour: about resources in the system, such as the disks, the CPU, and then it gives you load averages. LS is the command we talked about earlier.
+
+304
+00:31:17.960 --> 00:31:27.969
+Omar Mansour: It gives you, clearly, a list of files. Pinth working directory is another command implemented either as an executable or inside the shell program itself.
+
+305
+00:31:28.920 --> 00:31:32.440
+Omar Mansour: And then we have ping, And so on.
+
+306
+00:31:36.280 --> 00:31:40.169
+Omar Mansour: Now, the other approach for interacting with the computer
+
+307
+00:31:40.650 --> 00:31:51.159
+Omar Mansour: And most of the modern systems have this as well. Most of the modern systems has both, a command interpreter, as well as a graphics user interface.
+
+308
+00:31:52.170 --> 00:31:57.640
+Omar Mansour: And this is actually implemented as an executable, running in user mode.
+
+309
+00:31:58.520 --> 00:32:05.819
+Omar Mansour: So, the approach taken, and again, I'm going to be using Linux as the case study, that is the approach we do in this course.
+
+310
+00:32:06.210 --> 00:32:15.879
+Omar Mansour: So, in analytics, there is… a user… program that's called X Server.
+
+311
+00:32:16.310 --> 00:32:18.950
+Omar Mansour: Who has heard that name before? XServer.
+
+312
+00:32:25.090 --> 00:32:29.719
+Omar Mansour: Okay, it is merely an executable that takes control of three things.
+
+313
+00:32:30.120 --> 00:32:36.169
+Omar Mansour: It takes control, of the keyboard. It takes control
+
+314
+00:32:36.310 --> 00:32:38.670
+Omar Mansour: Of the mouse, and a different part of the screen.
+
+315
+00:32:42.880 --> 00:32:44.170
+Omar Mansour: How does it work?
+
+316
+00:32:44.610 --> 00:32:47.679
+Omar Mansour: Every time the user clicks on the mouse.
+
+317
+00:32:52.590 --> 00:32:53.940
+Omar Mansour: We show you that.
+
+318
+00:32:54.980 --> 00:32:57.820
+Omar Mansour: Every time the user clicks on the mouse.
+
+319
+00:32:58.160 --> 00:33:01.220
+Omar Mansour: A mouse is a piece of hardware, it's a device.
+
+320
+00:33:02.780 --> 00:33:05.450
+Omar Mansour: That CAIC goes into the operating system.
+
+321
+00:33:06.350 --> 00:33:15.640
+Omar Mansour: right here, and from there, it goes into the user process, handing the GUI the X server, and from there, it gets forwarded
+
+322
+00:33:15.760 --> 00:33:20.830
+Omar Mansour: That mouse click gets forwarded to one of the running applications.
+
+323
+00:33:21.400 --> 00:33:23.810
+Omar Mansour: how does the X server know
+
+324
+00:33:24.430 --> 00:33:29.130
+Omar Mansour: Who gets the mouse click? Well, it looks at the position of the mouse.
+
+325
+00:33:29.750 --> 00:33:34.239
+Omar Mansour: And it looks at the window, Where that position exists.
+
+326
+00:33:34.710 --> 00:33:43.859
+Omar Mansour: And it finds out who owns, meaning which process owns that window, and it forwards the mouse click message into that window.
+
+327
+00:33:44.530 --> 00:33:46.439
+Omar Mansour: Sorry, through that process.
+
+328
+00:33:48.060 --> 00:33:58.979
+Omar Mansour: So your interaction, one way or another, is always going through the operating system, The operating system kernel controls
+
+329
+00:33:59.570 --> 00:34:09.879
+Omar Mansour: the device controllers, which do control the device, or the devices in your system. So every time you do anything, it goes first to the kernel, and then it goes
+
+330
+00:34:10.219 --> 00:34:14.469
+Omar Mansour: to the graphics process.
+
+331
+00:34:14.600 --> 00:34:22.550
+Omar Mansour: Which is also a part of the operating system, it is a part of the operating system that is running in user mode, and from there, it goes into the user mode process.
+
+332
+00:34:23.500 --> 00:34:26.989
+Omar Mansour: How does it communicate? How does one process
+
+333
+00:34:27.320 --> 00:34:30.389
+Omar Mansour: Send the mouse click information to another process.
+
+334
+00:34:30.860 --> 00:34:38.600
+Omar Mansour: We have mentioned two ways earlier of communicating between processes. What were they? Two different categories of communicating between processes.
+
+335
+00:34:40.280 --> 00:34:42.170
+Omar Mansour: Shared memory, and what else?
+
+336
+00:34:43.670 --> 00:34:45.119
+Omar Mansour: A message faster.
+
+337
+00:34:45.690 --> 00:34:51.360
+Omar Mansour: Processes may communicate using shared memory or message passing. More to come about this.
+
+338
+00:34:51.889 --> 00:34:55.970
+Omar Mansour: But moving on… There's a bit of history.
+
+339
+00:34:56.409 --> 00:35:03.879
+Omar Mansour: behind… graphics user's interface, mostly, A little bit of history.
+
+340
+00:35:05.310 --> 00:35:11.850
+Omar Mansour: The first implementation was not made by Apple. The first implementation, absolutely, was not made by Windows.
+
+341
+00:35:12.110 --> 00:35:15.300
+Omar Mansour: It was actually… the first system built was built in the 70s.
+
+342
+00:35:15.710 --> 00:35:17.920
+Omar Mansour: by Xerox.
+
+343
+00:35:18.050 --> 00:35:23.559
+Omar Mansour: In fact, a particular division, it's called Xerox Paleo Alto Research Center.
+
+344
+00:35:25.040 --> 00:35:27.549
+Omar Mansour: In the city of Palo Alto, California.
+
+345
+00:35:27.940 --> 00:35:30.200
+Omar Mansour: And they…
+
+346
+00:35:30.620 --> 00:35:46.429
+Omar Mansour: initially said this, you know, it's like a desktop metaphor, so they call it a desktop computer, and they looked at, you know, the developers of that graphic-seater interface, the first one to be ever developed, they looked at their desk.
+
+347
+00:35:46.840 --> 00:35:49.259
+Omar Mansour: And they found that they have a calculator.
+
+348
+00:35:50.730 --> 00:35:55.410
+Omar Mansour: And they found out that they have a folder, Containing a bunch of files.
+
+349
+00:35:56.800 --> 00:35:59.020
+Omar Mansour: And they have a notebook.
+
+350
+00:35:59.420 --> 00:36:07.219
+Omar Mansour: Just a note where they can write things, and a typewriter for word processing and writing letters. So they said, okay, you know, that's,
+
+351
+00:36:07.650 --> 00:36:10.519
+Omar Mansour: You know, let's actually create the interface.
+
+352
+00:36:10.920 --> 00:36:20.150
+Omar Mansour: for the operating system, in a very similar manner to any… everything I had on my desktop. If I had a calculator, I would draw an icon.
+
+353
+00:36:21.190 --> 00:36:34.549
+Omar Mansour: on the screen showing a calculator, and all the user has to do is to click on that, and voila, I open a calculator for the user, and then he can multiply two numbers, or subtract, or do whatever. Instead.
+
+354
+00:36:34.950 --> 00:36:53.129
+Omar Mansour: Also, because on my desk I had a bunch of files enclosed in a bunch of folders, then we said, okay, we draw an icon that seems to have a bunch of folders and files, and if the user clicks on that, then we can display for the user a bunch of files organized into directors and subdirectories.
+
+355
+00:36:53.270 --> 00:37:01.070
+Omar Mansour: And so on. I think you get the hang of it. That's actually how the user interface and the icons that you see on your,
+
+356
+00:37:02.170 --> 00:37:06.069
+Omar Mansour: Or your desktop, whatever, or your laptop, that's how they came about.
+
+357
+00:37:06.810 --> 00:37:08.260
+Omar Mansour: And then things progressed.
+
+358
+00:37:08.900 --> 00:37:16.860
+Omar Mansour: Most of today's systems actually are… they have both a shell, a command line interface, as well as a graphics user interface.
+
+359
+00:37:21.270 --> 00:37:22.330
+Omar Mansour: the…
+
+360
+00:37:23.710 --> 00:37:34.789
+Omar Mansour: Unix and Linux, actually, they use, the X server, and they have, on top of that, they have something that's called a window manager, and…
+
+361
+00:37:34.920 --> 00:37:37.970
+Omar Mansour: There are different window managers that you can use.
+
+362
+00:37:38.290 --> 00:37:41.010
+Omar Mansour: with your Linux distribution, your Ubuntu.
+
+363
+00:37:41.210 --> 00:37:46.300
+Omar Mansour: Most of you are using a non-specific window manager. Who knows which window manager you guys are using?
+
+364
+00:37:47.310 --> 00:37:49.159
+Omar Mansour: Who has ever tried to figure it out?
+
+365
+00:37:50.950 --> 00:37:52.340
+Omar Mansour: task manager.
+
+366
+00:37:52.600 --> 00:37:55.050
+Omar Mansour: No, Test Manager is not a window manager.
+
+367
+00:37:56.860 --> 00:38:04.129
+Omar Mansour: The window manager is the one that gives… that creates the windows for applications, and it creates them with a certain look and feel.
+
+368
+00:38:04.270 --> 00:38:09.730
+Omar Mansour: You know, some, some, for example, some systems would have every window, and it has some shadow.
+
+369
+00:38:09.900 --> 00:38:16.619
+Omar Mansour: In Macs, you would have the window with some buttons in the top right that are colored. In Windows, they're not colored.
+
+370
+00:38:17.530 --> 00:38:21.399
+Omar Mansour: So the window manager is…
+
+371
+00:38:21.520 --> 00:38:25.330
+Omar Mansour: something that does not… there's something that does… does not exist in Windows.
+
+372
+00:38:25.820 --> 00:38:30.019
+Omar Mansour: It mostly exists in Linux, and is built on top of that server.
+
+373
+00:38:30.420 --> 00:38:37.260
+Omar Mansour: It intercepts… intercepts messages, and it draws the window, On behalf of applications.
+
+374
+00:38:38.290 --> 00:38:42.590
+Omar Mansour: And there are multiple window managers you can actually choose from.
+
+375
+00:38:42.730 --> 00:38:45.619
+Omar Mansour: The one you are… you guys are all using is called Gano.
+
+376
+00:38:46.680 --> 00:38:55.320
+Omar Mansour: KDE is another one, CDE is, you know, a common desktop environment is the third one. This window manager is just… all they are, are…
+
+377
+00:38:55.460 --> 00:39:02.130
+Omar Mansour: just… a utility inside the GUI that creates
+
+378
+00:39:02.480 --> 00:39:06.489
+Omar Mansour: The windows of your applications in a very different look and feel.
+
+379
+00:39:06.710 --> 00:39:13.609
+Omar Mansour: So you can have multiple looks and feels for the windows, Inside your system.
+
+380
+00:39:14.650 --> 00:39:19.410
+Omar Mansour: That's the approach taken by Linux, is giving you flexibility.
+
+381
+00:39:20.120 --> 00:39:23.209
+Omar Mansour: To choose from different looks.
+
+382
+00:39:24.270 --> 00:39:35.689
+Omar Mansour: Other systems, like Windows and Mac, don't want to give you that flexibility. They pick whatever is best for you to make life easier for you to use. Because right now, I see many people are confused.
+
+383
+00:39:35.970 --> 00:39:42.389
+Omar Mansour: they're thinking, oh, why do I need different looks and feels for my windows? I just want to open a window.
+
+384
+00:39:42.640 --> 00:39:46.410
+Omar Mansour: So why complicate things? You want to give flexibility.
+
+385
+00:39:46.870 --> 00:39:55.590
+Omar Mansour: But you want to give too many and too much information for the user, too many choices that he has to choose from, so the user now gets confused, and now he has to learn
+
+386
+00:39:55.860 --> 00:39:59.449
+Omar Mansour: That, oh, this window manager gives me this look and feel.
+
+387
+00:39:59.810 --> 00:40:07.559
+Omar Mansour: That window manager gives me a very different look and feel, and now the user has to be involved with more decisions and more difficulty.
+
+388
+00:40:08.240 --> 00:40:11.539
+Omar Mansour: So, flexibility, but difficulty.
+
+389
+00:40:12.580 --> 00:40:20.410
+Omar Mansour: Ease of use and a uniform approach is what's being used by Windows and Mac operating systems. There's no choice.
+
+390
+00:40:20.640 --> 00:40:26.219
+Omar Mansour: In a Mac, that's how the window looks like, and you're gonna accept it, and you're gonna like it as well.
+
+391
+00:40:28.200 --> 00:40:31.560
+Omar Mansour: Very good, so… Moving on.
+
+392
+00:40:32.250 --> 00:40:33.539
+Omar Mansour: to the GUI,
+
+393
+00:40:33.860 --> 00:40:42.909
+Omar Mansour: Again, we're talking about components of the operating system, we've talked about many components, now we're talking about the, and we've talked also about the
+
+394
+00:40:43.160 --> 00:40:47.280
+Omar Mansour: you know, some of the components we've talked about. We talked about components inside the kernel.
+
+395
+00:40:47.420 --> 00:40:56.429
+Omar Mansour: We've talked about the GUI, we've talked about the command line interface, these are both running in user mode, meaning non-privileged. Now we want to talk about even more components.
+
+396
+00:40:57.190 --> 00:40:59.289
+Omar Mansour: That are inside the kernel.
+
+397
+00:41:01.280 --> 00:41:02.530
+Omar Mansour: And…
+
+398
+00:41:03.030 --> 00:41:13.420
+Omar Mansour: sorry, that are actually outside the kernel. We've talked about the GUI, we've talked about the API libraries, we've talked about the CLI, now we want to talk about other components. We also have compilers.
+
+399
+00:41:13.660 --> 00:41:20.740
+Omar Mansour: and interpreters, these are components. We have file management. These are actually going to be some utilities
+
+400
+00:41:23.140 --> 00:41:27.910
+Omar Mansour: Inside your system, inside your user mode part of the operating system.
+
+401
+00:41:28.070 --> 00:41:34.079
+Omar Mansour: Some users were creating, deleting, copying, renaming, printing, dumping, and listing all the files and all that stuff.
+
+402
+00:41:34.550 --> 00:41:36.250
+Omar Mansour: We need to have some…
+
+403
+00:41:36.560 --> 00:41:45.730
+Omar Mansour: commands and programs that allow you to get information about the system, such as the operating system version, the Ubuntu version, the kernel version.
+
+404
+00:41:46.130 --> 00:41:49.339
+Omar Mansour: The release time and all that stuff.
+
+405
+00:41:50.030 --> 00:41:54.950
+Omar Mansour: Some systems, such as Windows, they have something that is called the Verisphere.
+
+406
+00:41:56.130 --> 00:42:06.030
+Omar Mansour: The registry is a utility that only exists in Windows, it doesn't exist anywhere else. It is a utility, it's a system program running in user mode.
+
+407
+00:42:06.330 --> 00:42:23.590
+Omar Mansour: And its only job in life is to allow applications to save settings, to save their settings. It's a very complicated, actually, thing. I don't like it. I've done Windows programming for a while, and I don't like the Vernistry. It is just a big mess, in my personal opinion.
+
+408
+00:42:23.780 --> 00:42:26.240
+Omar Mansour: And it's formed of keys and values.
+
+409
+00:42:26.370 --> 00:42:31.900
+Omar Mansour: Keys for the local machine versus keys for each user.
+
+410
+00:42:32.520 --> 00:42:37.770
+Omar Mansour: And of course, applications might have to save their own settings.
+
+411
+00:42:39.680 --> 00:42:45.760
+Omar Mansour: Under the user, and then also under the same machine, and then under the local machine.
+
+412
+00:42:46.510 --> 00:42:50.600
+Omar Mansour: And it becomes a big mess, in my opinion.
+
+413
+00:42:51.310 --> 00:43:00.100
+Omar Mansour: Linux doesn't take that approach at all. In Linux, there are files that applications use for their settings.
+
+414
+00:43:00.210 --> 00:43:02.760
+Omar Mansour: Those files typically start with a dot.
+
+415
+00:43:04.250 --> 00:43:07.699
+Omar Mansour: Has anyone ever tried to open one of these files?
+
+416
+00:43:09.900 --> 00:43:13.949
+Omar Mansour: like, your shell program would have something like, .bacheRC,
+
+417
+00:43:18.270 --> 00:43:22.220
+Omar Mansour: Every program that you might have might have some settings.
+
+418
+00:43:22.380 --> 00:43:27.730
+Omar Mansour: The file name for the settings is dot, and then some name. It always starts with a dot.
+
+419
+00:43:34.030 --> 00:43:39.369
+Omar Mansour: Other utility programs could be something like VI. This is actually a very basic
+
+420
+00:43:39.580 --> 00:43:50.129
+Omar Mansour: but very, very powerful editor. This is actually the one I use. I recommend that you try it out and use it, if you can, for recording your next few assignments. Who has used VI?
+
+421
+00:43:51.440 --> 00:43:53.280
+Omar Mansour: Anyone used VI before?
+
+422
+00:43:53.440 --> 00:44:02.840
+Omar Mansour: One person, two people, okay, that's good, that's a good start. It's, I recommend that you try VI. VI, actually, the good thing about VI is that it comes
+
+423
+00:44:03.890 --> 00:44:08.029
+Omar Mansour: with every Linux distribution, even with Android.
+
+424
+00:44:08.610 --> 00:44:15.750
+Omar Mansour: So, for example, because Android is built on top of Linux, Linux is just a curable.
+
+425
+00:44:15.960 --> 00:44:22.390
+Omar Mansour: So you can either have something like Hubanto, which is the Linux kernel, built with GNU
+
+426
+00:44:22.720 --> 00:44:28.860
+Omar Mansour: utilities, or you can have something like Android, which is a Linux kernel with the Android,
+
+427
+00:44:29.090 --> 00:44:31.340
+Omar Mansour: environment, and GUI.
+
+428
+00:44:32.740 --> 00:44:36.000
+Omar Mansour: So, no matter which system you have.
+
+429
+00:44:36.640 --> 00:44:45.660
+Omar Mansour: you're always going to have VI. In fact, I can tell you, who has ever had, like, a TV streamer or box or something?
+
+430
+00:44:45.780 --> 00:44:49.120
+Omar Mansour: Or a smart TV running Android. Who has ever had that?
+
+431
+00:44:49.290 --> 00:44:52.729
+Omar Mansour: Very good. Has you ever… have you ever tried to log into that,
+
+432
+00:44:53.370 --> 00:44:56.250
+Omar Mansour: Android box that is your smart TV.
+
+433
+00:44:57.280 --> 00:44:59.370
+Omar Mansour: You haven't. You should.
+
+434
+00:45:00.130 --> 00:45:05.749
+Omar Mansour: The way you do it, Android allows you to… who has an Android phone?
+
+435
+00:45:06.420 --> 00:45:10.170
+Omar Mansour: Very good. Has he ever tried to log into your phone via commands and stuff?
+
+436
+00:45:11.460 --> 00:45:14.860
+Omar Mansour: You should try it. Who else has an Android phone?
+
+437
+00:45:16.090 --> 00:45:18.109
+Omar Mansour: Okay, here's what you have to do.
+
+438
+00:45:18.710 --> 00:45:22.229
+Omar Mansour: You have to enable something that's called Developer Options.
+
+439
+00:45:23.040 --> 00:45:26.640
+Omar Mansour: Who has enabled developer options? Did you enable developer options?
+
+440
+00:45:27.340 --> 00:45:30.629
+Omar Mansour: Did you enable… okay. Well, you have to enable developer options.
+
+441
+00:45:32.360 --> 00:45:36.889
+Omar Mansour: And after you enable developer options, you have to get the IP address of your phone.
+
+442
+00:45:38.070 --> 00:45:41.200
+Omar Mansour: And then all you have to do is to go to your PC,
+
+443
+00:45:41.420 --> 00:45:44.740
+Omar Mansour: whether it's a Mac or Windows or Unix.
+
+444
+00:45:45.460 --> 00:45:49.269
+Omar Mansour: and then install something that's called the Android Debug Bridge.
+
+445
+00:45:50.120 --> 00:45:56.329
+Omar Mansour: And then from there, you open it, and then you connect into your phone, your Android system.
+
+446
+00:45:56.580 --> 00:45:59.589
+Omar Mansour: And then, you can type commands.
+
+447
+00:45:59.780 --> 00:46:04.980
+Omar Mansour: Inspect directories, and delete directories, install apps.
+
+448
+00:46:06.060 --> 00:46:08.509
+Omar Mansour: Remove apps and all kinds of stuff you can do.
+
+449
+00:46:10.870 --> 00:46:14.819
+Omar Mansour: And, importantly, you're gonna be able to use VI.
+
+450
+00:46:15.680 --> 00:46:19.220
+Omar Mansour: as an editor. The point I'm trying to make is VI
+
+451
+00:46:20.920 --> 00:46:24.530
+Omar Mansour: comes in every Linux or every Unix system.
+
+452
+00:46:24.720 --> 00:46:26.710
+Omar Mansour: It's always gonna be there.
+
+453
+00:46:27.330 --> 00:46:29.749
+Omar Mansour: Not the case for G-Edit.
+
+454
+00:46:30.430 --> 00:46:33.859
+Omar Mansour: Not the case for slick edits, or what have you, okay?
+
+455
+00:46:35.030 --> 00:46:37.720
+Omar Mansour: Not the case for,
+
+456
+00:46:38.030 --> 00:46:49.279
+Omar Mansour: sublime, so really, VI is always there, so that's a good feature to learn. Grep is always going to be there as well. Grep allows you to find certain things,
+
+457
+00:46:49.540 --> 00:46:51.320
+Omar Mansour: To search for certain
+
+458
+00:46:51.440 --> 00:46:58.550
+Omar Mansour: strings, or what have you, inside of files. Typically, if you don't put anything, if you don't tell it where the service is going to be in the current direction.
+
+459
+00:47:04.430 --> 00:47:06.700
+Omar Mansour: Another important thing we need to talk about…
+
+460
+00:47:07.120 --> 00:47:16.919
+Omar Mansour: As part of the operating system that is running in user mode, so we're still talking about parts of the operating system that are running in user mode.
+
+461
+00:47:18.170 --> 00:47:20.539
+Omar Mansour: Not in kernel mode, but in user mode.
+
+462
+00:47:21.300 --> 00:47:24.130
+Omar Mansour: are called background services.
+
+463
+00:47:27.070 --> 00:47:34.560
+Omar Mansour: Now, they have two different names, depending on the system. In Windows, they call them services. In Unix, they call them daemons.
+
+464
+00:47:35.220 --> 00:47:36.830
+Omar Mansour: But they both mean the same thing.
+
+465
+00:47:37.050 --> 00:47:39.099
+Omar Mansour: It is a process.
+
+466
+00:47:39.230 --> 00:47:43.450
+Omar Mansour: Meaning a program that is loaded and being scheduled for execution.
+
+467
+00:47:43.840 --> 00:47:46.070
+Omar Mansour: In both cases, it's a process.
+
+468
+00:47:46.640 --> 00:47:50.540
+Omar Mansour: That doesn't have a user interface. That's a very important feature.
+
+469
+00:47:51.300 --> 00:47:57.570
+Omar Mansour: A background service is a process that does not Have a user interface.
+
+470
+00:47:59.220 --> 00:48:02.179
+Omar Mansour: Running on the background, without the user seeing it.
+
+471
+00:48:03.500 --> 00:48:09.740
+Omar Mansour: A process without a user interface. Okay, why do you have them? Well, to do background tasks.
+
+472
+00:48:10.350 --> 00:48:18.589
+Omar Mansour: Some of them have to start running from the time you boot your system all the way until you shut down your system.
+
+473
+00:48:19.100 --> 00:48:32.140
+Omar Mansour: Others don't have to do that. Others run at some point, and exit at some other point. Others start at some point when the user tells them to start, and they end when they shut down the system, and so on. But they all have one feature.
+
+474
+00:48:32.460 --> 00:48:37.650
+Omar Mansour: They don't have a user interface, and they are just processes without a user interface.
+
+475
+00:48:39.410 --> 00:48:45.589
+Omar Mansour: Why would you have it? Well, here's an example. A virus canner.
+
+476
+00:48:46.960 --> 00:48:54.389
+Omar Mansour: Typically, it is running in the background. You may not even know that it's running. All you know is it's slowing down your system.
+
+477
+00:48:55.670 --> 00:49:00.809
+Omar Mansour: Well, you notice… who has ever found out that your system is running very slowly.
+
+478
+00:49:01.440 --> 00:49:11.800
+Omar Mansour: and you try to figure out why is it running so slowly, you open the task manager, you try to look and see which processes you have, and the next thing you know, you have a virus scanner that is going wild, running…
+
+479
+00:49:11.990 --> 00:49:19.620
+Omar Mansour: eating up your CPU time, and then you say, you know, I don't want to do virus scanning right now, my CPU is very slow, I want to do some, you know, I want to do a lot of…
+
+480
+00:49:19.780 --> 00:49:22.989
+Omar Mansour: Better responsiveness on my user interface.
+
+481
+00:49:23.260 --> 00:49:31.540
+Omar Mansour: So this implies that a virus scanner is running without you knowing, because it doesn't have a user interface, it's a background service, that's a very important thing.
+
+482
+00:49:33.140 --> 00:49:40.839
+Omar Mansour: That's not the only type of service you can have. There's also a TCP IP service. Again, that means a background process.
+
+483
+00:49:42.520 --> 00:49:46.460
+Omar Mansour: This one should be running in your system from start to finish.
+
+484
+00:49:47.580 --> 00:49:48.840
+Omar Mansour: Why is that?
+
+485
+00:49:49.530 --> 00:49:53.010
+Omar Mansour: Because pretty much every packet that your system receives
+
+486
+00:49:53.290 --> 00:49:56.079
+Omar Mansour: is gonna be going to the TCP IP service.
+
+487
+00:49:57.090 --> 00:49:58.630
+Omar Mansour: And from there.
+
+488
+00:49:58.990 --> 00:50:08.929
+Omar Mansour: that service is going to examine, and this, by the way, this exists in both Windows and Unix. That service is then going to examine
+
+489
+00:50:09.270 --> 00:50:12.210
+Omar Mansour: Which application registered itself?
+
+490
+00:50:12.480 --> 00:50:20.689
+Omar Mansour: to be a server for that particular type of TCP IP traffic, and then it's gonna forward the packet to that particular application.
+
+491
+00:50:21.560 --> 00:50:26.830
+Omar Mansour: So every time you want to… Develop a server application.
+
+492
+00:50:28.040 --> 00:50:30.089
+Omar Mansour: You have to know that
+
+493
+00:50:30.750 --> 00:50:38.869
+Omar Mansour: IP packets first arrive at the TCP IP service, and from there, they get forwarded towards your server application.
+
+494
+00:50:41.800 --> 00:50:43.050
+Omar Mansour: Okay,
+
+495
+00:50:43.310 --> 00:50:50.349
+Omar Mansour: And that is called a network daemon. It's always listening to connection requests, and then connects them to the appropriate
+
+496
+00:50:50.730 --> 00:50:53.079
+Omar Mansour: Server that you have developed.
+
+497
+00:50:55.050 --> 00:51:10.460
+Omar Mansour: Alternatively, there are other things like disk checking, so virus scanning is not the only thing. There could be on the background, you could be running a disk check on the background. In many cases, it's always running, trying to find if there is… there are errors in your disk, and so on.
+
+498
+00:51:10.590 --> 00:51:14.790
+Omar Mansour: Maintenance, that is. Error logging as well, as well as print.
+
+499
+00:51:15.590 --> 00:51:19.649
+Omar Mansour: The rest… Our applications, as you know them already.
+
+500
+00:51:19.890 --> 00:51:25.670
+Omar Mansour: Then we don't need to spend time. Applications such as browsers, email clients, word processors, games, etc.
+
+501
+00:51:27.870 --> 00:51:29.789
+Omar Mansour: So how do you design an operating system?
+
+502
+00:51:32.700 --> 00:51:39.839
+Omar Mansour: Unfortunately, there is not a particular way of designing an operating system. There's no procedure, there's no process.
+
+503
+00:51:41.370 --> 00:51:43.669
+Omar Mansour: The reason is, there hasn't been…
+
+504
+00:51:44.110 --> 00:51:48.050
+Omar Mansour: Millions or thousands of operating systems designed in the market today.
+
+505
+00:51:53.060 --> 00:51:59.070
+Omar Mansour: There's mostly a handful of successful operating systems that have ever made it into the market.
+
+506
+00:52:00.380 --> 00:52:03.130
+Omar Mansour: A handful, meaning maybe 15, 20.
+
+507
+00:52:03.500 --> 00:52:08.639
+Omar Mansour: Plenty of research operating systems. We're gonna talk about one of them very soon.
+
+508
+00:52:09.890 --> 00:52:29.559
+Omar Mansour: And because of that, it's not like we've done this, like, a thousand times or two thousand times, like, applications. We've had millions and millions of applications developed, so that's why we came with better paradigms for developing, you know, applications, and there's the whole topic of software engineering that deals with how we develop applications.
+
+509
+00:52:30.150 --> 00:52:33.789
+Omar Mansour: For operating systems, it's mostly just some lessons learned.
+
+510
+00:52:34.040 --> 00:52:38.730
+Omar Mansour: and decisions that have to be made. The first decision that has to be made is
+
+511
+00:52:38.860 --> 00:52:41.599
+Omar Mansour: The choice of the hardware and the type of the system.
+
+512
+00:52:41.730 --> 00:53:00.700
+Omar Mansour: You have to choose whether you want a distributed system, meaning distributed amongst different laptops or different workstations, and a bunch of servers, or a single user system, a single workstation, single user, or a single workstation with multiple users.
+
+513
+00:53:01.520 --> 00:53:03.710
+Omar Mansour: Or maybe a real-time system.
+
+514
+00:53:04.110 --> 00:53:12.080
+Omar Mansour: such as the computers you have in your cars. These are definitely, all the time, real-time systems, because they have to interact
+
+515
+00:53:12.660 --> 00:53:25.349
+Omar Mansour: and maybe do some safety action or something. They have to do it in real time. So the first decision is the type of the hardware, as well as the type of the system. And then after that, we have to establish
+
+516
+00:53:25.510 --> 00:53:30.929
+Omar Mansour: Some user goals, as well as some system goals. And these are actually very common.
+
+517
+00:53:31.380 --> 00:53:35.439
+Omar Mansour: you don't really need to do a lot about them. It's very… you just check the boxes.
+
+518
+00:53:35.560 --> 00:53:37.379
+Omar Mansour: And, in general.
+
+519
+00:53:37.760 --> 00:53:52.050
+Omar Mansour: the users of the operating system have some requirements, and that's what you have to follow. Ease of use, and then responsiveness. Ease of use meaning you don't want to spend a lot of time learning how to use the system. You want the system to be intuitive.
+
+520
+00:53:53.900 --> 00:54:01.460
+Omar Mansour: not requiring having you to read 50 pages to figure out how to click a button, but instead, it needs to be intuitive. Also.
+
+521
+00:54:02.110 --> 00:54:06.789
+Omar Mansour: the system needs to be responsive. You click on something, and you want to see
+
+522
+00:54:07.190 --> 00:54:10.819
+Omar Mansour: a response. You don't want to be clicking and waiting
+
+523
+00:54:11.000 --> 00:54:15.849
+Omar Mansour: 10 seconds before you see a response. Typical users want to see a response in 1 second.
+
+524
+00:54:16.540 --> 00:54:18.649
+Omar Mansour: I'm gonna talk about that further today.
+
+525
+00:54:20.380 --> 00:54:22.390
+Omar Mansour: And then there are system requirements.
+
+526
+00:54:22.990 --> 00:54:26.110
+Omar Mansour: Meaning, for developing the operating system itself.
+
+527
+00:54:28.560 --> 00:54:34.309
+Omar Mansour: And some of those six system requirements are easy. The system needs to be easy to design.
+
+528
+00:54:34.910 --> 00:54:36.880
+Omar Mansour: Implement and maintain.
+
+529
+00:54:41.040 --> 00:54:45.450
+Omar Mansour: First, you design the system, Then you implement it, means you quote it up.
+
+530
+00:54:45.840 --> 00:54:48.200
+Omar Mansour: And then, you're gonna find problems.
+
+531
+00:54:48.440 --> 00:54:59.030
+Omar Mansour: And you want to fix those problems, so you need to be able, you know, from the, you know, the system needs to be designed so you can actually modify it to fix glitches and to fix bugs.
+
+532
+00:55:00.630 --> 00:55:12.389
+Omar Mansour: But maybe I want to modify it for a different reason. Maybe I want to modify the system to add features, so the system needs to be flexible, so you can easily add features, or maybe have different configurations.
+
+533
+00:55:12.970 --> 00:55:17.759
+Omar Mansour: And the two other goals, or requirements that we talked about at the beginning of the course.
+
+534
+00:55:19.520 --> 00:55:22.169
+Omar Mansour: The operating system has to be secure.
+
+535
+00:55:22.620 --> 00:55:28.479
+Omar Mansour: and efficient. It has to manage their resources in a secure but efficient manner.
+
+536
+00:55:29.170 --> 00:55:32.299
+Omar Mansour: All of these are requirements that has to have to be met.
+
+537
+00:55:32.520 --> 00:55:35.279
+Omar Mansour: All of that, really, are check boxes
+
+538
+00:55:35.710 --> 00:55:44.939
+Omar Mansour: that don't require a lot of thinking, really, they're forced upon you. You just have to make these as a bunch of requirements when you're developing the operating system. And then.
+
+539
+00:55:45.650 --> 00:55:49.759
+Omar Mansour: There also has to be a separation between mechanisms and policies.
+
+540
+00:55:51.350 --> 00:56:02.499
+Omar Mansour: For example, we have talked about the tiger interrupt, last week, Who remembers a timer interrupt?
+
+541
+00:56:04.250 --> 00:56:05.500
+Omar Mansour: Why do we have it?
+
+542
+00:56:08.110 --> 00:56:09.359
+Omar Mansour: From last week.
+
+543
+00:56:10.420 --> 00:56:15.019
+Omar Mansour: By the way, we have agreed we're going to be having a quiz next Tuesday.
+
+544
+00:56:15.720 --> 00:56:20.070
+Omar Mansour: So let me remind you, you have to pick it up. You really have to step it up a notch.
+
+545
+00:56:20.380 --> 00:56:22.270
+Omar Mansour: Next week will be a quiz.
+
+546
+00:56:24.600 --> 00:56:30.460
+Omar Mansour: I want to make sure that we're all on the same page, we're all on the same baseline, before we move any further.
+
+547
+00:56:32.580 --> 00:56:34.439
+Omar Mansour: We talked about the timer.
+
+548
+00:56:34.630 --> 00:56:39.490
+Omar Mansour: Last week, what is the timer? What's it there for? Why do we need to add?
+
+549
+00:56:45.500 --> 00:56:46.920
+Omar Mansour: Anyone remembers?
+
+550
+00:56:50.290 --> 00:56:52.560
+Omar Mansour: Huh?
+
+551
+00:56:52.780 --> 00:56:57.540
+Omar Mansour: I'm sorry? Phone call, Nantang, based on the ads.
+
+552
+00:56:57.690 --> 00:56:58.800
+Omar Mansour: Requested?
+
+553
+00:56:59.520 --> 00:57:02.389
+Omar Mansour: I'm sorry, can you repeat? Jessica.
+
+554
+00:57:02.750 --> 00:57:12.539
+Omar Mansour: To process that the system may run for a long time at the start of the question… requesting? Requesting an IO brief.
+
+555
+00:57:12.940 --> 00:57:18.910
+Omar Mansour: Okay, so he's correct. Some, not the system, I mean, I'm gonna formulate your answer.
+
+556
+00:57:19.090 --> 00:57:24.780
+Omar Mansour: But I make it more accurate. Not the system, processes…
+
+557
+00:57:25.990 --> 00:57:28.300
+Omar Mansour: May run for a long time.
+
+558
+00:57:30.430 --> 00:57:32.500
+Omar Mansour: And we don't want that to happen.
+
+559
+00:57:33.410 --> 00:57:36.259
+Omar Mansour: We want to be able to preempt processes.
+
+560
+00:57:37.560 --> 00:57:43.099
+Omar Mansour: how to preempt a process. There's no way to preempt a process except unless you have an interrupt.
+
+561
+00:57:43.570 --> 00:57:49.320
+Omar Mansour: Now, a process may do a system call, which is an interrupt, it's a software interrupt.
+
+562
+00:57:49.480 --> 00:57:57.860
+Omar Mansour: And the process, we do a system call, and the moment we do a system call, what happens? The moment a system call is an interrupt, it's a software interrupt.
+
+563
+00:57:58.500 --> 00:58:05.279
+Omar Mansour: Anytime you have an interrupt, On the system, be it a software interrupt or a hardware interrupt, what happens?
+
+564
+00:58:05.530 --> 00:58:07.099
+Omar Mansour: What happens to the CPU?
+
+565
+00:58:09.750 --> 00:58:14.050
+Omar Mansour: Anytime the CPU encounters and sees an interrupt, what does it do?
+
+566
+00:58:14.880 --> 00:58:20.409
+Omar Mansour: Mark into staff. Okay.
+
+567
+00:58:21.140 --> 00:58:26.579
+Omar Mansour: what else? Actually, the CPU doesn't do that, it's the program that does it, but the CPU hardware, what does it do?
+
+568
+00:58:28.770 --> 00:58:35.380
+Omar Mansour: The moment the CPU hardware encounters an interrupt, It has to do something.
+
+569
+00:58:39.110 --> 00:58:43.090
+Omar Mansour: Okay, I'll give you a hint. Does it continue executing the next instruction?
+
+570
+00:58:43.430 --> 00:58:45.010
+Omar Mansour: What does it do instead?
+
+571
+00:58:47.270 --> 00:58:50.410
+Omar Mansour: It looks at the interrupt act rotating.
+
+572
+00:58:51.080 --> 00:58:52.080
+Omar Mansour: Why?
+
+573
+00:58:54.250 --> 00:58:58.360
+Omar Mansour: to find the address of the interrupt service for T.
+
+574
+00:58:58.720 --> 00:59:00.690
+Omar Mansour: The CPU hardware does that.
+
+575
+00:59:01.150 --> 00:59:04.829
+Omar Mansour: What happens when it finds the address of the interrupt service routine then?
+
+576
+00:59:06.960 --> 00:59:10.500
+Omar Mansour: It jumps and starts executing and interrupts service fatigue.
+
+577
+00:59:10.610 --> 00:59:11.650
+Omar Mansour: Okay?
+
+578
+00:59:12.330 --> 00:59:18.809
+Omar Mansour: So every time there's an interrupt, as the name suggests, The running process is interrupted.
+
+579
+00:59:19.090 --> 00:59:23.619
+Omar Mansour: I mean, you don't need to memorize a lot, you just need to understand. An interrupt
+
+580
+00:59:23.970 --> 00:59:28.510
+Omar Mansour: Whether it's a software interrupt or a hardware interrupt, interrupts a running process.
+
+581
+00:59:29.190 --> 00:59:33.309
+Omar Mansour: The CPU is not going to continue executing the running process, and that is the whole idea.
+
+582
+00:59:34.840 --> 00:59:40.460
+Omar Mansour: So if the running process did not cause, did not do a software interrupt for a system call.
+
+583
+00:59:40.590 --> 00:59:49.080
+Omar Mansour: then we need to have a different way of interrupting the running process. We do not want to have a running process that keeps running on the CPU forever.
+
+584
+00:59:49.910 --> 00:59:53.000
+Omar Mansour: Why? Because we want to timeshare the CPU.
+
+585
+00:59:55.140 --> 01:00:02.870
+Omar Mansour: We've emphasized last week that It's a very typical number to have 400 processes in my system.
+
+586
+01:00:03.090 --> 01:00:06.530
+Omar Mansour: Also, it's a typical number that I have 8 CPUs.
+
+587
+01:00:06.870 --> 01:00:14.540
+Omar Mansour: So this means every CPU has to be shared Amongst 50 processes, In a typical number.
+
+588
+01:00:15.510 --> 01:00:25.249
+Omar Mansour: Shared meaning what? What sharing? Sharing is caring, yeah, that's true, that's good. They have to timeshare the CPU. Timeshare the CPU.
+
+589
+01:00:25.590 --> 01:00:30.050
+Omar Mansour: Process one runs for a bit of time, and then the second process, and then the third.
+
+590
+01:00:30.260 --> 01:00:48.070
+Omar Mansour: So what happens if one process wants to do a lot of processing, and it doesn't want to let go of the CPU? Then we force it to let go of the CPU. How do we do it? Using an external interrupt signal produced by a timer chip, an external timer chip. That external interrupt signal is going to be raised every
+
+591
+01:00:48.220 --> 01:00:52.780
+Omar Mansour: 10 or 20 milliseconds, interrupting the running process.
+
+592
+01:00:53.410 --> 01:00:57.060
+Omar Mansour: Causing an interrupt service routine that is inside the kernel to run.
+
+593
+01:00:57.210 --> 01:01:03.550
+Omar Mansour: And that interrupt service routine then invokes a scheduler that is going to then switch to another process.
+
+594
+01:01:07.060 --> 01:01:11.089
+Omar Mansour: That is what we discussed last week. So, the mechanism here…
+
+595
+01:01:11.210 --> 01:01:18.980
+Omar Mansour: And I want to separate two things here. The mechanism is how do we do… how do we interrupt a process? How do we interrupt
+
+596
+01:01:19.360 --> 01:01:20.990
+Omar Mansour: A process that is running.
+
+597
+01:01:21.640 --> 01:01:25.189
+Omar Mansour: it's using… A timer chip.
+
+598
+01:01:27.100 --> 01:01:30.110
+Omar Mansour: And programming it to interrupt every so often.
+
+599
+01:01:31.170 --> 01:01:34.840
+Omar Mansour: Now, the policy is, possibly, how often?
+
+600
+01:01:35.110 --> 01:01:37.559
+Omar Mansour: Does the interrupt happen? The tick time.
+
+601
+01:01:38.320 --> 01:01:41.500
+Omar Mansour: Is it 10 milliseconds? My system, it is.
+
+602
+01:01:41.970 --> 01:01:45.000
+Omar Mansour: Other systems might be 5 milliseconds.
+
+603
+01:01:46.040 --> 01:01:50.200
+Omar Mansour: Even faster systems might have it every 1 millisecond. So that's a policy.
+
+604
+01:01:50.900 --> 01:01:54.019
+Omar Mansour: So the mechanism is how
+
+605
+01:01:54.260 --> 01:02:01.440
+Omar Mansour: do we preempt a running process that doesn't want to let go of the CPU, that wants to keep running and running and running?
+
+606
+01:02:02.880 --> 01:02:04.349
+Omar Mansour: And it doesn't want to share.
+
+607
+01:02:04.990 --> 01:02:11.799
+Omar Mansour: applications that are just going to be running. They don't know, they're not aware what other processes are running in the system, they don't care.
+
+608
+01:02:14.160 --> 01:02:22.550
+Omar Mansour: So, in order to do the timesharing, we have to use… we have to interrupt a running process every so often.
+
+609
+01:02:22.890 --> 01:02:23.960
+Omar Mansour: And…
+
+610
+01:02:24.330 --> 01:02:30.919
+Omar Mansour: Once we interrupt it, then we have to choose how do we interrupt, and then we have to choose another policy of…
+
+611
+01:02:31.660 --> 01:02:48.889
+Omar Mansour: out of the 50 processes, one of them was a running process, I preempted the running process. Now I have 49 other processes that may be ready. The question is which one to choose to run next, because we're time-sharing the CPU. Which one to choose to run next. This actually
+
+612
+01:02:52.750 --> 01:02:54.450
+Omar Mansour: Might have different choices.
+
+613
+01:02:55.760 --> 01:03:10.310
+Omar Mansour: I may choose based on the priority. Maybe the other 49 processes are organized into different priorities. Maybe I choose to round robin. I choose to cycle from one to the next, all the way until I finish the 50th process, then I go back and start from the beginning.
+
+614
+01:03:10.360 --> 01:03:18.560
+Omar Mansour: So, a scheduling decision has to be made, and that decision has to be made based on one or many different policies.
+
+615
+01:03:18.640 --> 01:03:23.320
+Omar Mansour: And my system has to be able to use one policy.
+
+616
+01:03:23.570 --> 01:03:33.450
+Omar Mansour: For picking the next process, maybe another policy, or actually it has to be choosing between maybe 4 or 5 policies, depending on the settings or the configuration of the system.
+
+617
+01:03:35.330 --> 01:03:39.049
+Omar Mansour: So that is an important feature that gives you flexibility.
+
+618
+01:03:39.820 --> 01:03:45.580
+Omar Mansour: And that feature has to be taken care of, has to be had in mind as you're designing the system.
+
+619
+01:03:47.980 --> 01:03:50.970
+Omar Mansour: How do you code the operating system? Well, it depends.
+
+620
+01:03:51.390 --> 01:03:53.590
+Omar Mansour: Which language do we use is the question.
+
+621
+01:03:53.740 --> 01:03:55.040
+Omar Mansour: Well, it depends.
+
+622
+01:03:56.170 --> 01:03:57.590
+Omar Mansour: If you're doing…
+
+623
+01:03:57.960 --> 01:04:05.309
+Omar Mansour: The user mode portion of the operating system, because the operating system is the kernel and some user mode pieces.
+
+624
+01:04:06.420 --> 01:04:12.100
+Omar Mansour: If you're doing the user mode portion of the operating system, you can use C, or C++.
+
+625
+01:04:19.040 --> 01:04:21.940
+Omar Mansour: You can even use scripting, such as Perl.
+
+626
+01:04:22.610 --> 01:04:29.919
+Omar Mansour: Or maybe shell scripting for implementing many utilities inside the operating system. Who has done shell scripting before?
+
+627
+01:04:31.070 --> 01:04:36.170
+Omar Mansour: Well, it's… it's scripting. Not writing a program, but rather writing a script.
+
+628
+01:04:38.030 --> 01:04:39.960
+Omar Mansour: But inside the curriculum itself.
+
+629
+01:04:41.510 --> 01:04:50.099
+Omar Mansour: In the past, the first kernel ever developed was done using assembly. That's not the case today. Today, the kernel is developed
+
+630
+01:04:50.340 --> 01:04:57.740
+Omar Mansour: in all modern operating systems using C, not C++, so you cannot design a kernel using C++.
+
+631
+01:04:58.240 --> 01:05:03.400
+Omar Mansour: They're always designed using C. The reason why is because it's really because of evolution.
+
+632
+01:05:03.470 --> 01:05:22.580
+Omar Mansour: and the difficulty to go back. You already have kernels developed in C. It is very difficult to throw that away and develop from scratch using C++, even though C++ might be a better language. All of the operating systems in the market today are designed and developed using C.
+
+633
+01:05:23.460 --> 01:05:27.709
+Omar Mansour: And whenever they come up with a new version, it's built on the prior version.
+
+634
+01:05:28.230 --> 01:05:34.610
+Omar Mansour: They take all the components from the prior version of the operating system, and they improve them, so they're still written in C.
+
+635
+01:05:36.130 --> 01:05:40.290
+Omar Mansour: There is 99% of the code is written in C.
+
+636
+01:05:40.570 --> 01:05:45.180
+Omar Mansour: The remaining 1% is not written in C, must be written in assembly.
+
+637
+01:05:45.940 --> 01:05:56.109
+Omar Mansour: That part of the code is called the architecture-dependent code. It has to be written in assembly, because C doesn't allow you access to the CPU registers.
+
+638
+01:05:57.250 --> 01:06:02.629
+Omar Mansour: You cannot set values inside CPU registers. For that, you have to use assembly programming.
+
+639
+01:06:05.480 --> 01:06:14.159
+Omar Mansour: So mostly, the curler is written in C, 99%, and only 1% is written in assembly, For architecture-dependent meaning.
+
+640
+01:06:14.670 --> 01:06:26.469
+Omar Mansour: particular code that needs to access the hardware, such as CPU registers. Also, there's some code that needs to run ultra, ultra fast, and that code also is going to be written in a set.
+
+641
+01:06:27.500 --> 01:06:32.849
+Omar Mansour: roughly 1% to 5% of the kernel is written in assembly, the rest is written in C.
+
+642
+01:06:39.680 --> 01:06:40.810
+Omar Mansour: So…
+
+643
+01:06:42.310 --> 01:06:51.519
+Omar Mansour: how do we, now that we've moved on, now we move on, we know the language we're going to be using, we've already established, is going to be C, that's why this course
+
+644
+01:06:51.910 --> 01:07:01.599
+Omar Mansour: has a prerequisite that is C programming, or C++, because I can easily bridge you from C++ to C. That's why it's a prerequisite, because that's how we're going to be doing our coding.
+
+645
+01:07:01.860 --> 01:07:12.229
+Omar Mansour: For all the assignments, because all of the operating systems kernels are written in C. Now, I'm talking about the kernel. The kernel is always written in C. Now, system programs
+
+646
+01:07:13.680 --> 01:07:24.170
+Omar Mansour: could be written in C++. In fact, I recommend that they are written in C++, or using a scripting language like Perl, or the Shell scripts, or even Python.
+
+647
+01:07:25.380 --> 01:07:29.850
+Omar Mansour: So the system programs are the parts of the operating system that are running in user mode.
+
+648
+01:07:30.200 --> 01:07:31.200
+Omar Mansour: Alright?
+
+649
+01:07:33.440 --> 01:07:42.539
+Omar Mansour: So how do we… Architects, The kernel, architected kernel being, how do we divide it into components?
+
+650
+01:07:43.150 --> 01:07:44.539
+Omar Mansour: That makes sense.
+
+651
+01:07:46.910 --> 01:08:06.709
+Omar Mansour: This is a general topic, actually, and we're applying that general topic… this is a general topic of software engineering, how the operating system is a software. It's a very special software with very special, unique requirements. So it's a very unique software, but at the end of the day, it… it is a software, and
+
+652
+01:08:07.050 --> 01:08:16.109
+Omar Mansour: There are some design mechanisms of any software. The first thing is you try to divide it into components, meaning smaller pieces that make sense.
+
+653
+01:08:16.680 --> 01:08:32.340
+Omar Mansour: So if you study a course in software engineering, you would study something like this. So now we want to apply that into operating systems. So we're going to study a monolithic structure in which the entire system is one big fat design, one big component.
+
+654
+01:08:32.700 --> 01:08:41.180
+Omar Mansour: Alternatively, we're going to be studying another approach, in which the kernel is divided into different components. Each one of them is called a layer.
+
+655
+01:08:41.819 --> 01:08:46.260
+Omar Mansour: And they're organized in a hierarchical manner, and we're going to be discussing that.
+
+656
+01:08:46.450 --> 01:08:56.689
+Omar Mansour: We're also going to be discussing right now another design called MicroKernel, and finally, Modular subsystems of modules.
+
+657
+01:09:00.210 --> 01:09:04.319
+Omar Mansour: So let us actually take a 5-minute break. Right now it is…
+
+658
+01:09:06.720 --> 01:09:11.299
+Omar Mansour: 7.31, let's take a 5-minute break and meet at 7.36.
+
+659
+01:09:35.260 --> 01:09:36.309
+Omar Mansour: Stupid simple.
+
+660
+01:09:48.390 --> 01:09:49.170
+Omar Mansour: Oh, dear.
+
+661
+01:09:55.180 --> 01:09:58.670
+Omar Mansour: Stupid removal.
+
+662
+01:09:59.320 --> 01:10:02.189
+Omar Mansour: You cruel.
+
+663
+01:10:11.170 --> 01:10:12.160
+Omar Mansour: Yes, it's true.
+
+664
+01:10:15.400 --> 01:10:17.050
+Omar Mansour: But, we're good.
+
+665
+01:10:17.410 --> 01:10:18.590
+Omar Mansour: You gotta wait till the truth.
+
+666
+01:10:21.320 --> 01:10:23.100
+Omar Mansour: This is when I was talking about.
+
+667
+01:10:23.530 --> 01:10:24.220
+Omar Mansour: Yes.
+
+668
+01:10:30.480 --> 01:10:31.900
+Omar Mansour: There's the cheapest one of them.
+
+669
+01:10:32.570 --> 01:10:34.059
+Omar Mansour: Here's a trigger in the opener.
+
+670
+01:10:41.010 --> 01:10:45.180
+Omar Mansour: And then… every single one of them involved in that.
+
+671
+01:10:47.710 --> 01:10:48.890
+Omar Mansour: Mr. Opportunity.
+
+672
+01:10:53.040 --> 01:10:57.249
+Omar Mansour: All this stuff yields.
+
+673
+01:10:57.860 --> 01:10:59.870
+Omar Mansour: Of letters from it a bit.
+
+674
+01:11:04.050 --> 01:11:04.830
+Omar Mansour: Oh, beautiful.
+
+675
+01:11:06.290 --> 01:11:07.719
+Omar Mansour: Right? Excuse me.
+
+676
+01:11:08.050 --> 01:11:08.880
+Omar Mansour: Just looking.
+
+677
+01:11:10.140 --> 01:11:14.920
+Omar Mansour: Listen, this… And then I got a copy of the…
+
+678
+01:11:15.250 --> 01:11:19.510
+Omar Mansour: The body will plug into this, we're here.
+
+679
+01:11:19.840 --> 01:11:20.700
+Omar Mansour: Eventually.
+
+680
+01:11:21.700 --> 01:11:23.109
+Omar Mansour: And then I got opens here.
+
+681
+01:11:23.240 --> 01:11:29.480
+Omar Mansour: Most of the time, this happens.
+
+682
+01:11:29.810 --> 01:11:30.760
+Omar Mansour: Hello.
+
+683
+01:11:31.820 --> 01:11:33.480
+Omar Mansour: around the world in the church.
+
+684
+01:12:02.250 --> 01:12:09.580
+Omar Mansour: I remember last week you said it was this week, so it's now there, but we postponed to next week.
+
+685
+01:12:09.840 --> 01:12:12.189
+Omar Mansour: We're gonna have a quiz next week. Oh, okay.
+
+686
+01:12:12.480 --> 01:12:22.430
+Omar Mansour: I have, like, a little bit of headache, like, today, so that's why. No, we didn't have one. I probably have… We'll have one next week, bro. Okay, got it.
+
+687
+01:15:41.270 --> 01:15:43.110
+Omar Mansour: Alright, let us reconvene.
+
+688
+01:16:00.700 --> 01:16:07.250
+Omar Mansour: Let us talk about… The first design, approach.
+
+689
+01:16:08.090 --> 01:16:12.409
+Omar Mansour: Which is the monolithic design. What is a monolithic design?
+
+690
+01:16:12.870 --> 01:16:17.430
+Omar Mansour: It means, okay, Instead of dividing.
+
+691
+01:16:17.780 --> 01:16:20.529
+Omar Mansour: The kernel into a number of components.
+
+692
+01:16:21.720 --> 01:16:23.310
+Omar Mansour: We're not gonna do that at all.
+
+693
+01:16:23.510 --> 01:16:26.910
+Omar Mansour: We're going to leave the kernel as a single unit.
+
+694
+01:16:27.100 --> 01:16:29.449
+Omar Mansour: One single unit, one single component.
+
+695
+01:16:32.940 --> 01:16:36.280
+Omar Mansour: Meaning, no separation.
+
+696
+01:16:37.680 --> 01:16:40.869
+Omar Mansour: between components. The whole thing is about component, feeling.
+
+697
+01:16:41.370 --> 01:16:47.090
+Omar Mansour: Every variable, every global variable, is accessible.
+
+698
+01:16:47.520 --> 01:16:49.670
+Omar Mansour: From every subroutine in the system.
+
+699
+01:16:52.820 --> 01:16:56.310
+Omar Mansour: So the system is formed of a bunch of global variables.
+
+700
+01:16:56.600 --> 01:17:01.470
+Omar Mansour: And a bunch of subroutines, implementing a file system.
+
+701
+01:17:03.560 --> 01:17:05.669
+Omar Mansour: a block I.O. device, and…
+
+702
+01:17:05.990 --> 01:17:16.989
+Omar Mansour: some device drivers for disk device drivers and tape device drivers. A tape is some very old way of, holding information that we're going to discuss later.
+
+703
+01:17:16.990 --> 01:17:27.250
+Omar Mansour: a CPU scheduling a bunch of subroutines, page replacement and memory management, bunch of subroutines, and so on. This approach was taken in the original Unix.
+
+704
+01:17:27.690 --> 01:17:32.269
+Omar Mansour: The one designed and developed in the early 70s.
+
+705
+01:17:32.510 --> 01:17:35.560
+Omar Mansour: How long ago was that? 55 years ago.
+
+706
+01:17:37.690 --> 01:17:44.129
+Omar Mansour: Computers were a lot smaller, memory was much less, And operating systems.
+
+707
+01:17:44.480 --> 01:17:47.780
+Omar Mansour: We're very, very much simpler than they are today.
+
+708
+01:17:47.910 --> 01:17:51.690
+Omar Mansour: And they were able to get it and pull it off.
+
+709
+01:17:52.390 --> 01:17:57.050
+Omar Mansour: As a single component, as a monolithic design.
+
+710
+01:17:57.610 --> 01:18:00.380
+Omar Mansour: And the kernel contains everything.
+
+711
+01:18:00.800 --> 01:18:04.590
+Omar Mansour: And every function can call every other function.
+
+712
+01:18:05.000 --> 01:18:09.620
+Omar Mansour: In the system, and every global variable is accessible from every function.
+
+713
+01:18:10.310 --> 01:18:12.870
+Omar Mansour: That's what it means by having a single component.
+
+714
+01:18:16.670 --> 01:18:23.160
+Omar Mansour: And then, of course, it did have a system call interface, and then an interface to the hardware, as you would expect.
+
+715
+01:18:26.990 --> 01:18:30.310
+Omar Mansour: The next approach is to use a hierarchical approach.
+
+716
+01:18:30.700 --> 01:18:33.090
+Omar Mansour: Now we're starting getting more serious.
+
+717
+01:18:35.200 --> 01:18:37.220
+Omar Mansour: What is a hierarchical approach?
+
+718
+01:18:41.350 --> 01:18:46.069
+Omar Mansour: This is dividing the operating system kernel into multiple components.
+
+719
+01:18:46.690 --> 01:18:51.370
+Omar Mansour: One component, and then above it, another component. We're gonna call that a layer.
+
+720
+01:18:51.500 --> 01:18:54.680
+Omar Mansour: So in here, components are referred to as layers.
+
+721
+01:18:55.140 --> 01:19:06.900
+Omar Mansour: one layer on top of another, on top of another layer, and then the topmost layer. The topmost layer is called layer N, the bottommost layer is called Layer 0, and this is the hardware layer itself.
+
+722
+01:19:09.610 --> 01:19:13.550
+Omar Mansour: So layer 1 is the lowest-most layer in the curve.
+
+723
+01:19:15.710 --> 01:19:19.160
+Omar Mansour: So why are we calling them layers if they are merely?
+
+724
+01:19:20.000 --> 01:19:22.159
+Omar Mansour: Components of the operating system.
+
+725
+01:19:23.570 --> 01:19:27.909
+Omar Mansour: Well, because they follow one ultra-important requirement.
+
+726
+01:19:28.710 --> 01:19:36.570
+Omar Mansour: ultra-important requirement, this is what makes them layers. Without that requirement, they're not going to be layers. What is that requirement?
+
+727
+01:19:41.090 --> 01:19:44.520
+Omar Mansour: A function in a layer can only invoke
+
+728
+01:19:45.540 --> 01:19:51.290
+Omar Mansour: A function, or services, or subroutines of the layer that is directly underneath it.
+
+729
+01:19:52.120 --> 01:19:57.459
+Omar Mansour: That is the one requirement that makes it a layered design, or a hierarchical approach.
+
+730
+01:19:58.960 --> 01:20:02.540
+Omar Mansour: And we have already established, but let me rephrase it again.
+
+731
+01:20:03.090 --> 01:20:05.080
+Omar Mansour: To make sure there's no confusion.
+
+732
+01:20:06.740 --> 01:20:11.529
+Omar Mansour: I can say… invoking a service.
+
+733
+01:20:13.300 --> 01:20:17.630
+Omar Mansour: Which would mean exactly the same thing as invoking a function.
+
+734
+01:20:18.560 --> 01:20:29.650
+Omar Mansour: So in the context of our discussion here, when I say one layer is invoking the services of the layer directly underneath it, it means one layer is calling the functions
+
+735
+01:20:30.480 --> 01:20:34.230
+Omar Mansour: That are implemented in the layer directly underneath it.
+
+736
+01:20:35.320 --> 01:20:43.969
+Omar Mansour: So think about saying, okay, well, and also, of course, we've established this, a function is a subroutine is a procedure. In this course, all three mean the same thing.
+
+737
+01:20:45.980 --> 01:21:03.339
+Omar Mansour: So the requirement here is that a layer can only invoke the services, meaning it can only invoke, meaning it can call functions inside the layer directly underneath it. So layer n can invoke subroutines in layer n-1, but not in layer N-2, absolutely not.
+
+738
+01:21:04.220 --> 01:21:08.009
+Omar Mansour: Invoke subroutines in layer N-V or N minus 4.
+
+739
+01:21:08.750 --> 01:21:11.039
+Omar Mansour: Only in the layer directly underneath it.
+
+740
+01:21:11.430 --> 01:21:19.229
+Omar Mansour: That is a requirement, that's what makes it a layered approach, that's what makes it a hierarchical design. Okay, so why would you do that?
+
+741
+01:21:19.490 --> 01:21:22.299
+Omar Mansour: what benefit can I possibly reap?
+
+742
+01:21:22.430 --> 01:21:34.139
+Omar Mansour: doing that. Well, ease of design and ease of debugging, that is the reason why you would do that. Now, why is that easy to design? Well, you start from layer one.
+
+743
+01:21:35.510 --> 01:21:41.609
+Omar Mansour: Layer 1 doesn't have any layer underneath it, It doesn't need any services.
+
+744
+01:21:41.740 --> 01:21:47.959
+Omar Mansour: from the layer underneath it, it can talk to the hardware. We've established this in Lecture 1 and 2, actually.
+
+745
+01:21:49.280 --> 01:21:54.860
+Omar Mansour: You access the hardware using some resistors inside the device controllers.
+
+746
+01:21:55.950 --> 01:21:59.280
+Omar Mansour: That is how you control the hardware, as we have established.
+
+747
+01:22:00.390 --> 01:22:06.369
+Omar Mansour: by writing a command into a register inside the device control. Who remembers from last week.
+
+748
+01:22:06.770 --> 01:22:12.989
+Omar Mansour: When we talked about this, How does the software write to a register inside a device controller?
+
+749
+01:22:17.720 --> 01:22:19.150
+Omar Mansour: Zoom and that's house.
+
+750
+01:22:19.530 --> 01:22:21.900
+Omar Mansour: via an address bus, that's fine.
+
+751
+01:22:23.440 --> 01:22:25.900
+Omar Mansour: how do I find out where that register is?
+
+752
+01:22:27.850 --> 01:22:32.430
+Omar Mansour: And what is the exact mechanism in C programming that allows me to do this?
+
+753
+01:22:35.750 --> 01:22:36.889
+Omar Mansour: our son.
+
+754
+01:22:37.140 --> 01:22:40.449
+Omar Mansour: No. I think you answered that last week, and I told you no.
+
+755
+01:22:41.800 --> 01:22:44.450
+Omar Mansour: And somebody there, I think from this side.
+
+756
+01:22:44.930 --> 01:22:48.460
+Omar Mansour: or this side, I can't remember, actually, corrected the answer.
+
+757
+01:22:49.420 --> 01:22:52.769
+Omar Mansour: Not the ampersand. Dereferencing.
+
+758
+01:22:54.000 --> 01:23:02.140
+Omar Mansour: So the C programming mechanism that allows you to access a reference, maybe it was you over there who said the reference, yes, thank you.
+
+759
+01:23:03.230 --> 01:23:05.719
+Omar Mansour: So, so we're, we're… it's, like, almost like…
+
+760
+01:23:06.970 --> 01:23:12.730
+Omar Mansour: I mean, I asked the same question, I got the same exact answer, even though I corrected them, it's as if no one is studying.
+
+761
+01:23:12.940 --> 01:23:19.560
+Omar Mansour: very, somewhat disappointing. There's a reason why we're having a quiz for a fact next week, I assure you.
+
+762
+01:23:19.720 --> 01:23:21.599
+Omar Mansour: To make sure that you guys are studying.
+
+763
+01:23:24.390 --> 01:23:26.010
+Omar Mansour: Okay, very good.
+
+764
+01:23:26.280 --> 01:23:30.780
+Omar Mansour: How would you find the address of our Redis tag? So now we can dereference, that's fine.
+
+765
+01:23:30.980 --> 01:23:37.769
+Omar Mansour: You're gonna put the address inside a pointer and dereference that pointer. How do you find the address of a particular register that is inside a control?
+
+766
+01:23:42.370 --> 01:23:46.930
+Omar Mansour: The way to find it is probably one way, reading a data sheet, okay?
+
+767
+01:23:47.260 --> 01:23:49.260
+Omar Mansour: Who has read a data sheet before?
+
+768
+01:23:50.410 --> 01:23:52.310
+Omar Mansour: Anyone read a datasheet before?
+
+769
+01:23:52.550 --> 01:24:00.179
+Omar Mansour: Okay, very good. You read the data sheet, and it tells you the address of the device register. That's how you find the address, okay?
+
+770
+01:24:02.120 --> 01:24:03.440
+Omar Mansour: Fantastic!
+
+771
+01:24:07.860 --> 01:24:23.139
+Omar Mansour: So that's how Layer 1 communicates with the hardware, finding out the device registers, finding out where they are, using a mechanism in C that's called dereferencing. It allows you to write to a particular memory location where the register is.
+
+772
+01:24:24.460 --> 01:24:26.319
+Omar Mansour: And you're gonna be writing commands.
+
+773
+01:24:28.120 --> 01:24:35.819
+Omar Mansour: So this layer does not depend on any other layer, so you can code it and debug it without having to worry about
+
+774
+01:24:35.950 --> 01:24:41.249
+Omar Mansour: issues… In routines or services that you would have invoked in other layers.
+
+775
+01:24:41.410 --> 01:24:47.130
+Omar Mansour: So that's easy to design, and easy to debug, because it doesn't rely on anything else.
+
+776
+01:24:48.310 --> 01:24:55.079
+Omar Mansour: having designed, debugged, and fully tested Layer 1, then you move on and you develop Layer 2.
+
+777
+01:24:56.050 --> 01:25:03.919
+Omar Mansour: Now, Layer 2 relies on services on the layer directly underneath it, so Layer 2 cannot access the hardware.
+
+778
+01:25:04.120 --> 01:25:17.069
+Omar Mansour: Layer 2 only invokes services in Layer 1. Again, invoking services in Layer 1, meaning calling functions in Layer 1. Functions are subroutines, invoking subroutines inside of Layer 1.
+
+779
+01:25:18.550 --> 01:25:21.010
+Omar Mansour: Which have already been developed.
+
+780
+01:25:21.590 --> 01:25:24.170
+Omar Mansour: Design… debunked, and tested.
+
+781
+01:25:25.580 --> 01:25:27.420
+Omar Mansour: So now, Layer 2,
+
+782
+01:25:28.110 --> 01:25:36.600
+Omar Mansour: is developed, and now we're gonna then test it and debug it until it becomes ready, and then we move on and develop Layer 3 and then Layer 4.
+
+783
+01:25:37.670 --> 01:25:47.400
+Omar Mansour: all the way until layer N. So this approach is easy to design, Easy to debug.
+
+784
+01:25:47.990 --> 01:25:49.950
+Omar Mansour: Easy to implement, easy to rebuild.
+
+785
+01:25:51.490 --> 01:25:52.540
+Omar Mansour: goods.
+
+786
+01:25:53.280 --> 01:25:54.540
+Omar Mansour: Good features.
+
+787
+01:25:54.780 --> 01:25:56.169
+Omar Mansour: Lots of pros.
+
+788
+01:25:56.330 --> 01:26:01.229
+Omar Mansour: But in fact, there are also lots of cons. There are issues here. What are they?
+
+789
+01:26:01.630 --> 01:26:03.910
+Omar Mansour: Efficiency is a big problem.
+
+790
+01:26:08.320 --> 01:26:09.440
+Omar Mansour: Why?
+
+791
+01:26:11.170 --> 01:26:15.850
+Omar Mansour: Well… If one layer that if, you know, if layer N
+
+792
+01:26:16.390 --> 01:26:20.140
+Omar Mansour: wants a service from Layer 1, it cannot invoke it.
+
+793
+01:26:21.680 --> 01:26:25.650
+Omar Mansour: It has to invoke only the service of layer N-1,
+
+794
+01:26:26.100 --> 01:26:30.639
+Omar Mansour: and then the service will invoke a layer of M-2 all the way.
+
+795
+01:26:30.900 --> 01:26:41.099
+Omar Mansour: So you're gonna be having to do nested function calls, you're gonna call a function layer n-1 that's gonna call a function layer n-2 all the way until you can invoke the function that is in layer 1.
+
+796
+01:26:41.880 --> 01:26:44.369
+Omar Mansour: These are nested function calls.
+
+797
+01:26:45.590 --> 01:26:48.830
+Omar Mansour: Why is a nested function call inefficient?
+
+798
+01:26:54.170 --> 01:26:56.000
+Omar Mansour: Why would that be inefficient?
+
+799
+01:27:00.200 --> 01:27:06.020
+Omar Mansour: Why is a function call inefficient? Not inefficient, I'll take it back. A function call takes time.
+
+800
+01:27:06.870 --> 01:27:19.050
+Omar Mansour: Why does a function call take time? Yes? Oh, I was gonna ask that first question, I was gonna say it's gonna… it could take too long to not be there, or… Right, so… so you're right, but why does it take time for every function call?
+
+801
+01:27:20.590 --> 01:27:25.470
+Omar Mansour: Why is it not in zero time? What time does… what does the function… why is it not just a call?
+
+802
+01:27:27.920 --> 01:27:29.980
+Omar Mansour: I'm gonna go back, actually.
+
+803
+01:27:34.540 --> 01:27:38.950
+Omar Mansour: So, an example… That's a very important example that we did.
+
+804
+01:27:40.430 --> 01:27:41.810
+Omar Mansour: On our first lecture.
+
+805
+01:28:03.560 --> 01:28:08.509
+Omar Mansour: And we said, We'll remember this example from our first lecture.
+
+806
+01:28:11.310 --> 01:28:16.350
+Omar Mansour: Okay, I'm glad. Let's say half the class remembers, the other one is pretending they didn't hear the question.
+
+807
+01:28:17.460 --> 01:28:19.340
+Omar Mansour: And they're looking somewhere else.
+
+808
+01:28:19.720 --> 01:28:20.870
+Omar Mansour: Okay.
+
+809
+01:28:21.270 --> 01:28:22.320
+Omar Mansour: Alright.
+
+810
+01:28:22.580 --> 01:28:25.470
+Omar Mansour: This example is very important.
+
+811
+01:28:26.470 --> 01:28:34.830
+Omar Mansour: We're gonna reuse it again, and again, and again, and again throughout this course. It's a gift that never stops giving.
+
+812
+01:28:35.550 --> 01:28:38.140
+Omar Mansour: That's what it is. Why?
+
+813
+01:28:38.560 --> 01:28:42.949
+Omar Mansour: Well, we're gonna see why when we use it a second time, then a third time, but for now.
+
+814
+01:28:43.140 --> 01:28:50.499
+Omar Mansour: Let's review this example. This is a higher level statement, could be in C and C++. In fact, I should even add, it could even be in Java.
+
+815
+01:28:52.600 --> 01:28:56.609
+Omar Mansour: This is a higher level code, higher level statement. Now.
+
+816
+01:28:56.890 --> 01:28:59.609
+Omar Mansour: This translates into 4 machine instructions.
+
+817
+01:29:02.040 --> 01:29:08.689
+Omar Mansour: How's that? Well, first one here is not a machine instruction, this is an assembly pseudo instruction.
+
+818
+01:29:08.920 --> 01:29:12.500
+Omar Mansour: And then you have 4 assembly instructions, and what is the…
+
+819
+01:29:12.660 --> 01:29:21.489
+Omar Mansour: Very peculiar feature, or the very important feature, about assembly instructions? They match one-for-one with machine instructions, if you recall.
+
+820
+01:29:21.850 --> 01:29:30.220
+Omar Mansour: Every assembly instruction translates one for one to a machine instruction. So now I have four assembly instructions.
+
+821
+01:29:30.710 --> 01:29:38.509
+Omar Mansour: Meaning, I have four machine instructions. So for every higher level statement, I have multiple machine instructions. In this case, there are four.
+
+822
+01:29:40.030 --> 01:29:42.779
+Omar Mansour: The first machine instruction moves a value.
+
+823
+01:29:43.580 --> 01:29:47.660
+Omar Mansour: F2300X into a CPU register R1.
+
+824
+01:29:47.900 --> 01:29:50.580
+Omar Mansour: How many CPU registers can I have in my CPU?
+
+825
+01:29:52.060 --> 01:29:54.320
+Omar Mansour: It varies from what to what.
+
+826
+01:29:55.700 --> 01:29:58.810
+Omar Mansour: Gonna have 5,000 registers on my CPU?
+
+827
+01:30:03.060 --> 01:30:05.649
+Omar Mansour: And I have 5,000 predators on my CPU,
+
+828
+01:30:06.420 --> 01:30:09.059
+Omar Mansour: The answer is no, that's a hell lot.
+
+829
+01:30:09.610 --> 01:30:16.380
+Omar Mansour: Then you're gonna have… you're gonna have… you're not gonna have anything else on the CPU if that's the case. That eats up a lot of space. No, it's not gonna be the case.
+
+830
+01:30:17.590 --> 01:30:23.830
+Omar Mansour: Typically, I have somewhere from 32 typically to, like, 128 CPUs.
+
+831
+01:30:24.170 --> 01:30:33.559
+Omar Mansour: One of them is register 0, so I'm assuming they're having risk machines. A risk machine would have roughly 128 registers, like an arm.
+
+832
+01:30:33.700 --> 01:30:36.250
+Omar Mansour: you know, a 64-bit arm.
+
+833
+01:30:37.010 --> 01:30:40.300
+Omar Mansour: from R0 to R127, for example. So…
+
+834
+01:30:41.150 --> 01:30:48.450
+Omar Mansour: I'm moving a conescent hexadecimal value, F230, that is the address of the counter, into R2,
+
+835
+01:30:48.730 --> 01:30:54.589
+Omar Mansour: And then I'm going to do a load instruction. What is the load instruction? What does it do?
+
+836
+01:30:58.790 --> 01:31:00.550
+Omar Mansour: This source of value in the budget.
+
+837
+01:31:01.600 --> 01:31:06.050
+Omar Mansour: I wouldn't say it stores the value to the total register, From where?
+
+838
+01:31:09.270 --> 01:31:10.889
+Omar Mansour: Where does it get the value from?
+
+839
+01:31:12.150 --> 01:31:16.410
+Omar Mansour: Yes. Huh? We're in the memory?
+
+840
+01:31:20.120 --> 01:31:23.059
+Omar Mansour: From the counter variable. Why?
+
+841
+01:31:23.190 --> 01:31:25.340
+Omar Mansour: Because that is what I specified.
+
+842
+01:31:25.870 --> 01:31:34.440
+Omar Mansour: Oh, how did I specify the counter? I said here, it doesn't… it doesn't get it from R2, those square brackets means it gets us from the merrier location.
+
+843
+01:31:35.640 --> 01:31:38.279
+Omar Mansour: From the memory location, whose address
+
+844
+01:31:38.910 --> 01:31:43.680
+Omar Mansour: is specified in register 2. It's like dereferencing
+
+845
+01:31:43.860 --> 01:31:53.770
+Omar Mansour: That's exactly what it does. I'm dereferencing register to R2. R2 contains F230hex, that is the address of counter.
+
+846
+01:31:55.400 --> 01:31:58.630
+Omar Mansour: So, loading means I'm going to be using that address.
+
+847
+01:31:59.040 --> 01:32:02.179
+Omar Mansour: To bring the information from the memory specified
+
+848
+01:32:02.430 --> 01:32:04.310
+Omar Mansour: by the address in register 2.
+
+849
+01:32:04.920 --> 01:32:05.860
+Omar Mansour: Alright?
+
+850
+01:32:06.070 --> 01:32:09.370
+Omar Mansour: So R2 must contain the address of the variable.
+
+851
+01:32:09.550 --> 01:32:11.240
+Omar Mansour: That you wish to load from.
+
+852
+01:32:11.340 --> 01:32:15.419
+Omar Mansour: So now I'm loading, not the errors, I'm loading the value.
+
+853
+01:32:16.150 --> 01:32:20.460
+Omar Mansour: If the value is 5 prior to this, it's gonna be 6 after.
+
+854
+01:32:21.400 --> 01:32:26.130
+Omar Mansour: In machine instructions, that's what the CPU actually executes. It's not gonna execute this.
+
+855
+01:32:26.260 --> 01:32:29.819
+Omar Mansour: It's gonna execute a compiled version of this.
+
+856
+01:32:30.180 --> 01:32:32.790
+Omar Mansour: A compiled version of this high-level statement.
+
+857
+01:32:33.020 --> 01:32:36.849
+Omar Mansour: So the first step is to move this value, 5,
+
+858
+01:32:37.460 --> 01:32:49.409
+Omar Mansour: from the memory into a CPU register R2, and this happens by specifying in this form, using a load instruction, specifying that the address isn't registered 2.
+
+859
+01:32:50.660 --> 01:32:57.120
+Omar Mansour: The next step in machine instructions, or in assembly, the match one for one, is to increment
+
+860
+01:32:58.190 --> 01:33:00.419
+Omar Mansour: The value inside register 1.
+
+861
+01:33:00.590 --> 01:33:03.799
+Omar Mansour: Because I loaded this value into register 1,
+
+862
+01:33:04.270 --> 01:33:07.890
+Omar Mansour: Now I increment, so now register 1 is holding a value of 6.
+
+863
+01:33:08.070 --> 01:33:11.880
+Omar Mansour: The final step is to take that value of 6 from register 1,
+
+864
+01:33:12.090 --> 01:33:26.789
+Omar Mansour: And put it using a store instruction, store it back, store it back into the main memory, not just anywhere in the main memory, not randomly someplace in the main memory, but rather in the variable of interest. That is my counter variable.
+
+865
+01:33:27.870 --> 01:33:36.089
+Omar Mansour: How? By specifying also that I'm going to be getting the address of the memory location from R2, using the square brackets like this.
+
+866
+01:33:37.120 --> 01:33:38.120
+Omar Mansour: Alright?
+
+867
+01:33:40.930 --> 01:33:42.090
+Omar Mansour: Very good.
+
+868
+01:33:42.960 --> 01:33:44.799
+Omar Mansour: Why did I go through all of this?
+
+869
+01:33:45.880 --> 01:33:48.379
+Omar Mansour: Well, to remind you of something we talked about.
+
+870
+01:33:50.910 --> 01:33:55.249
+Omar Mansour: If this is inside a function, what's it doing? It's using CPU registers.
+
+871
+01:33:55.870 --> 01:33:56.850
+Omar Mansour: Right?
+
+872
+01:33:57.720 --> 01:33:59.739
+Omar Mansour: We are using CPU revs.
+
+873
+01:34:00.730 --> 01:34:03.840
+Omar Mansour: Every function uses CPU registers.
+
+874
+01:34:05.510 --> 01:34:13.699
+Omar Mansour: To do any type of useful computation, be it incrementing the counter, decrementing the counter, using an if statement.
+
+875
+01:34:14.610 --> 01:34:19.880
+Omar Mansour: addition, whatever statements that you have, you're using CPU registers all the time.
+
+876
+01:34:20.270 --> 01:34:21.799
+Omar Mansour: Now, the question is…
+
+877
+01:34:23.190 --> 01:34:28.530
+Omar Mansour: Or the question is, have you ever… who has ever made a function call before in his code?
+
+878
+01:34:28.740 --> 01:34:30.760
+Omar Mansour: Who has ever used a function caller code?
+
+879
+01:34:31.460 --> 01:34:35.130
+Omar Mansour: Everybody should raise their hands. You all did function calls.
+
+880
+01:34:36.150 --> 01:34:42.309
+Omar Mansour: The function is called, so you go into a subroutine, and at the end, you return back.
+
+881
+01:34:43.420 --> 01:34:47.220
+Omar Mansour: If this is a subroutine, what's it gonna do to the CPU reticence?
+
+882
+01:34:51.890 --> 01:34:53.679
+Omar Mansour: It's gonna be using them, right?
+
+883
+01:34:55.540 --> 01:35:01.389
+Omar Mansour: So what happens to the caller? So the caller had a bunch of CPU registers with a bunch of values.
+
+884
+01:35:01.630 --> 01:35:03.020
+Omar Mansour: It called…
+
+885
+01:35:08.220 --> 01:35:16.960
+Omar Mansour: this subroutine, that may destroy the values that were… that existed in R1 and R2.
+
+886
+01:35:17.950 --> 01:35:22.889
+Omar Mansour: Meaning, every subroutine May destroy the values
+
+887
+01:35:23.170 --> 01:35:25.369
+Omar Mansour: Because it has to use the CPU registers.
+
+888
+01:35:25.830 --> 01:35:27.529
+Omar Mansour: So how do we avoid that?
+
+889
+01:35:34.420 --> 01:35:41.449
+Omar Mansour: Yes? Before editing the… values registered that you save into memory? You save it, exactly.
+
+890
+01:35:41.770 --> 01:35:52.769
+Omar Mansour: We're gonna save it. You're gonna save the values of the registers, so we don't destroy those values for the caller. We are a subroutine. The subroutine has to save the values at the beginning.
+
+891
+01:35:53.800 --> 01:36:00.240
+Omar Mansour: And before the subroutine returns, it has to restore the values before it returns, okay?
+
+892
+01:36:02.980 --> 01:36:05.150
+Omar Mansour: Where does it save those values?
+
+893
+01:36:05.270 --> 01:36:14.330
+Omar Mansour: In the stack, it saves it in the memory, a part of the memory that's called a stack. The stack is in your main memory.
+
+894
+01:36:15.030 --> 01:36:20.390
+Omar Mansour: Sometimes it's called the cold stack. The stack is the cold stack, they both mean the same thing.
+
+895
+01:36:21.530 --> 01:36:28.420
+Omar Mansour: So the call stack, or the stack, is where a subroutine has to save all the registers of the caller.
+
+896
+01:36:28.740 --> 01:36:45.210
+Omar Mansour: And it does its computations using the CPU registers, and before it returns back to the caller, it has to pop all the CPU registers back from the stack into the CPU, and then the caller can then resume
+
+897
+01:36:45.670 --> 01:36:49.390
+Omar Mansour: When the subroutine returns, Like nothing ever happened.
+
+898
+01:36:49.640 --> 01:36:50.810
+Omar Mansour: Make sense?
+
+899
+01:36:53.880 --> 01:36:57.019
+Omar Mansour: All of that takes time. The saving…
+
+900
+01:36:57.310 --> 01:37:00.990
+Omar Mansour: And then the restoration of the CPU registers takes time.
+
+901
+01:37:01.620 --> 01:37:07.730
+Omar Mansour: Because it takes time, If I keep doing it in a nested manner.
+
+902
+01:37:07.950 --> 01:37:15.379
+Omar Mansour: Malfunction, calling another function, calling another function, then the time accumulates and becomes inefficient in terms of performance.
+
+903
+01:37:19.330 --> 01:37:21.430
+Omar Mansour: Who has ever done recursion before?
+
+904
+01:37:23.540 --> 01:37:25.319
+Omar Mansour: Most of you, that's nice.
+
+905
+01:37:25.420 --> 01:37:31.120
+Omar Mansour: That's nice. Who's ever had a problem putting or using the stop condition?
+
+906
+01:37:32.010 --> 01:37:34.760
+Omar Mansour: If you haven't had it, then you haven't done enough recursion.
+
+907
+01:37:35.270 --> 01:37:39.030
+Omar Mansour: That's a mistake that anyone should have… I had it, I've had it.
+
+908
+01:37:40.030 --> 01:37:43.779
+Omar Mansour: Who has had a problem with the stop condition in recursion?
+
+909
+01:37:44.530 --> 01:37:48.450
+Omar Mansour: I'm trying to inspire you to raise your hands. Okay, thank you.
+
+910
+01:37:49.200 --> 01:37:50.540
+Omar Mansour: What did you encounter?
+
+911
+01:37:51.560 --> 01:37:52.750
+Omar Mansour: Would that happen?
+
+912
+01:37:54.400 --> 01:37:56.020
+Omar Mansour: What error do you have?
+
+913
+01:37:57.740 --> 01:37:59.640
+Omar Mansour: So… Huh?
+
+914
+01:38:00.190 --> 01:38:02.219
+Omar Mansour: Arrow was stopping the cushion.
+
+915
+01:38:02.700 --> 01:38:04.500
+Omar Mansour: Or would they… with the West?
+
+916
+01:38:05.400 --> 01:38:09.259
+Omar Mansour: You don't remember. Okay, what about… do you remember?
+
+917
+01:38:10.040 --> 01:38:14.430
+Omar Mansour: Overflow. Overflow of what?
+
+918
+01:38:15.270 --> 01:38:19.150
+Omar Mansour: I'm sorry? Not of a variable.
+
+919
+01:38:19.360 --> 01:38:21.210
+Omar Mansour: Yes, they run on the membrane?
+
+920
+01:38:21.490 --> 01:38:23.410
+Omar Mansour: Run out of memory, okay?
+
+921
+01:38:24.420 --> 01:38:26.880
+Omar Mansour: You're saying it's tax usage, so now you're covered.
+
+922
+01:38:27.460 --> 01:38:31.450
+Omar Mansour: You're right, you're both… you're both right. It's not a variable overflow.
+
+923
+01:38:32.070 --> 01:38:36.870
+Omar Mansour: to formulate their answer, you get a stack overflow. I'm going to combine their both answers.
+
+924
+01:38:37.230 --> 01:38:45.180
+Omar Mansour: It's not just a… it's a memory. I mean, the stack is a part of the memory, but it's a stack overflow. Why would you get a stack overflow if you have infinite recursion?
+
+925
+01:38:47.350 --> 01:38:55.669
+Omar Mansour: Huh? Because every function call involves pushing registers into a stack.
+
+926
+01:38:55.840 --> 01:38:58.180
+Omar Mansour: Even if there are no parameters in the function.
+
+927
+01:38:58.590 --> 01:39:03.549
+Omar Mansour: So, a nested call, meaning… what's a nested call? A call inside a call.
+
+928
+01:39:05.110 --> 01:39:10.720
+Omar Mansour: Bubble-nested calls, we got a call inside a call inside a call. Recursion is a call
+
+929
+01:39:10.860 --> 01:39:13.200
+Omar Mansour: Inside a cold meeting before you return.
+
+930
+01:39:13.660 --> 01:39:32.370
+Omar Mansour: another call that is inside another call before you return. That's a nested call. You're pushing registered into the stack, pushing, pushing, pushing, the stack keeps growing, growing, growing, growing, until the system cannot support that sign anymore, and it says, hey, you're messing up, there's a stack overflow.
+
+931
+01:39:33.020 --> 01:39:35.109
+Omar Mansour: So this implies two things.
+
+932
+01:39:35.480 --> 01:39:38.600
+Omar Mansour: Too many function… too many nested function calls.
+
+933
+01:39:38.750 --> 01:39:43.820
+Omar Mansour: occupy a lot of stack. The stack keeps growing and growing and growing.
+
+934
+01:39:44.550 --> 01:39:51.370
+Omar Mansour: And then you're spending more and more and more and more time. Every time you're pushing registers, it takes time.
+
+935
+01:39:52.250 --> 01:39:53.849
+Omar Mansour: And the stack grows.
+
+936
+01:39:56.560 --> 01:40:00.780
+Omar Mansour: Okay, let's go back to the business we're talking about. So now I'm gonna have to…
+
+937
+01:40:03.110 --> 01:40:05.239
+Omar Mansour: Go back to the discussion of
+
+938
+01:40:05.790 --> 01:40:12.919
+Omar Mansour: our microkernel, and I'm sorry I had to go through all of this, But we had to.
+
+939
+01:40:13.390 --> 01:40:15.329
+Omar Mansour: It's an important concept.
+
+940
+01:40:18.110 --> 01:40:23.030
+Omar Mansour: So now, going back to the microkernel, Business.
+
+941
+01:40:23.920 --> 01:40:27.470
+Omar Mansour: So this tells us that a big disadvantage
+
+942
+01:40:28.150 --> 01:40:37.210
+Omar Mansour: Of having a large number of nested calls is the inefficiency in memory usage
+
+943
+01:40:38.420 --> 01:40:42.019
+Omar Mansour: Every function call pushes registers into the stack.
+
+944
+01:40:43.710 --> 01:40:51.160
+Omar Mansour: Every function call takes time to push those registers into the stack, and occupies memory to push those registers into the stack.
+
+945
+01:40:53.480 --> 01:41:05.019
+Omar Mansour: Having to propagate through 15 layers is inefficient in time, you know, meaning speed, speed inefficient, space inefficient, okay?
+
+946
+01:41:05.910 --> 01:41:21.510
+Omar Mansour: That's a disadvantage. That's not the only disadvantage. There's another second killer disadvantage, really. It made this, it's actually still a valid approach in many, many… to solve many problems, and I'm going to talk to you about some of them.
+
+947
+01:41:21.940 --> 01:41:29.609
+Omar Mansour: But it made it enable Incapable of using some, or actually,
+
+948
+01:41:30.140 --> 01:41:40.020
+Omar Mansour: Made it not so useful in architecting the overall design of the kernel, but some components of the kernel can take advantage of the layered architecture.
+
+949
+01:41:41.090 --> 01:41:48.659
+Omar Mansour: So that second problem is the fact that, in many cases, you cannot actually design layers, you cannot realize
+
+950
+01:41:49.110 --> 01:41:51.690
+Omar Mansour: A layered approach between two components.
+
+951
+01:41:52.770 --> 01:41:55.390
+Omar Mansour: What is the requirement of the layered approach?
+
+952
+01:41:55.630 --> 01:41:58.450
+Omar Mansour: that I talked about 5 minutes ago, or 10 minutes ago?
+
+953
+01:41:59.160 --> 01:42:08.670
+Omar Mansour: That every layer can only invoke the services of the layer underneath it, directly underneath. Sometimes this is not feasible. Why is that? Well, I can give you an example.
+
+954
+01:42:10.170 --> 01:42:12.580
+Omar Mansour: If I have two kernel components.
+
+955
+01:42:13.470 --> 01:42:18.390
+Omar Mansour: I'm going to give you an example of two kernel components that cannot be layered.
+
+956
+01:42:19.940 --> 01:42:27.160
+Omar Mansour: Two kernel components that we talked about before are the memory manager, And the disk manager.
+
+957
+01:42:27.730 --> 01:42:29.480
+Omar Mansour: We'll go back and remind you.
+
+958
+01:42:30.170 --> 01:42:32.479
+Omar Mansour: Did we not talk about them? Yes, we did.
+
+959
+01:42:33.580 --> 01:42:37.930
+Omar Mansour: We talked about them very, very, very, very briefly. I can have
+
+960
+01:42:38.430 --> 01:42:41.850
+Omar Mansour: A disk manager, as well as a memory manager.
+
+961
+01:42:43.000 --> 01:42:48.550
+Omar Mansour: So what do they do? Well, the memory manager allocates memory. Every time you load a brand new process.
+
+962
+01:42:48.660 --> 01:42:50.879
+Omar Mansour: You allocate memory for that process.
+
+963
+01:42:52.550 --> 01:42:55.410
+Omar Mansour: So the memory manager wants to allocate memory.
+
+964
+01:42:56.080 --> 01:43:00.540
+Omar Mansour: But in many cases, it also wants to clear some memory.
+
+965
+01:43:01.260 --> 01:43:05.849
+Omar Mansour: So it might want to save the information in that memory into the secondary storage.
+
+966
+01:43:06.210 --> 01:43:11.640
+Omar Mansour: So, in many cases, the memory manager wants to save information into the secondary storage.
+
+967
+01:43:12.550 --> 01:43:15.780
+Omar Mansour: So it needs to invoke the service of the disk manager.
+
+968
+01:43:17.360 --> 01:43:20.779
+Omar Mansour: By the same argument, every time you try to open a file.
+
+969
+01:43:22.640 --> 01:43:27.420
+Omar Mansour: The disk manager is gonna instruct The actual disk controller.
+
+970
+01:43:27.810 --> 01:43:31.599
+Omar Mansour: To move information from secondary storage into the main memory.
+
+971
+01:43:32.050 --> 01:43:43.100
+Omar Mansour: So it has to allocate some memory first, so it can move the information from the secondary storage into that main memory. That is what the disk manager would do. So the disk manager would need to allocate memory for it to function.
+
+972
+01:43:43.520 --> 01:43:46.489
+Omar Mansour: So it needs to invoke the services of the memory manager.
+
+973
+01:43:46.860 --> 01:44:06.630
+Omar Mansour: But the memory manager also needs to invoke the services of the disk manager, so that is not a layered relationship. That's like a reciprocal relationship. They both invoke the services of each other, so you cannot realize these two components of the kernel cannot be realized as two different layers. You just cannot.
+
+974
+01:44:06.840 --> 01:44:07.900
+Omar Mansour: So…
+
+975
+01:44:08.260 --> 01:44:20.949
+Omar Mansour: This is the problem with this approach. Inefficiency and difficulty in realizing the layered levels. Any questions before we move on into a separate, but very important architecture?
+
+976
+01:44:23.980 --> 01:44:28.940
+Omar Mansour: the microkernel design, that's actually… A very intriguing design.
+
+977
+01:44:29.820 --> 01:44:30.810
+Omar Mansour: This…
+
+978
+01:44:30.990 --> 01:44:40.290
+Omar Mansour: So the layered approach exists in every software development, it's an approach that not exists, it's an approach that you can use with any software, not just a kernel software.
+
+979
+01:44:40.750 --> 01:44:51.349
+Omar Mansour: The monolithic is an approach you can use with any software, in which your entire software is one single unit. This is directly applicable if you're creating a very small utility, like a copy program.
+
+980
+01:44:52.390 --> 01:44:54.619
+Omar Mansour: Who has created a copy program before?
+
+981
+01:44:56.870 --> 01:44:59.960
+Omar Mansour: Rest assured, that is what Assignment 2 is all about.
+
+982
+01:45:00.270 --> 01:45:04.930
+Omar Mansour: In Assignment 2, you're going to be copying information, so not a problem, okay?
+
+983
+01:45:05.370 --> 01:45:06.969
+Omar Mansour: I'm not concerned about.
+
+984
+01:45:07.350 --> 01:45:10.019
+Omar Mansour: But you would notice that assignment number 2
+
+985
+01:45:10.140 --> 01:45:17.170
+Omar Mansour: It does not deserve that you divide your assignment into 5, or 3, or 2 different components.
+
+986
+01:45:17.310 --> 01:45:27.739
+Omar Mansour: Your whole assignment is so small, it should be a monolithic design, just one single unit, okay? So monolithic design is applicable to any software.
+
+987
+01:45:28.110 --> 01:45:37.400
+Omar Mansour: the layered approach is possibly useful. I mean, it's applicable to any type of software if it is useful. I mean, of course, there's always a difficulty realizing the layers.
+
+988
+01:45:37.950 --> 01:45:43.960
+Omar Mansour: But the microkernel, Is mostly particular
+
+989
+01:45:44.590 --> 01:45:48.279
+Omar Mansour: I mean, there's some similarity, you can do something similar.
+
+990
+01:45:49.730 --> 01:45:54.390
+Omar Mansour: You can do something similar, actually, in other software designs, but it's not exactly the same.
+
+991
+01:45:56.060 --> 01:46:06.069
+Omar Mansour: So this is mostly particular to, I mean, the value, the features that, you know, the improvements are particular to kernel design. What is it?
+
+992
+01:46:07.400 --> 01:46:11.819
+Omar Mansour: how do you do a microkernel? Well, you take all of the components of the kernel.
+
+993
+01:46:12.590 --> 01:46:15.420
+Omar Mansour: That you can remove from the kernel.
+
+994
+01:46:16.480 --> 01:46:18.270
+Omar Mansour: If you can do it, then you do it.
+
+995
+01:46:18.710 --> 01:46:29.059
+Omar Mansour: Any component that can be taken away from the kernel and placed as a separate user mode process, meaning a process that is running
+
+996
+01:46:29.220 --> 01:46:35.670
+Omar Mansour: In an unprivileged mode, Where is my pointer? Where's my mouse pointer?
+
+997
+01:46:36.030 --> 01:46:37.079
+Omar Mansour: Oh, here we go.
+
+998
+01:46:39.930 --> 01:46:41.330
+Omar Mansour: Let me try to move this…
+
+999
+01:46:51.140 --> 01:46:56.340
+Omar Mansour: So what do we have here? We have user mode, processes.
+
+1000
+01:46:56.540 --> 01:46:57.930
+Omar Mansour: And we have the curve.
+
+1001
+01:47:00.010 --> 01:47:06.500
+Omar Mansour: Every core kernel component that you can take out of the kernel, you take it out of the kernel. If you can't do it, then you do it.
+
+1002
+01:47:07.100 --> 01:47:09.829
+Omar Mansour: And where do I put that component? Well…
+
+1003
+01:47:09.940 --> 01:47:12.299
+Omar Mansour: I run it as a separate process.
+
+1004
+01:47:12.910 --> 01:47:20.390
+Omar Mansour: As a separate process that is in a user mode, which is… which is also a mode that we called unprivileged.
+
+1005
+01:47:22.630 --> 01:47:28.449
+Omar Mansour: Well, how does this work? Well, okay, that's actually, requires a lot of attention.
+
+1006
+01:47:31.840 --> 01:47:35.430
+Omar Mansour: We're gonna move, actually, the file manager, the file system.
+
+1007
+01:47:35.890 --> 01:47:38.119
+Omar Mansour: Not the file manager, sorry, the file system.
+
+1008
+01:47:39.240 --> 01:47:41.470
+Omar Mansour: And we can move device drivers.
+
+1009
+01:47:44.470 --> 01:47:48.050
+Omar Mansour: These are going to be moved into user mode processes.
+
+1010
+01:47:48.830 --> 01:47:57.749
+Omar Mansour: So typically, as opposed to the prior approach, in which these were inside the kernel, and every time you wanted to open a file, it would do a system call.
+
+1011
+01:47:58.840 --> 01:48:05.569
+Omar Mansour: And the system call would have to encode the particular enumeration for a file open.
+
+1012
+01:48:06.220 --> 01:48:12.090
+Omar Mansour: You would do another system call for a write, a read…
+
+1013
+01:48:12.340 --> 01:48:16.590
+Omar Mansour: As well as a close, and everyone has its own enumerated value.
+
+1014
+01:48:19.250 --> 01:48:29.960
+Omar Mansour: And we pass that with the trap instruction, the particular enumeration of a particular service in the file system, such as open, close, read and write, or reposition, okay?
+
+1015
+01:48:32.240 --> 01:48:34.639
+Omar Mansour: That was if it was inside.
+
+1016
+01:48:35.110 --> 01:48:39.599
+Omar Mansour: If it is a separate process, And I wish to invoke
+
+1017
+01:48:41.170 --> 01:48:44.700
+Omar Mansour: a service, or a subroutine in that process, how do I do it?
+
+1018
+01:48:45.040 --> 01:48:50.069
+Omar Mansour: Well… In microcurrently, we do it by message passing.
+
+1019
+01:48:51.660 --> 01:48:59.900
+Omar Mansour: Sending a message between two processes. So, sending a message, again, we have emphasized in the past, in numerous occasions.
+
+1020
+01:49:00.660 --> 01:49:07.159
+Omar Mansour: That every process Can only access… Its own memory space.
+
+1021
+01:49:07.640 --> 01:49:14.780
+Omar Mansour: Meaning, every process contains variables, every process contains subroutines, and every process contains a call stack.
+
+1022
+01:49:16.860 --> 01:49:23.060
+Omar Mansour: the application program cannot access subroutines in another process. Why not?
+
+1023
+01:49:23.580 --> 01:49:25.889
+Omar Mansour: Because it's in a different memory space.
+
+1024
+01:49:27.410 --> 01:49:29.279
+Omar Mansour: We've established that already.
+
+1025
+01:49:30.830 --> 01:49:41.250
+Omar Mansour: you can ask, how is that implemented? Well, Lecture 8. It's there. There's a restriction, and that restriction will be explained in Lecture 8. For now.
+
+1026
+01:49:41.530 --> 01:49:50.610
+Omar Mansour: You just need to understand that every process cannot infringe on the memory space of another process. It just cannot, even if it wants to. It cannot.
+
+1027
+01:49:51.050 --> 01:49:57.209
+Omar Mansour: If you do something crazy, With pointers, you got a segmentation fault. You're not gonna get past that.
+
+1028
+01:49:57.950 --> 01:49:59.149
+Omar Mansour: You just can't.
+
+1029
+01:49:59.570 --> 01:50:05.290
+Omar Mansour: So how do you then invoke an open subroutine in the file system if you cannot make a call?
+
+1030
+01:50:07.300 --> 01:50:11.849
+Omar Mansour: How can I invoke it? Well, you send a message to the file system.
+
+1031
+01:50:12.250 --> 01:50:13.849
+Omar Mansour: And in that message.
+
+1032
+01:50:14.230 --> 01:50:21.209
+Omar Mansour: You're gonna specify which service you wish to access, and you're gonna be passing the parameters in the same exact message.
+
+1033
+01:50:22.450 --> 01:50:29.739
+Omar Mansour: The formatting of the message is irrelevant. You're just gonna send the message, formatted the way you wish, for as long as they both understand.
+
+1034
+01:50:31.290 --> 01:50:33.520
+Omar Mansour: Okay? Make sense?
+
+1035
+01:50:35.690 --> 01:50:41.819
+Omar Mansour: So what is the advantage? Why would anyone do, like… well, before I move on, the device driver
+
+1036
+01:50:44.190 --> 01:50:48.319
+Omar Mansour: I want to remind you, Well, I actually want to ask you.
+
+1037
+01:50:48.550 --> 01:50:54.029
+Omar Mansour: Well, first of all, I want to remind you, and then I want to ask. So let me remind you, what is a device driver?
+
+1038
+01:50:55.730 --> 01:50:58.910
+Omar Mansour: We talked about that in Lecture 1. What is a device driver?
+
+1039
+01:51:02.630 --> 01:51:05.270
+Omar Mansour: It controls a device controller.
+
+1040
+01:51:06.290 --> 01:51:23.250
+Omar Mansour: The device controller is a piece of hardware. The device driver is a piece of software, but it's a unique software, it's a kernel or an operating system software. Could be… typically, it's in kernel mode, but in this particular design, it has to be in user mode.
+
+1041
+01:51:25.290 --> 01:51:30.419
+Omar Mansour: Because every device, for example, My keyboard is a device.
+
+1042
+01:51:31.420 --> 01:51:35.439
+Omar Mansour: It's connected to a device controller, in this case it's the USB controller.
+
+1043
+01:51:36.280 --> 01:51:40.310
+Omar Mansour: And the device controller is controlled by the device driver.
+
+1044
+01:51:41.790 --> 01:51:44.529
+Omar Mansour: So this begs a question.
+
+1045
+01:51:44.660 --> 01:51:47.530
+Omar Mansour: Which I already answered for you, like, half an hour ago.
+
+1046
+01:51:47.830 --> 01:51:51.730
+Omar Mansour: How does the device driver communicate with the device controller?
+
+1047
+01:51:52.070 --> 01:51:55.349
+Omar Mansour: I gave you that answer about half an hour ago. How does it do it?
+
+1048
+01:51:59.720 --> 01:52:01.690
+Omar Mansour: by writing commands to…
+
+1049
+01:52:07.110 --> 01:52:09.429
+Omar Mansour: Yes? Riding commence to what?
+
+1050
+01:52:15.210 --> 01:52:20.090
+Omar Mansour: Okay, let me give you another hint. By taking advantage of some C mechanism.
+
+1051
+01:52:20.810 --> 01:52:22.539
+Omar Mansour: I mean, it can't be any…
+
+1052
+01:52:22.760 --> 01:52:24.800
+Omar Mansour: I don't be any clearer than that.
+
+1053
+01:52:26.440 --> 01:52:31.890
+Omar Mansour: Which C mechanism did we take advantage to, to write commands into a device controller?
+
+1054
+01:52:34.850 --> 01:52:36.989
+Omar Mansour: I just told you this half an hour ago.
+
+1055
+01:52:39.290 --> 01:52:40.979
+Omar Mansour: Your memory is very short.
+
+1056
+01:52:41.280 --> 01:52:42.960
+Omar Mansour: So let me remind you.
+
+1057
+01:52:43.790 --> 01:52:58.349
+Omar Mansour: That C mechanism that we confused, and now we're covering this for, like, the fourth time, he said ampersand, I said no. He said UD reference, I said yes. That C mechanism that device drivers take advantage of.
+
+1058
+01:52:58.710 --> 01:53:00.560
+Omar Mansour: Is a dereferencing.
+
+1059
+01:53:01.810 --> 01:53:08.770
+Omar Mansour: We dereference the address of a particular device controller register.
+
+1060
+01:53:09.100 --> 01:53:12.280
+Omar Mansour: So we can write a command to device control.
+
+1061
+01:53:15.070 --> 01:53:22.779
+Omar Mansour: Okay. Now… In a typical scenario, In a typical design.
+
+1062
+01:53:22.960 --> 01:53:29.089
+Omar Mansour: All the registers of all the device controllers are not accessible to user mode programs.
+
+1063
+01:53:30.030 --> 01:53:33.430
+Omar Mansour: They're only accessible when you are in a privileged mode.
+
+1064
+01:53:34.460 --> 01:53:37.910
+Omar Mansour: However, the kernel can make an exception.
+
+1065
+01:53:38.020 --> 01:53:43.689
+Omar Mansour: It can make some parts of the memory, Particular to some device controllers.
+
+1066
+01:53:43.880 --> 01:53:51.080
+Omar Mansour: Some registers, particular to some device controllers, they can be made accessible in user mode To a device driver.
+
+1067
+01:53:52.030 --> 01:54:00.249
+Omar Mansour: And in this case, we're going to refer to this type of device driver as a user mode driver. That's actually a term
+
+1068
+01:54:00.480 --> 01:54:05.459
+Omar Mansour: that every kernel developer should know. It's called a user mode driver.
+
+1069
+01:54:07.320 --> 01:54:10.000
+Omar Mansour: This is actually a big advantage.
+
+1070
+01:54:10.340 --> 01:54:14.490
+Omar Mansour: Device drivers are difficult to code, And…
+
+1071
+01:54:15.610 --> 01:54:25.430
+Omar Mansour: Every time you're coding inside the kernel, you don't have access to a debugger, you cannot be putting breakpoints. This is actually a very important feature. Who has used a debugger before?
+
+1072
+01:54:27.650 --> 01:54:31.730
+Omar Mansour: Okay, that's, like, one-third of the test. Who has set up a breakpoint before?
+
+1073
+01:54:33.120 --> 01:54:36.780
+Omar Mansour: Still third of the class, or third of the class. Actually, maybe, like, half of the class.
+
+1074
+01:54:36.990 --> 01:54:41.259
+Omar Mansour: Okay, could you have… could your lives have been easier?
+
+1075
+01:54:41.650 --> 01:54:44.999
+Omar Mansour: or more difficult if I've taken away the debugger from you.
+
+1076
+01:54:46.300 --> 01:54:48.160
+Omar Mansour: More different.
+
+1077
+01:54:48.410 --> 01:54:55.160
+Omar Mansour: Okay, inside the kernel, you're going to be encountering this in assignment number 3. You don't have a debugger.
+
+1078
+01:54:56.040 --> 01:54:58.799
+Omar Mansour: So life is going to be much more difficult.
+
+1079
+01:54:58.910 --> 01:55:02.789
+Omar Mansour: Assignment number 3 is borderline trivial, yet…
+
+1080
+01:55:03.080 --> 01:55:15.289
+Omar Mansour: because you've never done this before, it may be nightmarish for many students, and it may be easy for others. Easy and insulting for others, nightmarish for many others. It depends. Has nothing to do with your skills.
+
+1081
+01:55:15.750 --> 01:55:17.840
+Omar Mansour: It just depends on, you know.
+
+1082
+01:55:18.420 --> 01:55:22.810
+Omar Mansour: Luck, and how you see things, and your previous experience.
+
+1083
+01:55:25.390 --> 01:55:26.380
+Omar Mansour: Okay.
+
+1084
+01:55:27.370 --> 01:55:38.380
+Omar Mansour: So some prior experience in certain aspects is going to help you or not. Not your general level of skill or general level of experience. Certain things are going to make your life easier or not.
+
+1085
+01:55:42.080 --> 01:55:45.980
+Omar Mansour: So, it is a big, huge advantage.
+
+1086
+01:55:47.260 --> 01:55:48.830
+Omar Mansour: To be able to…
+
+1087
+01:55:49.100 --> 01:56:03.789
+Omar Mansour: have a device driver implemented as a user mode, it's just like any other application. You can set up breakpoints. Of course, it's going to be taking full advantage of the dereferencing mechanisms to be able to communicate and talk to
+
+1088
+01:56:03.970 --> 01:56:09.829
+Omar Mansour: Or unwrite commands to some registers that are inside of device controllers.
+
+1089
+01:56:11.110 --> 01:56:21.199
+Omar Mansour: But now I can use the debugger, I can set up a breakpoint, I can single step, I can inspect variables, I can modify values to see if that would fix a problem.
+
+1090
+01:56:21.540 --> 01:56:24.109
+Omar Mansour: Having a debugger is a huge advantage.
+
+1091
+01:56:24.980 --> 01:56:30.880
+Omar Mansour: Another huge advantage So having the debugger makes it easier to develop.
+
+1092
+01:56:31.050 --> 01:56:38.720
+Omar Mansour: So that's a huge advantage. Easier to develop. What is another advantage? Well… Security.
+
+1093
+01:56:39.800 --> 01:56:44.300
+Omar Mansour: Not security, but rather protection. Protection from what? Well.
+
+1094
+01:56:44.500 --> 01:56:58.379
+Omar Mansour: a rogue device driver can bring down your entire system. What's a rogue device driver? Well, I don't know if you're aware, I don't know if you've encountered that before, you probably did, you must have. Who has ever installed a device driver in their system?
+
+1095
+01:56:59.360 --> 01:57:02.890
+Omar Mansour: almost… it should be everybody. Everybody should have encountered that.
+
+1096
+01:57:03.030 --> 01:57:07.710
+Omar Mansour: I mean, sometimes you just install a device driver because you have a device that your system didn't know about.
+
+1097
+01:57:08.110 --> 01:57:09.860
+Omar Mansour: So you want to have a device driver.
+
+1098
+01:57:09.980 --> 01:57:15.919
+Omar Mansour: So a device driver, typically, is an added component into your kernel.
+
+1099
+01:57:17.710 --> 01:57:23.590
+Omar Mansour: You brought it from an outside vendor, and you installed it, so you're putting a lot of trust
+
+1100
+01:57:24.480 --> 01:57:25.880
+Omar Mansour: And you know what?
+
+1101
+01:57:26.300 --> 01:57:29.790
+Omar Mansour: In many cases, you buy some devices, garbage devices.
+
+1102
+01:57:30.200 --> 01:57:41.840
+Omar Mansour: And the device drivers provided are not that, well-written, if you would. They're not rigorously tested, and that can bring down your entire system.
+
+1103
+01:57:43.170 --> 01:57:47.100
+Omar Mansour: And it does happen, you know, sometimes you find out, over time.
+
+1104
+01:57:47.770 --> 01:57:51.480
+Omar Mansour: especially on Windows, you find out that your system became more glitchy.
+
+1105
+01:57:51.960 --> 01:58:04.429
+Omar Mansour: And it just sometimes, it just has a mind of its own, decides to quit, sometimes on its own, like I've been encountering here. Other times, you know, it just decides to, take too long to finish, all kinds of things.
+
+1106
+01:58:07.510 --> 01:58:15.490
+Omar Mansour: So, protection against rogue additions to the system, most of the additions to the kernel are device drivers.
+
+1107
+01:58:16.100 --> 01:58:27.890
+Omar Mansour: protection against that by pushing them into user mode, where they are really constrained. They can only access their own memory space and a bunch of device registers that we gave them.
+
+1108
+01:58:29.060 --> 01:58:34.040
+Omar Mansour: they're really contained, so they cannot bring down the system. If they misbehave.
+
+1109
+01:58:34.440 --> 01:58:40.889
+Omar Mansour: they cause a segmentation fault, and they are killed and restarted again without bringing down the system. So protection…
+
+1110
+01:58:41.640 --> 01:58:46.129
+Omar Mansour: Is another big advantage of the microcure.
+
+1111
+01:58:48.710 --> 01:58:53.769
+Omar Mansour: But there is… a disadvantage. A huge disadvantage.
+
+1112
+01:58:54.370 --> 01:58:55.719
+Omar Mansour: Well, what is it?
+
+1113
+01:58:56.170 --> 01:59:00.090
+Omar Mansour: Well, the number of system calls. Again, system calls are not free.
+
+1114
+01:59:01.360 --> 01:59:09.839
+Omar Mansour: they involved… the same old… register Save and restore business.
+
+1115
+01:59:09.990 --> 01:59:13.280
+Omar Mansour: But that's not a lot, they're not nested, so that's one little thing.
+
+1116
+01:59:15.220 --> 01:59:20.660
+Omar Mansour: But if I have to do many system calls, then they accumulate. The time it takes for one system call accumulates.
+
+1117
+01:59:21.180 --> 01:59:28.059
+Omar Mansour: Now, how do you send a message from one application program to the file system? You send it by doing a system call.
+
+1118
+01:59:28.570 --> 01:59:38.140
+Omar Mansour: the memory space is isolated, so you're going to have to tell the query that I want to send the message to a particular user mode process, that is the file system.
+
+1119
+01:59:39.250 --> 01:59:42.229
+Omar Mansour: So you're gonna be sending a message requesting an open.
+
+1120
+01:59:42.510 --> 01:59:46.559
+Omar Mansour: And you're gonna have to provide the parameters. The message will include
+
+1121
+01:59:47.030 --> 01:59:53.670
+Omar Mansour: The… maybe the first byte would include the service selected, which is an open, encoded to some value.
+
+1122
+01:59:53.950 --> 01:59:56.439
+Omar Mansour: And then the parameters are going to follow.
+
+1123
+01:59:57.010 --> 02:00:01.129
+Omar Mansour: there is a message you send. And then the whole system may…
+
+1124
+02:00:01.250 --> 02:00:11.140
+Omar Mansour: invoke the services of the device driver multiple times to open the file, let's say at least once, so now it's going to also send a message to the device driver.
+
+1125
+02:00:11.720 --> 02:00:28.110
+Omar Mansour: Every time you do this, you need to get a return. Do you get any return when you open a file? Yes, you do. You get a file descriptor. You will encounter that in assignment number two. Every time you open a file, you get a file descriptor. Every time you read or write from a file, you get something back from that function.
+
+1126
+02:00:29.350 --> 02:00:30.620
+Omar Mansour: So now…
+
+1127
+02:00:31.780 --> 02:00:46.300
+Omar Mansour: another message will be sent in the other direction and received by the file system, and the file system, in response to the open, is going to be returning back the file descriptor, and it has to be received by the application program. So now we have done one send, a second send.
+
+1128
+02:00:48.310 --> 02:00:52.850
+Omar Mansour: One receive and a second receive. That is four system calls.
+
+1129
+02:00:53.230 --> 02:00:55.970
+Omar Mansour: One way, and the other four.
+
+1130
+02:00:56.250 --> 02:01:02.910
+Omar Mansour: going back and returning the return values. So now we have 8 system calls.
+
+1131
+02:01:04.120 --> 02:01:10.610
+Omar Mansour: Instead of a single system call. That's inefficient by a factor of 8.
+
+1132
+02:01:12.680 --> 02:01:22.700
+Omar Mansour: But that's not the big problem, believe it or not, because system calls, yes, they're costly, yes, they accumulate, they multiply by a factor of 8, but it's not really a big killer, to be honest.
+
+1133
+02:01:22.910 --> 02:01:25.060
+Omar Mansour: The bigger killer is the latency.
+
+1134
+02:01:26.090 --> 02:01:30.209
+Omar Mansour: As opposed to doing a system call for opening a file.
+
+1135
+02:01:33.160 --> 02:01:35.549
+Omar Mansour: There will be actually a lot of latency.
+
+1136
+02:01:38.120 --> 02:01:40.350
+Omar Mansour: Why would there be a lot of legacy?
+
+1137
+02:01:43.780 --> 02:01:46.839
+Omar Mansour: Pictorially, I have to do this pictorially, unfortunately.
+
+1138
+02:01:47.370 --> 02:01:53.379
+Omar Mansour: So, in fact, Let me try to, adjust the camera for everybody else.
+
+1139
+02:02:24.550 --> 02:02:25.470
+Omar Mansour: Okay.
+
+1140
+02:02:28.650 --> 02:02:36.619
+Omar Mansour: What did we say about the time sharing? The CPUs have to be timeshared, and the example we gave is that we have, in one second.
+
+1141
+02:02:37.790 --> 02:02:41.180
+Omar Mansour: We are sharing… a CPU,
+
+1142
+02:02:48.230 --> 02:02:50.659
+Omar Mansour: Amongst many, many different processes.
+
+1143
+02:02:50.950 --> 02:02:54.919
+Omar Mansour: In the example I gave, I said maybe I have 50 processes, okay?
+
+1144
+02:02:55.720 --> 02:02:56.970
+Omar Mansour: One of them…
+
+1145
+02:03:00.440 --> 02:03:01.980
+Omar Mansour: One of them, let's say.
+
+1146
+02:03:09.860 --> 02:03:11.960
+Omar Mansour: One of these 50 processes
+
+1147
+02:03:13.150 --> 02:03:24.760
+Omar Mansour: is an application program, another one is the file system, a third one is the device driver. Now, their time sharing means everyone, let's say 50 processes, everyone running 20 milliseconds.
+
+1148
+02:03:25.210 --> 02:03:28.460
+Omar Mansour: So the 50 processes get a chance to run every second.
+
+1149
+02:03:28.610 --> 02:03:41.400
+Omar Mansour: Once every sec. 20 milliseconds of every sec. So let's say the second time slot is the… application program.
+
+1150
+02:03:46.800 --> 02:03:48.520
+Omar Mansour: It sends a message.
+
+1151
+02:03:50.550 --> 02:03:55.050
+Omar Mansour: to the kernel via a system call. Now, when does that message get to the
+
+1152
+02:03:55.410 --> 02:03:58.279
+Omar Mansour: file system. Well, it depends.
+
+1153
+02:03:58.670 --> 02:04:03.649
+Omar Mansour: which slot… Is the… which time slot would the file system be running on?
+
+1154
+02:04:04.030 --> 02:04:07.110
+Omar Mansour: If it is, for example, slot number 25,
+
+1155
+02:04:10.760 --> 02:04:19.499
+Omar Mansour: it will only get a chance of doing a system call for reading the message after 25 time slots. Each time slot is 20 milliseconds.
+
+1156
+02:04:19.650 --> 02:04:22.740
+Omar Mansour: So how many milliseconds do we have of latency so far?
+
+1157
+02:04:25.230 --> 02:04:27.209
+Omar Mansour: It's a very simple computation.
+
+1158
+02:04:28.310 --> 02:04:31.160
+Omar Mansour: 20 milliseconds for each time slot.
+
+1159
+02:04:33.420 --> 02:04:35.300
+Omar Mansour: By 25 time slots.
+
+1160
+02:04:38.510 --> 02:04:39.990
+Omar Mansour: Then what is the latency?
+
+1161
+02:04:42.280 --> 02:04:46.859
+Omar Mansour: Huh? 500. 500 what? Mill a second. So it's half a second.
+
+1162
+02:04:47.690 --> 02:04:50.160
+Omar Mansour: Okay, and then the file system…
+
+1163
+02:04:52.740 --> 02:05:00.099
+Omar Mansour: That's it received it. Let's say immediately it sent a message to the device driver, and let's say the device driver is at slot 50.
+
+1164
+02:05:04.460 --> 02:05:06.500
+Omar Mansour: So one way, I've taken one sec.
+
+1165
+02:05:09.060 --> 02:05:14.849
+Omar Mansour: Giving the return all the way… propagating the return all the way from the device driver all the way…
+
+1166
+02:05:15.710 --> 02:05:21.459
+Omar Mansour: to the application is another second. Now we take… we've taken a hit of 2 seconds of latency.
+
+1167
+02:05:22.480 --> 02:05:26.519
+Omar Mansour: 2 seconds of latency, my friends, that's a lot of latency.
+
+1168
+02:05:27.070 --> 02:05:28.889
+Omar Mansour: That is not a good behavior.
+
+1169
+02:05:30.870 --> 02:05:34.390
+Omar Mansour: Legionency is a big problem in microkernel design.
+
+1170
+02:05:34.810 --> 02:05:36.010
+Omar Mansour: Do you all agree?
+
+1171
+02:05:36.890 --> 02:05:51.860
+Omar Mansour: Now, gladly, for all of us, actually, this is actually the reason why this approach died for a good number of years, until a clever company from Canada called QNX came up with a clever solution.
+
+1172
+02:05:52.520 --> 02:05:55.869
+Omar Mansour: They did something that they called tightly coupled.
+
+1173
+02:05:56.990 --> 02:06:00.740
+Omar Mansour: inter-process communications, this is the… this is the…
+
+1174
+02:06:01.110 --> 02:06:04.709
+Omar Mansour: component of the kernel that handles messages.
+
+1175
+02:06:04.860 --> 02:06:11.830
+Omar Mansour: Between processes allows one process to send a message, so it's a system call to send a message.
+
+1176
+02:06:14.140 --> 02:06:19.400
+Omar Mansour: They did tight coupling between the IPC component and the scheduler.
+
+1177
+02:06:20.670 --> 02:06:28.100
+Omar Mansour: In which they said, okay, If there is a message, from one…
+
+1178
+02:06:28.930 --> 02:06:33.020
+Omar Mansour: process to another process, and that other process is a kernel.
+
+1179
+02:06:33.970 --> 02:06:36.410
+Omar Mansour: You know, an operating system process.
+
+1180
+02:06:37.860 --> 02:06:44.370
+Omar Mansour: Then you tightly couple that to the scheduler, and the scheduler pushes its slot from 25 into 3.
+
+1181
+02:06:45.290 --> 02:06:48.159
+Omar Mansour: Pushes its lots much earlier.
+
+1182
+02:06:48.320 --> 02:06:51.440
+Omar Mansour: Immediately starts running the file system.
+
+1183
+02:06:52.490 --> 02:06:59.769
+Omar Mansour: But the same argument, if it finds that the device driver, which it knows, flagged as an operating system process.
+
+1184
+02:07:00.180 --> 02:07:06.340
+Omar Mansour: Then, whenever there's an IPC message to it, its time slot is also moved earlier.
+
+1185
+02:07:07.150 --> 02:07:17.060
+Omar Mansour: So this reduces the latency quite significantly for doing those types of function calls using message passing. That is the approach taken by QNX,
+
+1186
+02:07:18.020 --> 02:07:19.640
+Omar Mansour: a brilliant approach.
+
+1187
+02:07:20.070 --> 02:07:26.969
+Omar Mansour: And without it, this would have been a huge performance overhead,
+
+1188
+02:07:27.690 --> 02:07:44.719
+Omar Mansour: that persists in microcurtains. In fact, I encourage each and every one of you, by the way, there was an experimental, actually a research program, a research operating system that uses this approach. There's QNX, which is not for research, it's actually a commercial product.
+
+1189
+02:07:45.530 --> 02:07:49.260
+Omar Mansour: That solved this problem, and there was…
+
+1190
+02:07:50.640 --> 02:08:01.819
+Omar Mansour: a teaching product, a teaching operating system called Minix, developed by Andrew Tannenball, he's a professor at some university in the Netherlands.
+
+1191
+02:08:02.050 --> 02:08:07.909
+Omar Mansour: Who has ever used the Tannenbone book in computer networks? Who has ever taken a course in computer networks?
+
+1192
+02:08:08.660 --> 02:08:12.440
+Omar Mansour: Nobody? Well, 10 Bob has a computer network book as well.
+
+1193
+02:08:12.680 --> 02:08:17.790
+Omar Mansour: So, he developed Minix, and… Linus…
+
+1194
+02:08:18.130 --> 02:08:20.360
+Omar Mansour: Torvalds was one of his students.
+
+1195
+02:08:20.570 --> 02:08:23.369
+Omar Mansour: This is the guy who developed Linux, as you all know.
+
+1196
+02:08:23.620 --> 02:08:33.370
+Omar Mansour: And they had a big, lengthy, strong argument about the microkernel architecture. I encourage each and every one of you to read it on your spare time.
+
+1197
+02:08:33.560 --> 02:08:40.110
+Omar Mansour: Do not take time away from assignments or reading important stuff. On your spare time, if you're bored on the subway.
+
+1198
+02:08:41.020 --> 02:08:44.859
+Omar Mansour: or the train going back, please read this.
+
+1199
+02:08:45.380 --> 02:08:49.270
+Omar Mansour: Give me 2 more minutes, or a few more minutes to finish the final thing.
+
+1200
+02:08:49.630 --> 02:08:55.080
+Omar Mansour: The final design approach… Is using subsystems.
+
+1201
+02:08:58.290 --> 02:09:07.010
+Omar Mansour: and loadable modules. In this approach, we divide the kernel into components, Not layered components.
+
+1202
+02:09:07.300 --> 02:09:18.320
+Omar Mansour: not a microcernel design. Instead, our operating system now is divided into multiple components. Every component allows…
+
+1203
+02:09:18.750 --> 02:09:25.280
+Omar Mansour: a set of subroutines to be called, and we refer to that as an interface. Who has ever used Java before?
+
+1204
+02:09:27.330 --> 02:09:30.799
+Omar Mansour: Most of the class, that is fantastic, I'm actually surprised.
+
+1205
+02:09:31.150 --> 02:09:36.640
+Omar Mansour: One time, I find that people have started everything. Okay, who has used an interface in Java before?
+
+1206
+02:09:38.310 --> 02:09:39.849
+Omar Mansour: It should be most of you.
+
+1207
+02:09:40.170 --> 02:09:42.680
+Omar Mansour: Who has used an interface in Java?
+
+1208
+02:09:43.420 --> 02:09:48.170
+Omar Mansour: Okay, what is the interface used for? Why do you have an interface?
+
+1209
+02:09:49.300 --> 02:09:52.160
+Omar Mansour: Because you want to import… okay, what's inside the interface?
+
+1210
+02:09:53.120 --> 02:09:58.020
+Omar Mansour: Huh Thanks, abstract method.
+
+1211
+02:09:58.290 --> 02:10:00.240
+Omar Mansour: A bunch of abstract methods.
+
+1212
+02:10:00.480 --> 02:10:07.490
+Omar Mansour: A bunch of methods. That is the important part. A bunch of abstract methods that the class has to implement.
+
+1213
+02:10:07.690 --> 02:10:19.549
+Omar Mansour: That's why it's called an interface. Why is it called an interface? Because other classes expect it to be implemented, and they expect to be able to use… expect to be able to use those interface methods, right?
+
+1214
+02:10:19.930 --> 02:10:26.630
+Omar Mansour: That is exactly what components here do. Every component has an interface, meaning methods
+
+1215
+02:10:26.790 --> 02:10:30.060
+Omar Mansour: That is expecting to implement… expected to implement.
+
+1216
+02:10:30.600 --> 02:10:31.640
+Omar Mansour: Okay?
+
+1217
+02:10:32.160 --> 02:10:33.670
+Omar Mansour: an interface.
+
+1218
+02:10:34.360 --> 02:10:43.170
+Omar Mansour: It's actually something you would have studied in software engineering, if you take a course in software engineering. Every component has an interface, which is a bunch of methods
+
+1219
+02:10:43.890 --> 02:10:50.129
+Omar Mansour: That the component is expected to implement, so that other components can invoke.
+
+1220
+02:10:50.550 --> 02:10:56.049
+Omar Mansour: Invoking methods, meaning Invoking the services of that component.
+
+1221
+02:10:56.800 --> 02:11:16.330
+Omar Mansour: So every component can invoke the services, meaning the methods or the interface of any other component. So that's not a layered approach. Any component can invoke the methods or the interface of another component. So that's not layered… not a layered approach, but it's really dividing the system into components, as you can see here.
+
+1222
+02:11:16.620 --> 02:11:18.000
+Omar Mansour: Not only that.
+
+1223
+02:11:18.460 --> 02:11:36.169
+Omar Mansour: But modern systems also allow loadable modules, meaning every one of those components, we're not going to refer to them as components, they're going to be called subsystems. So a component in a normal software is called a component. In here, we call it a subsystem. In the kernel.
+
+1224
+02:11:36.410 --> 02:11:40.030
+Omar Mansour: We don't refer to it as a component, we call it a subsystem.
+
+1225
+02:11:40.210 --> 02:11:52.090
+Omar Mansour: But you know that's what it means. So a subsystem here can also have modules inside it that are loadable, meaning while the kernel is running, you can actually load a module.
+
+1226
+02:11:53.170 --> 02:11:57.900
+Omar Mansour: How do you load a module? In Linux, use sudo, ints mod.
+
+1227
+02:11:58.220 --> 02:12:03.099
+Omar Mansour: and then your module's name. And that's what we're going to be doing in assignment number 3.
+
+1228
+02:12:03.760 --> 02:12:17.400
+Omar Mansour: So every modern operating system now actually implements features of a microkernel, and every modern operating system is divided into subsystems, that's a fact. Every modern operating system is divided into subsystems.
+
+1229
+02:12:18.720 --> 02:12:22.780
+Omar Mansour: And it has… some parts of it are layered.
+
+1230
+02:12:23.270 --> 02:12:25.719
+Omar Mansour: In fact, Linux has 3 layers.
+
+1231
+02:12:26.200 --> 02:12:30.340
+Omar Mansour: Linux has the system call interface layer.
+
+1232
+02:12:30.490 --> 02:12:36.050
+Omar Mansour: And then it has the rest of the kernel, it also has the hardware access layer, so Linux has 3 layers.
+
+1233
+02:12:36.970 --> 02:12:41.630
+Omar Mansour: Indeed, Windows also has 3… the same exact three layers.
+
+1234
+02:12:42.080 --> 02:12:48.910
+Omar Mansour: And then they have components, And then, they also… all of them also have low-level modules.
+
+1235
+02:12:49.100 --> 02:12:57.889
+Omar Mansour: These are the, for example, device drivers are loadable modules that can be loaded as the kernel is running. That's what you're going to be doing in Assignment 3.
+
+1236
+02:12:58.170 --> 02:12:59.950
+Omar Mansour: Windows also has…
+
+1237
+02:13:00.370 --> 02:13:12.109
+Omar Mansour: some microkernel, implementation, to be more specific, the Windows subsystem for Linux is implemented using a microkernel inspiration.
+
+1238
+02:13:12.810 --> 02:13:14.040
+Omar Mansour: How was that?
+
+1239
+02:13:14.520 --> 02:13:20.869
+Omar Mansour: Imagine that I have a component here that's called WSL, Windows Subsystem for Linux.
+
+1240
+02:13:21.300 --> 02:13:24.969
+Omar Mansour: And then, every application now uses an API
+
+1241
+02:13:25.220 --> 02:13:30.020
+Omar Mansour: library that implements the POSIX interface.
+
+1242
+02:13:30.810 --> 02:13:33.659
+Omar Mansour: Except that instead of doing a system call.
+
+1243
+02:13:34.280 --> 02:13:43.079
+Omar Mansour: for the Unix interface, it sends a message to the Windows subsystem for Linux. So Windows subsystem for Linux is run as a separate process.
+
+1244
+02:13:43.330 --> 02:13:48.169
+Omar Mansour: Capable of receiving messages, and the applications
+
+1245
+02:13:48.380 --> 02:13:50.409
+Omar Mansour: That are supposed to be running.
+
+1246
+02:13:50.540 --> 02:13:54.279
+Omar Mansour: like Unix applications, you can take the Unix applications.
+
+1247
+02:13:55.300 --> 02:13:58.490
+Omar Mansour: use them with an API library.
+
+1248
+02:13:58.610 --> 02:14:16.900
+Omar Mansour: specifically built for Windows, and that API library, every time you try to do an open, every time you do a close read or write, instead of doing a system call, as it would have done in a Unix system, it instead sends a message to WSL.
+
+1249
+02:14:17.450 --> 02:14:22.369
+Omar Mansour: And WSL, instead, would then do the corresponding
+
+1250
+02:14:22.560 --> 02:14:31.430
+Omar Mansour: Windows system calls. That is how WSL works. So Windows actually has some micro-kernel features, so every modern system really has
+
+1251
+02:14:31.660 --> 02:14:35.569
+Omar Mansour: all of the above. Every modern system is a hybrid system.
+
+1252
+02:14:36.100 --> 02:14:41.289
+Omar Mansour: Employing all of the architectural features that we have talked about.
+
+1253
+02:14:41.840 --> 02:14:54.579
+Omar Mansour: Finally, I want to talk about something that you would need for assignment number 3. Typically, you would have to visualize everything like this. Your system, your Linux, is actually formed of some memory.
+
+1254
+02:14:54.770 --> 02:15:13.890
+Omar Mansour: that is 3 gigabytes, the lower 3GB is used by user mode processes, whereas the top 1GB from C000 all the way to FSFF, that is actually used by the kernel. This gigabyte, this is actually a 32-bit, this is a 32-bit Linux.
+
+1255
+02:15:14.360 --> 02:15:25.909
+Omar Mansour: This is not going to be the case for 64-bit Linux, it's a lot more complex, but for demonstrations, I can use 32-bit Linux. It's easier, smaller, and more easy to handle.
+
+1256
+02:15:26.340 --> 02:15:37.540
+Omar Mansour: The top gigabyte is the kernel memory, and it's not accessible by user mode applications. Not only that, the locations of device registers
+
+1257
+02:15:37.680 --> 02:15:41.590
+Omar Mansour: Are not accessible in user mode, unless
+
+1258
+02:15:41.890 --> 02:15:46.809
+Omar Mansour: Specifically given, as we've mentioned earlier, when you have a user mode driver.
+
+1259
+02:15:50.430 --> 02:15:55.270
+Omar Mansour: Okay, the last thing…
+
+1260
+02:15:57.460 --> 02:16:05.090
+Omar Mansour: is how do you convert your source code into an executable? Typically, you have a bunch of source code files.
+
+1261
+02:16:05.590 --> 02:16:14.290
+Omar Mansour: Such as file 1.c, file2.c, You type them using some editor, you compile them into object files, And then…
+
+1262
+02:16:14.430 --> 02:16:20.129
+Omar Mansour: You take a bunch of object files and you add up a library, everybody may need a library.
+
+1263
+02:16:20.130 --> 02:16:35.730
+Omar Mansour: and you concatenate all of them together to form the executable. The default name, when you use GCC, is going to be a.out. Hopefully, that's an ugly name, so hopefully all of you would have modified it. Use the "-o option to change the output file name.
+
+1264
+02:16:35.750 --> 02:16:39.730
+Omar Mansour: from A.out, use a dash O, Lab1.
+
+1265
+02:16:39.930 --> 02:16:45.359
+Omar Mansour: dash O, Lab2. Hopefully, you don't use this ugly name for an executable.
+
+1266
+02:16:45.570 --> 02:16:48.999
+Omar Mansour: Now, very important to hear, why is…
+
+1267
+02:16:50.350 --> 02:17:01.029
+Omar Mansour: why are… why do modern… modern compiled languages, such as C, C++, or Java, why do they use a two-step approach, in which they first compile all the source files.
+
+1268
+02:17:01.030 --> 02:17:18.540
+Omar Mansour: Each one is compiled individually to form an object file. That's the first step, compilation. The second step is linking, meaning putting together all of the object files to form the executable. Why is it a two-step process? Why is that needed? Well, the reason why is because, unlike your assignments.
+
+1269
+02:17:18.549 --> 02:17:20.959
+Omar Mansour: Which are formed of one source file.
+
+1270
+02:17:21.190 --> 02:17:25.899
+Omar Mansour: A typical… not atypical, but many production-type software.
+
+1271
+02:17:26.090 --> 02:17:32.029
+Omar Mansour: Are made of hundreds, And in many cases, thousands of source files.
+
+1272
+02:17:32.610 --> 02:17:35.309
+Omar Mansour: Now, when you want to add a new feature.
+
+1273
+02:17:35.410 --> 02:17:40.090
+Omar Mansour: You want to try it out, and test it, and modify things in one of the source files.
+
+1274
+02:17:40.480 --> 02:17:50.520
+Omar Mansour: If you have a single step process, and you have a couple of thousand source files, and you try to compile them, it might take you a couple of hours. In fact, if I compiled the Linux kernel.
+
+1275
+02:17:50.920 --> 02:17:53.340
+Omar Mansour: It takes roughly 45 minutes.
+
+1276
+02:17:55.190 --> 02:18:05.739
+Omar Mansour: So that's not a good thing. I don't want to be modifying one single line of code, and I want to try it out, and come back after 45 minutes just to try to change one little line of code to try to fix something.
+
+1277
+02:18:05.840 --> 02:18:07.569
+Omar Mansour: Not a good way.
+
+1278
+02:18:08.010 --> 02:18:10.120
+Omar Mansour: Things cannot progress that way.
+
+1279
+02:18:10.219 --> 02:18:29.779
+Omar Mansour: So that's why people said, okay, given that the compilation of a couple of thousand files takes 45 minutes, the linking takes a couple of minutes, then maybe if we compile each file individually into an object file, then if I only modify one of the source files, then only the object file is modified.
+
+1280
+02:18:30.990 --> 02:18:47.659
+Omar Mansour: And that takes 2 minutes, and then I can link, meaning putting them all together in another 2 minutes, then it might have taken me 4 minutes at the most, usually a lot less, usually really, like, 20 seconds, or maybe 40 seconds in smaller programs, and bigger one, it might take me, you know, 2 minutes.
+
+1281
+02:18:47.980 --> 02:18:51.750
+Omar Mansour: In that case, then I can modify one line of code.
+
+1282
+02:18:52.330 --> 02:18:58.419
+Omar Mansour: Build that only single object file. The other object files are pre-built.
+
+1283
+02:18:58.680 --> 02:19:07.300
+Omar Mansour: They have taken 45 minutes to build all of them the first time, but after that, they're already pre-built and nice and ready. This takes a few seconds.
+
+1284
+02:19:07.580 --> 02:19:24.609
+Omar Mansour: and maybe another minute, and voila, I can do little changes and build my executable very quickly, as opposed to doing one little change and waiting 45 minutes. So that's why we have a two-step approach to first compiling into an object file, and then link.
+
+1285
+02:19:24.809 --> 02:19:34.429
+Omar Mansour: So… This is exactly the approach we're going to be taking for the third assignment, which is Lab 3.
+
+1286
+02:19:35.170 --> 02:19:38.860
+Omar Mansour: Except that we're only going to be doing the compilation.
+
+1287
+02:19:39.150 --> 02:19:51.440
+Omar Mansour: So in order to build a kernel module, all you have to do is to build the object file. You don't build an executable, you just build that object file, meaning a single lap3.c file.
+
+1288
+02:19:51.960 --> 02:19:55.210
+Omar Mansour: You have to compile only, do not link.
+
+1289
+02:19:55.490 --> 02:19:59.979
+Omar Mansour: Compile only means you produce an object file, just like this one.
+
+1290
+02:20:02.690 --> 02:20:16.989
+Omar Mansour: But now, we're not going to be calling this a .0 for an object file, it's going to be a kernel object. So we're going to give it the extension .ko. And when you use GCC, it's going to be GCC-C. Dash C implies compile only.
+
+1291
+02:20:18.080 --> 02:20:22.820
+Omar Mansour: And after you've had the object file, then you're gonna go to the shell.
+
+1292
+02:20:23.240 --> 02:20:31.960
+Omar Mansour: into a running kernel, and you're gonna insert, using the ints mod command. You need to be a super user to do that.
+
+1293
+02:20:32.070 --> 02:20:43.740
+Omar Mansour: You're gonna encounter that, you need to figure out how to be a super user. It's gonna ask you for the password, you're just gonna enter the password. You just say sudo, S-U-D-O, sudo meaning super user do.
+
+1294
+02:20:43.880 --> 02:20:56.129
+Omar Mansour: and then in SMOD, and then left 3.ko, and then it inserts into a running kernel, and then, voila, it immediately starts running. You can have some resources in those links.
+
+1295
+02:20:56.370 --> 02:21:10.599
+Omar Mansour: And I'm going to instruct you to further resources in assignment number 3, but I just want to remind you that this is a command you have to use after you build the object file, use sudo intsmodule RKO. Any questions?
+
+1296
+02:21:13.820 --> 02:21:19.469
+Omar Mansour: Okay, thank you so much, and I'll see you next week, where we're going to be having a quiz.
+
+1297
+02:21:20.000 --> 02:21:22.050
+Omar Mansour: As the first thing we do next year.
+
+1298
+02:21:22.300 --> 02:21:25.650
+Omar Mansour: So be prepared for a quiz, please. Thank you so much.
+

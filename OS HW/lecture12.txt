@@ -1,0 +1,5682 @@
+WEBVTT
+
+1
+00:01:06.270 --> 00:01:15.280
+Omar Mansour: Okay, today we're going to continue our discussion, and actually conclude our discussion of memory management.
+
+2
+00:01:16.720 --> 00:01:21.679
+Omar Mansour: So, last week, We talked about demand paging.
+
+3
+00:01:21.900 --> 00:01:28.790
+Omar Mansour: And in-demand paging, what it means is, if I have a process with a number of pages, in this particular example.
+
+4
+00:01:28.980 --> 00:01:32.060
+Omar Mansour: A trivial example, if I have a process with 8 pages.
+
+5
+00:01:32.830 --> 00:01:42.300
+Omar Mansour: If I use the concept of demand paging, this means not every page of the process is going to be loaded in a frame main memory. Instead.
+
+6
+00:01:42.500 --> 00:01:50.319
+Omar Mansour: only a subset of the pages will be loaded in the main memory. In this particular example, out of the 8 pages of the process.
+
+7
+00:01:51.180 --> 00:02:04.740
+Omar Mansour: Only 3 are going to be loaded in the main memory at frames 4, because the main memory, if you remember from last week, the main memory is divided into frames, such that the side of the frame is the same as the size of the page.
+
+8
+00:02:04.910 --> 00:02:12.719
+Omar Mansour: So in this case, we're loading in frames 4, that is page 0. In frame number 6, that is page number 2.
+
+9
+00:02:13.670 --> 00:02:20.509
+Omar Mansour: Input number 9, that is page number 5. If you recall, the page table
+
+10
+00:02:21.390 --> 00:02:32.960
+Omar Mansour: as I mentioned earlier, is an array, because as I mentioned earlier in this course, there's a 99.9% chance that when I say a table, it means an array. An array has an index.
+
+11
+00:02:33.090 --> 00:02:34.590
+Omar Mansour: And it has a value.
+
+12
+00:02:35.840 --> 00:02:39.339
+Omar Mansour: The index is the page number, the value is the frame.
+
+13
+00:02:39.690 --> 00:02:42.650
+Omar Mansour: In the main memory, where the page resides.
+
+14
+00:02:42.860 --> 00:02:49.590
+Omar Mansour: And then we talked about a present bid. The present bid tells me whether the frame field is valid or not.
+
+15
+00:02:49.660 --> 00:02:59.120
+Omar Mansour: Because the present bit tells me whether the page is memory resident or not. So only 3 pages of the 8 pages of the process, only 3 of them
+
+16
+00:02:59.120 --> 00:03:18.829
+Omar Mansour: pages 0, 2, and 4 have the valid bit… sorry, have the present bit with a value of 1, indicative that only these 3 pages are loaded into the main memory, which also is indicative that the frame field is valid only for these 3 pages. Any questions about that? This is what we discussed last week. Any questions?
+
+17
+00:03:20.270 --> 00:03:21.530
+Omar Mansour: Very good.
+
+18
+00:03:22.520 --> 00:03:37.169
+Omar Mansour: So where are the rest of the pages? Recall, every page may be inside any of the segments of the process. The process has multiple memory segments. A process has the text segment, which contains machine instructions, as well as constants.
+
+19
+00:03:37.260 --> 00:03:43.779
+Omar Mansour: A process also has a data segment for global variables. A process also has a static segment and a heap segment.
+
+20
+00:03:44.580 --> 00:03:54.670
+Omar Mansour: Many of those segments have variables. Variables do change over the lifetime of the process. When a process is running, it is modifying local as well as global variables.
+
+21
+00:03:55.600 --> 00:04:00.199
+Omar Mansour: So, if any of the pages belong to the segments that are modifiable.
+
+22
+00:04:00.800 --> 00:04:08.940
+Omar Mansour: And that page is not in the main memory, it has to be in the backing store with all the modifications recorded.
+
+23
+00:04:10.000 --> 00:04:15.940
+Omar Mansour: in that copy of the page in the backing store. So every page, is either…
+
+24
+00:04:17.250 --> 00:04:21.470
+Omar Mansour: In the main memory and the backing store, or the backing store only.
+
+25
+00:04:23.280 --> 00:04:24.559
+Omar Mansour: Any questions?
+
+26
+00:04:26.480 --> 00:04:28.490
+Omar Mansour: Okay, very good. So…
+
+27
+00:04:29.410 --> 00:04:40.330
+Omar Mansour: The other thing we need to remember all the time is that a page fault is not an erroneous behavior, as we mentioned last week. A page fault is a natural behavior in paging systems.
+
+28
+00:04:40.960 --> 00:04:48.810
+Omar Mansour: It is not an error, doesn't mean the process is misbehaving. In fact, it's the other way around. If you're not getting page faults.
+
+29
+00:04:48.980 --> 00:04:51.450
+Omar Mansour: That means there's something that is wrong in your system.
+
+30
+00:04:51.770 --> 00:04:59.510
+Omar Mansour: You are to be getting page folds if we are using demand paging. It is a natural, integral part of demand paging.
+
+31
+00:05:00.400 --> 00:05:20.049
+Omar Mansour: Why does a page fault happen? Well, because in many cases, if I only have a subset of the pages in the main memory, and your process is trying to access a page that is not in the main memory, whose present bit is zero, then that's a page fault. The page fault is a signal, an interrupt signal raised
+
+32
+00:05:20.480 --> 00:05:27.059
+Omar Mansour: from the memory management unit hardware, raised from the hardware, that is, into the CPU, interrupting
+
+33
+00:05:27.250 --> 00:05:35.759
+Omar Mansour: the process that was attempting to access a page that is not there, a page that is not in the main memory. And when that happens.
+
+34
+00:05:36.480 --> 00:05:50.570
+Omar Mansour: then the kernel gets invoked, because every time you have an interrupt, it means the CPU stops executing the current running process. Instead, is going to start executing an interrupt service routine, and we have learned
+
+35
+00:05:51.210 --> 00:05:55.200
+Omar Mansour: Millions of times that interrupt service routines are inside the kernel.
+
+36
+00:05:56.690 --> 00:06:00.130
+Omar Mansour: So immediately, the operating system kernel is invoked.
+
+37
+00:06:00.730 --> 00:06:13.410
+Omar Mansour: whenever we have a page fault, whenever we try to access a page whose present bit is zero, indicative that the page is not memory resident. Now, I would like to caution you, I would like to remind you all.
+
+38
+00:06:13.930 --> 00:06:21.919
+Omar Mansour: of one very, very important aspect. The page table, if you remember, just to make sure we're covering and reviewing all the angles.
+
+39
+00:06:22.190 --> 00:06:26.309
+Omar Mansour: The page table is located inside the kernel. It is…
+
+40
+00:06:26.790 --> 00:06:40.369
+Omar Mansour: created dynamically for every process. Every time you create a brand new process, every time you double-click, every time you type dot slash lab 6 or lab 7, or whatever process you have, whatever program you've created.
+
+41
+00:06:40.890 --> 00:06:44.110
+Omar Mansour: Every time you create a brand new process.
+
+42
+00:06:44.640 --> 00:06:49.079
+Omar Mansour: A kernel creates a process control block object for that process, a PCB.
+
+43
+00:06:49.360 --> 00:06:52.380
+Omar Mansour: The name in Linux is called task underscore struct.
+
+44
+00:06:52.590 --> 00:07:05.649
+Omar Mansour: Not only that, it also creates, yes, an open file table, that's one table, but it also creates a page table for the process. Every time you create a new process, the kernel creates a PCV object and a page table.
+
+45
+00:07:06.120 --> 00:07:11.310
+Omar Mansour: So the page table is dynamically created, it is inside the kernel. However.
+
+46
+00:07:12.040 --> 00:07:15.490
+Omar Mansour: Not only that, but it's also used by the hardware.
+
+47
+00:07:16.230 --> 00:07:26.900
+Omar Mansour: So it is created by the kernel dynamically. It is a table inside the kernel, but it has to be used by the hardware. Why does the hardware need to use the page table?
+
+48
+00:07:29.160 --> 00:07:33.820
+Omar Mansour: Who knows? Why does… well, we discussed this last week. Why does the hardware need to use the page table?
+
+49
+00:07:36.080 --> 00:07:43.080
+Omar Mansour: So that I can… Connect to the frame, or figure out where the… There we go.
+
+50
+00:07:43.600 --> 00:07:45.850
+Omar Mansour: You're almost there, continue, carry on.
+
+51
+00:07:46.940 --> 00:07:52.059
+Omar Mansour: But one of you can continue for here as well. Why does the hardware need to access the page table?
+
+52
+00:07:53.080 --> 00:07:55.129
+Omar Mansour: Line of fixed address.
+
+53
+00:07:55.250 --> 00:07:57.799
+Omar Mansour: Huh? By the physics address.
+
+54
+00:07:58.440 --> 00:08:05.770
+Omar Mansour: To what, sorry? A fixed address. Fixed address? He's saying the physical address. The physical address, you're right.
+
+55
+00:08:12.330 --> 00:08:18.079
+Omar Mansour: address. That is the completion of the address, okay? So how do we convert
+
+56
+00:08:18.210 --> 00:08:23.769
+Omar Mansour: a virtual address to a physical address? Well, we extract the page number from the virtual address.
+
+57
+00:08:24.850 --> 00:08:37.529
+Omar Mansour: We being the hardware at this point. The hardware extracts the page number, then it accesses the page table that the kernel has just created for that process to convert a page number into a frame number.
+
+58
+00:08:38.120 --> 00:08:46.599
+Omar Mansour: convert a page number into a frame number, and then it produces the physical address based on that. The offset remains the same.
+
+59
+00:08:47.310 --> 00:09:05.340
+Omar Mansour: So every virtual address contains an offset and a page number. The offset field remains the same. The page number is replaced with the frame number, and this produces the physical address. So the hardware has to be able to access your page table. Keep that in mind. How does the hardware know where the page table is?
+
+60
+00:09:06.370 --> 00:09:08.999
+Omar Mansour: You just created a page table dynamically.
+
+61
+00:09:09.210 --> 00:09:20.779
+Omar Mansour: In your kernel, by the kernel, how does the hardware know where it is? It uses black magic to know where the page table is? No, it doesn't. There's no such a thing. How does it know where the page table is?
+
+62
+00:09:21.910 --> 00:09:22.820
+Omar Mansour: Huh?
+
+63
+00:09:24.520 --> 00:09:36.519
+Omar Mansour: How does the hardware know the location of the page table? The kernel created the page table dynamically. It's an array, dynamic array. How does the hardware know what it is? There's a pointer. There's a pointer. Where is that pointer?
+
+64
+00:09:38.130 --> 00:09:39.030
+Omar Mansour: Huh?
+
+65
+00:09:40.110 --> 00:09:41.399
+Omar Mansour: What's it called?
+
+66
+00:09:41.610 --> 00:09:44.869
+Omar Mansour: Register? The page table, page register.
+
+67
+00:09:45.150 --> 00:09:46.310
+Omar Mansour: Where is it?
+
+68
+00:09:46.510 --> 00:09:49.609
+Omar Mansour: in the PCB. No, it's not in the PCB.
+
+69
+00:09:50.280 --> 00:09:52.969
+Omar Mansour: The hardware has to know where the table is.
+
+70
+00:09:55.910 --> 00:09:57.870
+Omar Mansour: When did you call that register?
+
+71
+00:09:58.090 --> 00:09:59.990
+Omar Mansour: Where do registers exist?
+
+72
+00:10:02.320 --> 00:10:13.640
+Omar Mansour: CPU? Inside the CPU. Okay. So there is… it's actually inside the memory management unit, which is typically outside the CPU. It's inside the hardware. That register is inside the hardware.
+
+73
+00:10:13.740 --> 00:10:23.909
+Omar Mansour: When you create a page table, you have to program that register with the location of the page table, so this also means every time you do process switching, when you switch to another process.
+
+74
+00:10:24.960 --> 00:10:38.169
+Omar Mansour: the register inside the hardware has to point to the new page table for the new process that you switched into, because we're always timesharing the CPU amongst different processes. Every time you context switch from one process to another.
+
+75
+00:10:38.260 --> 00:10:49.160
+Omar Mansour: You're switching from one page table to another, you must be aware at this point, every process has its own page table. You must tell the hardware the location of the page table of the new process.
+
+76
+00:10:49.350 --> 00:10:50.660
+Omar Mansour: Any questions?
+
+77
+00:10:51.880 --> 00:11:01.779
+Omar Mansour: Okay, so now, when an interrupt happens, because a page is not in the main memory, because the present bit in the page table, which the hardware can access.
+
+78
+00:11:01.920 --> 00:11:10.670
+Omar Mansour: The hardware sees that the present bit is zero. The hardware issues an exception. An exception means an interrupt, also means a trap.
+
+79
+00:11:10.780 --> 00:11:14.749
+Omar Mansour: In this course, all three terms mean the same exact identical thing.
+
+80
+00:11:15.570 --> 00:11:27.459
+Omar Mansour: So now we have an exception, now we're running the kernel. The kernel's gonna say, okay, I'm gonna find out, first of all, whether that page is legal or illegal. What would make a page illegal?
+
+81
+00:11:28.680 --> 00:11:30.650
+Omar Mansour: Why would a page be illegal?
+
+82
+00:11:31.140 --> 00:11:32.740
+Omar Mansour: Well, let's take an example.
+
+83
+00:11:33.690 --> 00:11:37.070
+Omar Mansour: If I have a process with only 8 pages.
+
+84
+00:11:37.710 --> 00:11:42.180
+Omar Mansour: And you created a virtual address, We're the field.
+
+85
+00:11:42.560 --> 00:11:45.739
+Omar Mansour: The page field indicated page 17.
+
+86
+00:11:46.170 --> 00:11:50.749
+Omar Mansour: And you know, The pages for the process can only be from 0 to 7,
+
+87
+00:11:50.910 --> 00:11:54.069
+Omar Mansour: So really, if you exceed the size of the page table.
+
+88
+00:11:54.420 --> 00:11:59.070
+Omar Mansour: That means the page is illegal. How would you do that? Well, a bad pointer.
+
+89
+00:12:00.130 --> 00:12:02.270
+Omar Mansour: A pointer with a bad value.
+
+90
+00:12:02.740 --> 00:12:07.599
+Omar Mansour: Maybe you're accessing an array inside your program, and you use an index.
+
+91
+00:12:08.580 --> 00:12:12.149
+Omar Mansour: That has never been initialized, and it has a value of $4 billion.
+
+92
+00:12:12.440 --> 00:12:17.659
+Omar Mansour: So you're really going way outside of the bounds of your array, way outside of the bounds of your program.
+
+93
+00:12:18.900 --> 00:12:28.499
+Omar Mansour: Anything like that is going to cause you to try to access a page that is outside of your process, a page that is above 7,
+
+94
+00:12:29.190 --> 00:12:33.060
+Omar Mansour: And that's gonna cause a problem. So how does the hardware know the size of the page table?
+
+95
+00:12:33.840 --> 00:12:35.190
+Omar Mansour: The hardware knows
+
+96
+00:12:35.580 --> 00:12:45.989
+Omar Mansour: or the hardware has a pointer to the start of your page table that you created in the kernel, the hardware knows the size of the page table. How does the hardware know the size of the page table? Well, as we indicated last week.
+
+97
+00:12:46.170 --> 00:12:59.090
+Omar Mansour: to the page table length register, another register. So the hardware absolutely has to be programmed with the start address, meaning a pointer, to the page table, and the number of entries in the page table.
+
+98
+00:13:00.420 --> 00:13:06.890
+Omar Mansour: If it detects that you're trying to access a page, Whose index is outside
+
+99
+00:13:07.130 --> 00:13:17.460
+Omar Mansour: the page table length register, then it knows that's an illegal page. Not only that, but also indicates that there's something that's called a valid bit. So let me give you an example. If I have a process.
+
+100
+00:13:21.400 --> 00:13:28.450
+Omar Mansour: With text, segments, data segment, Heap.
+
+101
+00:13:30.010 --> 00:13:31.490
+Omar Mansour: I'm gonna stack.
+
+102
+00:13:40.730 --> 00:13:48.729
+Omar Mansour: And still sticking to the previous example, assuming only 8 pages here. Actually, let's assume I have a page table.
+
+103
+00:13:51.160 --> 00:13:54.309
+Omar Mansour: That has 16 pages. Pages 0,
+
+104
+00:13:58.760 --> 00:13:59.919
+Omar Mansour: I won.
+
+105
+00:14:02.030 --> 00:14:05.689
+Omar Mansour: Pages 2 and 3 for the data segment.
+
+106
+00:14:06.330 --> 00:14:10.109
+Omar Mansour: Pages 3 and 4 for the heap.
+
+107
+00:14:11.110 --> 00:14:15.240
+Omar Mansour: And then Pedras… 14 and 15.
+
+108
+00:14:15.790 --> 00:14:24.120
+Omar Mansour: For the stamp, assuming I have a process like this. And then we've also talked about the fact that the page table not only has a present bit.
+
+109
+00:14:24.360 --> 00:14:26.830
+Omar Mansour: But it also has a valid bit.
+
+110
+00:14:39.520 --> 00:14:44.210
+Omar Mansour: Every page that is not being used must have a valid bit of zero.
+
+111
+00:14:45.490 --> 00:14:48.920
+Omar Mansour: As we mentioned, last week.
+
+112
+00:14:50.140 --> 00:14:54.589
+Omar Mansour: Every page, that is… A part of the process.
+
+113
+00:14:55.080 --> 00:15:00.160
+Omar Mansour: must have a valid bit of 1. Why do we do that? So we can create a whole.
+
+114
+00:15:01.310 --> 00:15:06.040
+Omar Mansour: An area of the adverse pace of the process that is not being used.
+
+115
+00:15:11.960 --> 00:15:18.119
+Omar Mansour: Why is that? The future expansion. Maybe the process is going to be requesting more heap.
+
+116
+00:15:19.570 --> 00:15:27.299
+Omar Mansour: It may request from the kernel allocation of more heat memory. Maybe the process is going to request more staff.
+
+117
+00:15:27.300 --> 00:15:40.099
+Omar Mansour: Maybe the process is going to start creating a brand new segment that is shared with other processes. We have created shared memory before using the MMAP system call. The MMAP is going to create
+
+118
+00:15:40.250 --> 00:15:44.819
+Omar Mansour: Some area in this hall that is used for shared memory.
+
+119
+00:15:46.380 --> 00:15:48.850
+Omar Mansour: So, you need to use the valid bits.
+
+120
+00:15:50.310 --> 00:15:55.810
+Omar Mansour: And anytime, Anytime.
+
+121
+00:15:59.500 --> 00:16:04.199
+Omar Mansour: Anytime where the valid bid is zero, that means the page is illegal.
+
+122
+00:16:04.690 --> 00:16:07.330
+Omar Mansour: It is in the address space, but it's not being used.
+
+123
+00:16:07.890 --> 00:16:15.049
+Omar Mansour: So, a combination of two things. The page table length register, as well as the valid bit, has to be checked by the hardware.
+
+124
+00:16:16.130 --> 00:16:25.089
+Omar Mansour: to deter… or actually has to have to be checked, indeed, at this point, because we are inside an interrupt inside the kernel. We have to check and see if the page is legal.
+
+125
+00:16:26.540 --> 00:16:38.890
+Omar Mansour: Meaning, if the valid bin for the page, whether it was 1 or a 0, and if the page number does not exceed the size of the page table. If both of these are correct, then the page is legal.
+
+126
+00:16:39.400 --> 00:16:43.009
+Omar Mansour: What happens if the page is illegal? What happens then?
+
+127
+00:16:45.400 --> 00:16:46.620
+Omar Mansour: What happens?
+
+128
+00:16:47.270 --> 00:16:57.320
+Omar Mansour: If the kernel, the operating system kernel, gets an exception, because a page is not in the main memory, but the kernel determines that that page is illegal, what happens then?
+
+129
+00:16:59.940 --> 00:17:01.560
+Omar Mansour: A segmentation fault.
+
+130
+00:17:01.960 --> 00:17:06.579
+Omar Mansour: So a segmentation fault is indicative of erroneous behavior.
+
+131
+00:17:08.339 --> 00:17:15.599
+Omar Mansour: Then, we're going to look and see if your process can handle a segmentation fault by trying to see if it's registered
+
+132
+00:17:15.760 --> 00:17:20.569
+Omar Mansour: a signal handler for that event. If it didn't, then your process aborts.
+
+133
+00:17:22.250 --> 00:17:27.979
+Omar Mansour: So the operating system has to determine that, and it may abort your process whenever you get a segmentation fault.
+
+134
+00:17:27.980 --> 00:17:43.569
+Omar Mansour: If there's no illegality in the page, you're not going to be getting a segmentation fault. Instead, it is a page fault, meaning a page is not in the main memory, a page fault is not an erroneous behavior, a page fault is normal behavior.
+
+135
+00:17:43.780 --> 00:17:56.390
+Omar Mansour: A segmentation fault is erroneous. It means your application is not doing well. It means your application is referencing or dereferencing a pointer that is not valid. That's what it means.
+
+136
+00:17:57.860 --> 00:18:06.790
+Omar Mansour: So if we are not in a segmentation fault, then the page is legal, then we find the page in the backing store, allocate a free frame.
+
+137
+00:18:07.910 --> 00:18:10.070
+Omar Mansour: tell this device
+
+138
+00:18:10.210 --> 00:18:16.310
+Omar Mansour: The secondary storage device, also known as the backing store in this context, will tell the storage device using
+
+139
+00:18:16.630 --> 00:18:20.629
+Omar Mansour: By writing a command into the hardware, the device controller for it.
+
+140
+00:18:20.840 --> 00:18:26.280
+Omar Mansour: We tell it to copy the page from secondary storage to the free frame that we just created.
+
+141
+00:18:27.180 --> 00:18:35.439
+Omar Mansour: When that copy is complete, then we reprogram the page table with the correct frame number, and we flip the present bit
+
+142
+00:18:36.200 --> 00:18:37.750
+Omar Mansour: Back to 1.
+
+143
+00:18:39.100 --> 00:18:44.590
+Omar Mansour: We have to set the prison bit back to a 1 at the end, and then we resume
+
+144
+00:18:45.390 --> 00:18:50.040
+Omar Mansour: The axis, meaning the machine instruction that triggered a page fault.
+
+145
+00:18:51.110 --> 00:18:52.849
+Omar Mansour: Any questions about this?
+
+146
+00:18:54.470 --> 00:18:56.469
+Omar Mansour: So, all of that is nice.
+
+147
+00:18:58.070 --> 00:19:00.469
+Omar Mansour: But I would like to evaluate the performance.
+
+148
+00:19:01.630 --> 00:19:07.840
+Omar Mansour: Given that, you're going to be getting page calls, and page faults involve all the steps that I talked about.
+
+149
+00:19:08.170 --> 00:19:17.410
+Omar Mansour: A trap, which means an exception, which means an interrupt into the operating system parallel. That's what happened right there in step number, well, number 2.
+
+150
+00:19:17.860 --> 00:19:25.920
+Omar Mansour: After the trap, Anytime you have an interrupt, the CPU registers of the interrupted process have to be saved.
+
+151
+00:19:26.180 --> 00:19:40.409
+Omar Mansour: So that is for interrupt context switching. We're switching from running a process to an interrupt service machine. We have to save the CPU register of that process, so that way we can resume it again. Because, as I mentioned repeatedly.
+
+152
+00:19:40.530 --> 00:19:49.080
+Omar Mansour: when machine code is executing, it is using CPU registers, so if you're going to be interrupting, and there's only one set of CPU registers in the CPU,
+
+153
+00:19:49.440 --> 00:19:59.639
+Omar Mansour: So if you're going to be using those CPU registers, you better save the prior values of the interrupted process, so you can resume that process later without any issues.
+
+154
+00:20:00.360 --> 00:20:08.819
+Omar Mansour: Then we determine the source of the interrupt was a page fault. All of that happens by the kernel. When it does that, then it invokes the memory management
+
+155
+00:20:09.070 --> 00:20:23.950
+Omar Mansour: part… sorry, the memory management subsystem. So the memory manager is a component of the kernel, that is what we have been studying for the past two lectures, the memory manager, memory management. This is a component of the kernel. It's going to be handling the interrupt.
+
+156
+00:20:23.990 --> 00:20:34.900
+Omar Mansour: the page fault, and it's gonna check that the page was legal. It's gonna determine the location of the page in the disk, it's gonna allocate the frame, as we discussed, pictorially.
+
+157
+00:20:35.210 --> 00:20:42.580
+Omar Mansour: Finding the frame, finding the page on the secondary storage, allocating a frame, triggering, telling.
+
+158
+00:20:43.080 --> 00:20:50.530
+Omar Mansour: The device controller, or the secondary storage to move the page or copy the page from the secondary storage into this newly
+
+159
+00:20:50.730 --> 00:20:52.770
+Omar Mansour: allocated free frame.
+
+160
+00:20:53.410 --> 00:20:56.260
+Omar Mansour: And after that, we have to wait. Here's the problem.
+
+161
+00:20:57.950 --> 00:21:01.609
+Omar Mansour: Copying data from secondary storage into the main memory takes time.
+
+162
+00:21:02.390 --> 00:21:12.309
+Omar Mansour: And we have emphasized before that there are two reasons why we have an operating system. Two goals of the operating system. The first one is providing an environment for applications.
+
+163
+00:21:12.540 --> 00:21:15.640
+Omar Mansour: But the bigger one is, actually equally important.
+
+164
+00:21:16.260 --> 00:21:20.910
+Omar Mansour: More important, I would say, is to manage resources efficiently and securely.
+
+165
+00:21:21.690 --> 00:21:35.950
+Omar Mansour: resources could be software resources, like a semaphore, could be a Muteix, and they have weight cues, but resources could also be hardware resources, like the CPU itself. Now, it is not an efficient usage of the CPU to wait
+
+166
+00:21:36.070 --> 00:21:39.369
+Omar Mansour: For the device, for the storage device to copy
+
+167
+00:21:40.660 --> 00:21:48.910
+Omar Mansour: an entire page, typically 4 kilobytes. In fact, it is 4 kilobytes in Linux, we are not going to be waiting a few milliseconds
+
+168
+00:21:49.130 --> 00:21:55.310
+Omar Mansour: for the… This controller to copy an entire page, Into the main memory.
+
+169
+00:21:57.210 --> 00:21:58.590
+Omar Mansour: So what do we do?
+
+170
+00:21:59.360 --> 00:22:04.040
+Omar Mansour: We are, instead, Gonna put the process in a wait queue.
+
+171
+00:22:04.150 --> 00:22:08.460
+Omar Mansour: Initiate that transfer, then we're gonna block the process and invoke the schedule.
+
+172
+00:22:08.650 --> 00:22:15.100
+Omar Mansour: So what is shown here in yellow is the memory manager, a component of the kernel.
+
+173
+00:22:15.210 --> 00:22:33.590
+Omar Mansour: is now gonna pass things into the scheduler. That scheduler is not gonna wait, it's not gonna keep the CPU idle, it's not gonna do that at all. That scheduler is then gonna do context switching into one of the processes that are in the ready list. You always have a ready list, some processes are ready to run.
+
+174
+00:22:33.820 --> 00:22:41.270
+Omar Mansour: The scheduler is going to run whichever algorithm that it's programmed to run, depending on the processes and all that stuff that we talked about a couple of weeks ago.
+
+175
+00:22:43.130 --> 00:22:54.719
+Omar Mansour: And then, when it picks… when it makes a decision to pick a process, it's going to invoke the dispatcher, which we also talked about a couple weeks ago. The dispatcher is that part of the scheduler, or the process manager.
+
+176
+00:22:54.800 --> 00:23:03.209
+Omar Mansour: that takes a process from the ready list, and actually programs all the CPUs, all the CPU registers, as well as the
+
+177
+00:23:03.630 --> 00:23:05.260
+Omar Mansour: Google page stable.
+
+178
+00:23:06.220 --> 00:23:14.779
+Omar Mansour: length register at the page table, base address register. All of these things are going to happen by the dispatcher. The dispatcher takes a process that is ready.
+
+179
+00:23:14.970 --> 00:23:26.750
+Omar Mansour: and puts it on the CPU, dispatches it to the CPU. How? By restoring all the CPU registers, as we mentioned before, and now we've learned it also has to restore
+
+180
+00:23:27.200 --> 00:23:28.730
+Omar Mansour: the base address.
+
+181
+00:23:29.450 --> 00:23:38.700
+Omar Mansour: for the page table of that newly dispatched, the newly, luckily, the lucky process selected by the scheduler, it has its own page table.
+
+182
+00:23:38.850 --> 00:23:42.940
+Omar Mansour: So the hardware needs to know about the new page table. This happens via the dispatcher.
+
+183
+00:23:44.090 --> 00:23:49.239
+Omar Mansour: And then, at some point, At some point in the future.
+
+184
+00:23:50.730 --> 00:23:54.770
+Omar Mansour: that transfer has completed. This might take a few milliseconds.
+
+185
+00:23:55.730 --> 00:23:59.989
+Omar Mansour: When the transfer is complete, the disc…
+
+186
+00:24:00.330 --> 00:24:04.329
+Omar Mansour: Controller hardware is going to again raise and interrupt.
+
+187
+00:24:04.550 --> 00:24:06.379
+Omar Mansour: Which also means an exception.
+
+188
+00:24:06.940 --> 00:24:10.459
+Omar Mansour: enter the CPU, so the kernel starts executing again.
+
+189
+00:24:10.580 --> 00:24:16.719
+Omar Mansour: And at this point, the kernel is gonna decide that, okay, this interrupt is coming from the disk.
+
+190
+00:24:17.290 --> 00:24:24.340
+Omar Mansour: controller hardware, Again, as always, whenever there's an interrupt, we have to save the CPU registers.
+
+191
+00:24:24.900 --> 00:24:26.609
+Omar Mansour: So we can latter use them.
+
+192
+00:24:27.770 --> 00:24:32.359
+Omar Mansour: we determine… That the interrupt is coming from the disk.
+
+193
+00:24:32.820 --> 00:24:34.779
+Omar Mansour: Due to a request from the…
+
+194
+00:24:35.350 --> 00:24:40.649
+Omar Mansour: memory manager, so then we invoke the memory manager again, which is then going to come back
+
+195
+00:24:41.020 --> 00:24:46.739
+Omar Mansour: And correct the frame number, put the correct frame number, and then flip the present bit to a 1.
+
+196
+00:24:49.530 --> 00:24:51.319
+Omar Mansour: When it's done with that.
+
+197
+00:24:51.460 --> 00:25:08.109
+Omar Mansour: you're gonna invoke the scheduler again. And the scheduler… now the process was blocked, the process was blocked at this point. What does block mean? A blocked process is not in the ready list. A blocked process is in a wait queue. A wait queue for what? For the I.O. device.
+
+198
+00:25:08.570 --> 00:25:20.269
+Omar Mansour: I wait queue for the I.O. device to move the page. The I.O. device here is the disk controller, to move the page from secondary storage into the newly created or the newly allocated frame.
+
+199
+00:25:22.250 --> 00:25:31.529
+Omar Mansour: So that is why the process is blocked. So whenever a process encounters a page fault, the process cannot run anymore, the process is not ready to run, the process is blocked.
+
+200
+00:25:32.350 --> 00:25:36.560
+Omar Mansour: When the interrupt happens, the process is not blocked anymore.
+
+201
+00:25:37.410 --> 00:25:51.509
+Omar Mansour: When the transfer is complete, the frame number is set up in the page table, the present bit is 1, and the process now changes the state to being ready. We're going to unblock the process. This happens, again, by the memory manager.
+
+202
+00:25:53.970 --> 00:25:59.880
+Omar Mansour: So now the process is ready to run, but it doesn't mean it is the best process to choose.
+
+203
+00:26:00.000 --> 00:26:07.890
+Omar Mansour: we defer that decision to the scheduler. So the scheduler now is going to be invoked. Yes, the process is now ready.
+
+204
+00:26:08.090 --> 00:26:23.049
+Omar Mansour: But maybe we have another 100 processes that are ready, and maybe some of them have a higher priority than the process that encountered the page fault. So we defer that to the scheduler. So we invoke the scheduler again, and the scheduler makes a decision
+
+205
+00:26:23.410 --> 00:26:28.900
+Omar Mansour: And it takes the next process to run next. And then it dispatches that next process.
+
+206
+00:26:30.060 --> 00:26:36.130
+Omar Mansour: So… We're doing all of that because we wish to evaluate that performance.
+
+207
+00:26:36.470 --> 00:26:38.749
+Omar Mansour: Of a paging system.
+
+208
+00:26:39.390 --> 00:26:43.950
+Omar Mansour: We evaluate the performance by recognizing that there are three main activities.
+
+209
+00:26:45.330 --> 00:26:56.960
+Omar Mansour: We have to serve as the interrupts. We have to start the process again. This takes a small amount of time. More importantly, we have to read the page, and this involves a few things. It may involve, actually.
+
+210
+00:26:57.170 --> 00:27:05.120
+Omar Mansour: To clear up a frame, it may involve evicting a page from a frame, And then loading, a page.
+
+211
+00:27:05.400 --> 00:27:09.309
+Omar Mansour: That your process is trying to access the page that caused the page fault.
+
+212
+00:27:10.210 --> 00:27:13.649
+Omar Mansour: So this may involve… swap it out.
+
+213
+00:27:14.020 --> 00:27:20.030
+Omar Mansour: A page that already was in the frame, picking a page and swapping it out, a victim page and evicting it.
+
+214
+00:27:20.480 --> 00:27:27.969
+Omar Mansour: Meaning, copying it into the secondary storage and bringing the page of interest In that duly allocated freedom.
+
+215
+00:27:28.890 --> 00:27:36.980
+Omar Mansour: So, this may involve eviction of an existing page from a frame, and loading the new page into that same exact frame.
+
+216
+00:27:38.150 --> 00:27:42.869
+Omar Mansour: So this involves, possibly, Swapping out the page.
+
+217
+00:27:43.870 --> 00:27:46.130
+Omar Mansour: And swapping in the desired page.
+
+218
+00:27:46.970 --> 00:27:53.430
+Omar Mansour: Swapping out takes time. Of course, we have a lot of overhead for interrupts here, interrupts there.
+
+219
+00:27:55.210 --> 00:27:58.340
+Omar Mansour: And we're gonna learn very soon. We're gonna have to make a decision.
+
+220
+00:27:58.450 --> 00:28:01.179
+Omar Mansour: On which page to swap out?
+
+221
+00:28:01.840 --> 00:28:07.110
+Omar Mansour: We're gonna have to make that decision today. We're gonna learn about different algorithms for picking a victim page.
+
+222
+00:28:08.630 --> 00:28:13.679
+Omar Mansour: To evict, if you don't have any frames available, you're gonna have to evict the pane.
+
+223
+00:28:13.810 --> 00:28:17.270
+Omar Mansour: We're gonna learn which page do we choose for eviction.
+
+224
+00:28:18.080 --> 00:28:24.889
+Omar Mansour: Has anyone, by the way, I'm presuming all of you are renting, has anyone been evicted from their apartment or groove or anything? I hope not.
+
+225
+00:28:25.720 --> 00:28:27.670
+Omar Mansour: But pagers are gonna be evicted.
+
+226
+00:28:28.330 --> 00:28:30.709
+Omar Mansour: Hopefully, that will never happen to you.
+
+227
+00:28:31.440 --> 00:28:32.850
+Omar Mansour: Okay, so…
+
+228
+00:28:33.850 --> 00:28:41.589
+Omar Mansour: To evict a page, we have to make a decision. We have many frames allocated to the process. Each frame contains a page.
+
+229
+00:28:41.850 --> 00:28:44.569
+Omar Mansour: And one of them has to be picked for eviction.
+
+230
+00:28:44.710 --> 00:28:46.269
+Omar Mansour: You're gonna learn how to do that.
+
+231
+00:28:46.570 --> 00:28:50.300
+Omar Mansour: But for now, we might have to evict and swap out a page.
+
+232
+00:28:50.610 --> 00:28:55.149
+Omar Mansour: And then bring in the desired page into the frame that is now free.
+
+233
+00:28:56.660 --> 00:28:57.869
+Omar Mansour: Here's the deal.
+
+234
+00:28:58.270 --> 00:29:03.070
+Omar Mansour: This doesn't happen in every time the process is trying to access a page.
+
+235
+00:29:03.290 --> 00:29:08.479
+Omar Mansour: It may or may not happen, depending on some probability. That is called the page fault rate.
+
+236
+00:29:09.440 --> 00:29:15.369
+Omar Mansour: The probability that it is, It has to be a fraction that is between 0 and 1.
+
+237
+00:29:15.910 --> 00:29:30.279
+Omar Mansour: If the probability of having a page fall fall to zero, that means your demand paging system is not running properly. How could you ever have a page fault probability of zero? There are cases where this would happen. Who can come up with a case?
+
+238
+00:29:31.510 --> 00:29:33.599
+Omar Mansour: Let's take a few seconds and think about it.
+
+239
+00:29:34.700 --> 00:29:38.769
+Omar Mansour: Every time you're accessing a page, it is not a page fault.
+
+240
+00:29:39.460 --> 00:29:41.379
+Omar Mansour: How or why would that happen?
+
+241
+00:29:58.240 --> 00:30:16.769
+Omar Mansour: We say no, like, everything's page fault? Everything is what? Like, when everything is a page fault, because it's empty? No, no, the question is, if everything is not a page fault, that is the probability of zero. How would it that every page access can… is not a page fault? Has zero possibility of being a page fault.
+
+242
+00:30:16.800 --> 00:30:18.560
+Omar Mansour: This is a probability, meaning
+
+243
+00:30:18.760 --> 00:30:24.269
+Omar Mansour: Sometimes you're gonna get a page fault, sometimes not, and you count the percentage that becomes your probability.
+
+244
+00:30:26.160 --> 00:30:29.999
+Omar Mansour: If I get a page fault every thousand page accesses, that's…
+
+245
+00:30:30.500 --> 00:30:32.359
+Omar Mansour: A probability of 1 in 1,000.
+
+246
+00:30:33.230 --> 00:30:37.859
+Omar Mansour: If I get a page fold every other axis, that's 50%, or 0.5.
+
+247
+00:30:38.520 --> 00:30:44.739
+Omar Mansour: If I get absolutely no page faults, meaning every fault, every page in Pronto Access, I do find it.
+
+248
+00:30:45.600 --> 00:30:49.579
+Omar Mansour: That would be a probability of page fall that is zero, but how would that happen?
+
+249
+00:30:53.180 --> 00:30:55.389
+Omar Mansour: If you're always reading the same one.
+
+250
+00:30:56.270 --> 00:30:57.180
+Omar Mansour: No.
+
+251
+00:30:58.010 --> 00:31:07.010
+Omar Mansour: I mean, that's not, you know, that's… I mean, how could you… how could you have a process that always reads the same page? A process has hundreds of pages. What would… that's not possible. Yes?
+
+252
+00:31:07.210 --> 00:31:11.889
+Omar Mansour: The number of pages is low enough to fit in the local cyber firm.
+
+253
+00:31:13.190 --> 00:31:25.359
+Omar Mansour: So the look-aside buffer is merely, has nothing to do with page faults. It's a… it's a cached memory, transparent mostly, not all the time, because you still have to do the address space identifier.
+
+254
+00:31:25.740 --> 00:31:34.229
+Omar Mansour: You still have to enable, this cache memory, but cache memory in general, generally speaking, cache memory is transparent to the software.
+
+255
+00:31:34.850 --> 00:31:49.030
+Omar Mansour: It's handled by the hardware, so it is really to make access a lot faster. It's a cache memory, meaning it's a lot faster, because the page table is in the main memory, it's inside the kernel, so the TLB is just a fast cache memory.
+
+256
+00:31:49.550 --> 00:31:51.190
+Omar Mansour: Transparent to the hardware.
+
+257
+00:31:52.530 --> 00:32:01.000
+Omar Mansour: So that is not the reason. What is the other reason? I mean, you're… you're getting closer… Every page is in the table. That every page…
+
+258
+00:32:01.140 --> 00:32:02.709
+Omar Mansour: Is in the table.
+
+259
+00:32:03.400 --> 00:32:08.599
+Omar Mansour: Well, but every page is in the table anyways. The question is, the present bit.
+
+260
+00:32:13.520 --> 00:32:19.759
+Omar Mansour: The present bit… I mean, you're almost there, but not quite. Every page is in the table anyways.
+
+261
+00:32:20.610 --> 00:32:22.019
+Omar Mansour: That is not the question.
+
+262
+00:32:26.090 --> 00:32:32.560
+Omar Mansour: The question is, is every page in the main memory? Is every page memory resident? That's what the present bit tells me.
+
+263
+00:32:32.860 --> 00:32:43.290
+Omar Mansour: If every page is memory resident, then the present bit will be one for every page. If every page is in the main memory, then this means you've given the process a number of frames.
+
+264
+00:32:43.830 --> 00:32:45.979
+Omar Mansour: That is equal to the number of pages.
+
+265
+00:32:48.570 --> 00:32:51.450
+Omar Mansour: Now, that's… if…
+
+266
+00:32:51.620 --> 00:32:56.750
+Omar Mansour: The process has a number of frames equals a number of pages, and every page is memory resident.
+
+267
+00:32:57.250 --> 00:32:59.790
+Omar Mansour: If every page is memory resident.
+
+268
+00:33:00.270 --> 00:33:06.449
+Omar Mansour: is residing in the memory, then that means you're not getting page faults, because the definition of a page fault is
+
+269
+00:33:06.560 --> 00:33:11.299
+Omar Mansour: The process tries to access a page, the page is not in the main memory. That's a page fault.
+
+270
+00:33:11.890 --> 00:33:16.890
+Omar Mansour: A page called probability of 0 means every page is in the main memory.
+
+271
+00:33:17.700 --> 00:33:21.349
+Omar Mansour: This means you're not running demand paging properly.
+
+272
+00:33:21.690 --> 00:33:28.799
+Omar Mansour: demand paging, Needs to have only a subset of the pages in the main memory.
+
+273
+00:33:29.700 --> 00:33:34.700
+Omar Mansour: Or else, I'm not getting any value from demand paging. Demand paging allows you
+
+274
+00:33:38.750 --> 00:33:43.569
+Omar Mansour: Demand paging allows you to load only a subset of the pages in the main memory.
+
+275
+00:33:44.050 --> 00:33:53.609
+Omar Mansour: If you've loaded all the pages in the main memory, you're not going to be getting page faults. That means the present bit is one for all of your pages, every page has a frame.
+
+276
+00:33:54.320 --> 00:34:07.949
+Omar Mansour: That will not get you a page fault. But also, it would be against the spirit of demand paging, because in demand paging, the whole idea is to save on memory, to only load a subset of the pages of the process.
+
+277
+00:34:08.420 --> 00:34:19.049
+Omar Mansour: So the process occupies less memory, so I can have more processes in the system and increase the degree of multi-programming. That is the whole idea. That is the whole concept. So yes, I can have…
+
+278
+00:34:19.260 --> 00:34:26.299
+Omar Mansour: page fault probability of zero, but that is not what I wish to have. But that's what page fault probability of zero means.
+
+279
+00:34:26.820 --> 00:34:29.169
+Omar Mansour: A page full probability of 1,
+
+280
+00:34:30.320 --> 00:34:42.239
+Omar Mansour: means another big problem. You should not be running with that. We're going to discuss this at… towards the end of the lecture. This is going to result in thrashing. You don't want to have a page probability, page full probability of 1F.
+
+281
+00:34:45.130 --> 00:34:51.829
+Omar Mansour: So, the page fault probability is going to be somewhere between 0 and 1. I want it to be as low as possible, but not 0.
+
+282
+00:34:52.850 --> 00:34:56.559
+Omar Mansour: So let's examine a few things. What is the… what is the effective access time?
+
+283
+00:34:57.670 --> 00:35:05.010
+Omar Mansour: A process is running, a process is always using the main memory for fetching machine instructions, for accessing variables.
+
+284
+00:35:07.430 --> 00:35:09.269
+Omar Mansour: So, we want to compute…
+
+285
+00:35:09.390 --> 00:35:15.680
+Omar Mansour: what happens if the process encounters a page fault? How does that affect the execution time of the process?
+
+286
+00:35:16.020 --> 00:35:21.690
+Omar Mansour: We're gonna say, okay, every memory access that did not encounter a page fault
+
+287
+00:35:21.930 --> 00:35:29.220
+Omar Mansour: So that means 1 minus the probability of having a page fault. That means we did not encounter a page fault.
+
+288
+00:35:29.440 --> 00:35:31.900
+Omar Mansour: It's gonna have a normal memory access.
+
+289
+00:35:33.600 --> 00:35:38.450
+Omar Mansour: But if… The access encounters a page fault.
+
+290
+00:35:39.240 --> 00:35:45.489
+Omar Mansour: meaning the probability of the page fault multiplied by, I'm gonna have an access time.
+
+291
+00:35:46.870 --> 00:35:54.410
+Omar Mansour: Or evicting a page, meaning paging out, and an access time Or loading a page.
+
+292
+00:35:55.770 --> 00:36:07.170
+Omar Mansour: Putting some numbers in, let's say the memory access time is 200 nanoseconds. That's actually very, very slow. Today's memory is going to run at 1 GHz. Today's memories are probably gonna happen 1 nanosecond access time.
+
+293
+00:36:07.410 --> 00:36:13.970
+Omar Mansour: But for the sake of this example, let's say 200 nanoseconds of memory access time, And…
+
+294
+00:36:14.340 --> 00:36:27.659
+Omar Mansour: Then the effective access time is going to be 1 minus the probability of page faults, meaning I'm not encountering a page fault. An access that did not encounter page fault would have the normal memory access time of 200 nanoseconds. However.
+
+295
+00:36:27.870 --> 00:36:35.460
+Omar Mansour: If we are encountering a memory access, let's say trying to load a global variable, and that global variable ended up being in a page.
+
+296
+00:36:35.610 --> 00:36:37.700
+Omar Mansour: That is not in your main memory.
+
+297
+00:36:38.010 --> 00:36:47.370
+Omar Mansour: So that will have the probability of a page fault, because the variable is not in the main memory, that is the probability of having a page fault, multiplied by assuming 4 milliseconds
+
+298
+00:36:47.390 --> 00:37:03.780
+Omar Mansour: to evict a process, 4 milli… so, sorry, to evict a page, 4 milliseconds to bring in another page, for a total of 8 milliseconds, multiplied by that probability. If I manipulate this equation, it's going to be 200 plus P multiplied by 7,999 and 800.
+
+299
+00:37:05.560 --> 00:37:10.110
+Omar Mansour: Okay, now… If…
+
+300
+00:37:10.530 --> 00:37:15.490
+Omar Mansour: This gets us to see what is a good value for the probability of a page fault.
+
+301
+00:37:15.590 --> 00:37:25.289
+Omar Mansour: If it is 1 in 1,000, let's take it, take a look. If it is 1 in 1,000, so .001 is P.
+
+302
+00:37:26.050 --> 00:37:31.280
+Omar Mansour: That is 1 in 1,000.001. If I apply 0.001,
+
+303
+00:37:31.790 --> 00:37:36.479
+Omar Mansour: which is 1 over 1,000, into this equation, I will find out that
+
+304
+00:37:37.450 --> 00:37:40.390
+Omar Mansour: I'll divide this by thousands, it was almost 8.
+
+305
+00:37:40.690 --> 00:37:43.480
+Omar Mansour: 0.2 microseconds.
+
+306
+00:37:46.320 --> 00:37:47.410
+Omar Mansour: Okay.
+
+307
+00:37:48.400 --> 00:37:53.940
+Omar Mansour: 8.2 microseconds of effective access time. What was the access time of the memory?
+
+308
+00:37:56.600 --> 00:37:58.210
+Omar Mansour: 200 nanoseconds.
+
+309
+00:37:59.070 --> 00:38:04.950
+Omar Mansour: So this means, on average, That's why we use probability. That means, on average.
+
+310
+00:38:05.060 --> 00:38:15.180
+Omar Mansour: my memory access time moved from 200 nanoseconds to 8.2 microseconds. So this means my process is going to run 41 times slower
+
+311
+00:38:15.290 --> 00:38:23.000
+Omar Mansour: Because in every CPU cycle, my process is accessing the memory. Your process will be accessing the memory in every cycle.
+
+312
+00:38:24.370 --> 00:38:34.270
+Omar Mansour: Why? Because you're fetching. Executing the process means you're fetching an instruction. So you can execute the instruction, you have to fetch it. Where do you fetch the instruction from? From the memory.
+
+313
+00:38:37.310 --> 00:38:43.750
+Omar Mansour: And in many cases, you're going to be fetching variables, so you're always going to fetch an instruction, the next instruction.
+
+314
+00:38:44.870 --> 00:38:46.660
+Omar Mansour: typically sequentially.
+
+315
+00:38:46.800 --> 00:38:57.339
+Omar Mansour: But at some point, your process will be not fetched instructions sequentially. At some point, you're going to do a function call. At other points, you're going to be doing conditional branching.
+
+316
+00:38:58.350 --> 00:39:00.959
+Omar Mansour: So it's not always executing sequentially.
+
+317
+00:39:01.640 --> 00:39:05.459
+Omar Mansour: Maybe you're doing a function call, and that function is in a page.
+
+318
+00:39:05.610 --> 00:39:12.280
+Omar Mansour: far away, and that page is not in the main memory. That's gonna trigger a page fault. How often does this happen? If it happens once.
+
+319
+00:39:12.500 --> 00:39:14.530
+Omar Mansour: In every thousand accesses?
+
+320
+00:39:15.140 --> 00:39:16.309
+Omar Mansour: That's not good.
+
+321
+00:39:16.460 --> 00:39:19.050
+Omar Mansour: It needs to happen less often than this.
+
+322
+00:39:19.580 --> 00:39:26.309
+Omar Mansour: Well, how less? Well, let's say I don't want to take a performance hit, on average.
+
+323
+00:39:26.610 --> 00:39:31.959
+Omar Mansour: I'm gonna be running… With a memory access time of 200 nanoseconds, and rarely.
+
+324
+00:39:32.490 --> 00:39:37.380
+Omar Mansour: I will take a long time to evict a page and bring in another page.
+
+325
+00:39:39.230 --> 00:39:50.900
+Omar Mansour: How rare? Well, let's take a look. If I wish to take a hit of only 10%, so I want my effective access time to be no more than 220 nanoseconds, so I'm going to put 220 nanoseconds, I want to solve for P.
+
+326
+00:39:51.150 --> 00:40:01.230
+Omar Mansour: So I'm gonna say 220 must be bigger than, or this whole thing must be smaller than, 220 nanoseconds. I manipulate, then P has to be actually
+
+327
+00:40:01.550 --> 00:40:03.949
+Omar Mansour: Smaller than one.
+
+328
+00:40:04.240 --> 00:40:07.559
+Omar Mansour: Page fault every 400,000 axes, meaning
+
+329
+00:40:08.140 --> 00:40:16.589
+Omar Mansour: two and a half page calls in every 1 million accesses, so really, a typical value is one in a million. In every 1 million memory accesses.
+
+330
+00:40:16.800 --> 00:40:20.329
+Omar Mansour: no more than a page fault. Is that…
+
+331
+00:40:20.520 --> 00:40:29.879
+Omar Mansour: Doable? Is that achievable? Yes, it is doable. It is achievable, because of the locality of reference. You're typically… first of all, every page contains many, many bytes.
+
+332
+00:40:30.350 --> 00:40:33.690
+Omar Mansour: a page in Linux, who knows the page size in Linux?
+
+333
+00:40:35.490 --> 00:40:38.489
+Omar Mansour: Who has ever tried to explore and figure out the page styling list?
+
+334
+00:40:39.360 --> 00:40:40.180
+Omar Mansour: Huh?
+
+335
+00:40:40.520 --> 00:40:44.860
+Omar Mansour: It is 4K. The page size in Linux is 4K.
+
+336
+00:40:45.830 --> 00:40:55.159
+Omar Mansour: That contains already a lot of data. Typically, you're not only using one page, your process is probably using a few hundred pages at a time.
+
+337
+00:40:55.310 --> 00:40:59.160
+Omar Mansour: So, maybe, actually, like, a thousand pages at a time.
+
+338
+00:41:00.960 --> 00:41:02.310
+Omar Mansour: Paint the main memory.
+
+339
+00:41:02.480 --> 00:41:08.480
+Omar Mansour: If that is the case, then that's a lot of data, that's a lot of machine instructions. Easily.
+
+340
+00:41:08.600 --> 00:41:13.279
+Omar Mansour: Easily, you can have a page full once in every billion axes.
+
+341
+00:41:13.880 --> 00:41:15.729
+Omar Mansour: It is very typical action.
+
+342
+00:41:17.350 --> 00:41:18.830
+Omar Mansour: Okay, so…
+
+343
+00:41:24.230 --> 00:41:43.889
+Omar Mansour: Moving on, after we have figured out the performance, how can we optimize the performance a little bit? How can we make things a little bit faster? Well, one thing is, maybe I can reduce this little bit of overhead time of finding where the page is, because remember, one of the first steps is finding the page on the secondary storage.
+
+344
+00:41:44.070 --> 00:41:48.340
+Omar Mansour: So, one optimization to reduce this overhead time of finding the page.
+
+345
+00:41:48.650 --> 00:41:55.749
+Omar Mansour: One little optimization is, maybe, the swap space… the banking store.
+
+346
+00:41:55.870 --> 00:42:01.950
+Omar Mansour: Is it the secondary storage device, your hot disk, to be more specific, or flash disk if you're having laptops?
+
+347
+00:42:02.880 --> 00:42:06.810
+Omar Mansour: In many cases, you would have a partition for swapping.
+
+348
+00:42:08.020 --> 00:42:13.230
+Omar Mansour: a partition that is not formatted with a file system. We're going to learn about that next week.
+
+349
+00:42:13.590 --> 00:42:22.669
+Omar Mansour: What is formatting your storage device into a file system? It means organizing your storage device into directories, subdirectories, and files.
+
+350
+00:42:24.340 --> 00:42:27.830
+Omar Mansour: It's a logical organization, not a physical organization, okay?
+
+351
+00:42:27.970 --> 00:42:29.310
+Omar Mansour: If you do that.
+
+352
+00:42:30.090 --> 00:42:37.119
+Omar Mansour: then you have a file system. So one optimization is to have a partition, meaning an area of your second storage.
+
+353
+00:42:37.380 --> 00:42:40.910
+Omar Mansour: That is dedicated for swapping.
+
+354
+00:42:41.690 --> 00:42:43.090
+Omar Mansour: In that case.
+
+355
+00:42:45.420 --> 00:42:52.750
+Omar Mansour: like this. Swapping of many processes. In that case, all you have is a bunch of raw bytes, and you can easily get
+
+356
+00:42:52.950 --> 00:42:57.629
+Omar Mansour: into the desired page of the process and find it there. So that's one optimization.
+
+357
+00:42:59.080 --> 00:43:03.780
+Omar Mansour: Another optimization is… Try to avoid evicting a page.
+
+358
+00:43:03.890 --> 00:43:08.730
+Omar Mansour: Because if you don't have frames available, You're gonna have to find…
+
+359
+00:43:09.140 --> 00:43:15.500
+Omar Mansour: One of the pages occupying a frame, evicting that page, and bringing in the desired page in its place.
+
+360
+00:43:15.910 --> 00:43:27.399
+Omar Mansour: Evicting a page means taking its place, and it also means, because the page may be containing variables, and variables might have changed, so going back to this picture.
+
+361
+00:43:28.880 --> 00:43:32.409
+Omar Mansour: If you're gonna evict a page that belongs to a data segment.
+
+362
+00:43:32.880 --> 00:43:38.540
+Omar Mansour: or a heap segment, or a stack segment. It means the page contains variables, and…
+
+363
+00:43:39.440 --> 00:43:46.929
+Omar Mansour: you cannot ignore the changes that happen to the variables. So you would have to, if I wish to evict, for example, page number 2,
+
+364
+00:43:47.360 --> 00:43:49.340
+Omar Mansour: I would have to take the data.
+
+365
+00:43:50.330 --> 00:44:05.430
+Omar Mansour: from page number 2, and save it into the secondary storage, because it might have pertained to variables whose values have changed. I need to preserve them, so that way, when I need the page again, if I have to bring it back to the memory, I bring it with the updated copy of the variables.
+
+366
+00:44:06.130 --> 00:44:10.360
+Omar Mansour: I mean, the last thing you want to do is that your program would change a variable.
+
+367
+00:44:10.650 --> 00:44:13.090
+Omar Mansour: We found out that it didn't change.
+
+368
+00:44:13.300 --> 00:44:18.879
+Omar Mansour: If your program changes the variable, That has to be preserved.
+
+369
+00:44:19.050 --> 00:44:29.400
+Omar Mansour: So we have to take the updated copy of the page, if we wish to evict it, and save it into secondary storage. So one optimization is to say, okay, if I wish to evict a page.
+
+370
+00:44:30.060 --> 00:44:32.340
+Omar Mansour: Maybe I should select it.
+
+371
+00:44:33.050 --> 00:44:36.469
+Omar Mansour: Indeed, maybe I should select a page that has not been modified.
+
+372
+00:44:37.460 --> 00:44:42.390
+Omar Mansour: Some pages will never be modified. Who can give me an example of a page that will never be modified?
+
+373
+00:44:45.000 --> 00:44:46.750
+Omar Mansour: Crenon. Huh?
+
+374
+00:44:46.920 --> 00:44:47.860
+Omar Mansour: Vernal?
+
+375
+00:44:48.590 --> 00:44:58.960
+Omar Mansour: I'm talking about processes. The kernel actually is never evicted. The kernel, by the way, the kernel pages are sitting there all the time, occupying their area of the memory. The kernel will never be evicted.
+
+376
+00:44:59.480 --> 00:45:04.809
+Omar Mansour: You know, if you evict an interrupt service routine, and an interrupt happens, you're in deep trouble.
+
+377
+00:45:07.590 --> 00:45:11.410
+Omar Mansour: The colonel doesn't get evicted, okay? Mostly. Mostly.
+
+378
+00:45:11.850 --> 00:45:12.660
+Omar Mansour: Anybody?
+
+379
+00:45:14.560 --> 00:45:18.530
+Omar Mansour: Who can give me an example of a page in a process?
+
+380
+00:45:19.400 --> 00:45:21.890
+Omar Mansour: That does not ever get modified.
+
+381
+00:45:25.180 --> 00:45:30.060
+Omar Mansour: The RID only… Read-only pages, okay, like what?
+
+382
+00:45:30.320 --> 00:45:33.049
+Omar Mansour: What are the pages that are read-only? Yes.
+
+383
+00:45:34.190 --> 00:45:39.870
+Omar Mansour: Constants, okay. A page containing constants, including string literals. What else?
+
+384
+00:45:43.000 --> 00:45:44.570
+Omar Mansour: Constance, what else?
+
+385
+00:45:46.100 --> 00:45:53.160
+Omar Mansour: A page containing code, machine instructions, your compiled statements. Your compiled statements are never going to change.
+
+386
+00:45:54.040 --> 00:45:58.159
+Omar Mansour: I mean, self-modifying code is not a concept that we use, okay?
+
+387
+00:45:59.600 --> 00:46:05.070
+Omar Mansour: So… Read-only pages could be for… Code.
+
+388
+00:46:05.450 --> 00:46:09.059
+Omar Mansour: Also known as text, like machine instruction, but it could also be for constants.
+
+389
+00:46:09.170 --> 00:46:10.470
+Omar Mansour: And they're both
+
+390
+00:46:10.910 --> 00:46:18.959
+Omar Mansour: going to be the text segment of your process. These are read-only pages. Maybe an optimization is to actually pick the read-only pages.
+
+391
+00:46:20.730 --> 00:46:26.539
+Omar Mansour: Okay, another optimization we can discuss and talk about is the implementation of Fork.
+
+392
+00:46:27.620 --> 00:46:35.440
+Omar Mansour: Forg, as we know, logically, from a logical point of view, He eats…
+
+393
+00:46:35.940 --> 00:46:47.710
+Omar Mansour: a brand new memory space for the child process. Every time you fork, you're creating a child process. The child process gets its own memory space. That is true from a logical point of view. It does not
+
+394
+00:46:47.950 --> 00:46:49.750
+Omar Mansour: Has to have to be true.
+
+395
+00:46:50.340 --> 00:46:52.660
+Omar Mansour: From a physical point of view.
+
+396
+00:46:54.360 --> 00:47:00.480
+Omar Mansour: So, if process 1 spawns a tried process, we're gonna call that process 2, for example.
+
+397
+00:47:01.200 --> 00:47:04.179
+Omar Mansour: Process 1 spawns a child process, Process 2,
+
+398
+00:47:05.670 --> 00:47:14.219
+Omar Mansour: Logically, every process has its own memory space, But physically, They don't.
+
+399
+00:47:14.350 --> 00:47:20.869
+Omar Mansour: Basically, we start with both of them having the same exact set of memory frames. So.
+
+400
+00:47:21.930 --> 00:47:25.390
+Omar Mansour: Well, first of all, keep in mind. Keep in mind that
+
+401
+00:47:25.570 --> 00:47:27.540
+Omar Mansour: When you create a trial process.
+
+402
+00:47:28.080 --> 00:47:47.869
+Omar Mansour: From a logical point of view, you copy all the information from the memory space of the parent to the memory space of the child. Please recall that lecture where we discussed it. All the information is copied from the memory space of the parent to the memory space of the child, logically. But physically, maybe I need to copy, maybe I need to have shared pages.
+
+403
+00:47:49.970 --> 00:47:53.710
+Omar Mansour: We discussed shared pages already. Maybe they need to be sharing the pages.
+
+404
+00:47:53.760 --> 00:48:10.619
+Omar Mansour: But then what happens if one process wishes to modify a variable? Then I have to split them. So the moment a process modifies a variable, for example, if the parent decides to modify a variable in page C, then we create another copy of page C.
+
+405
+00:48:10.840 --> 00:48:19.080
+Omar Mansour: So that way, logically, each one of them still has its own memory space, but physically, pages A and B are shared.
+
+406
+00:48:19.460 --> 00:48:25.789
+Omar Mansour: and page C now is being split. Every process works in its own instance of page C.
+
+407
+00:48:26.410 --> 00:48:31.050
+Omar Mansour: If they decide, again, if maybe process 2 decides to write to Process B,
+
+408
+00:48:31.260 --> 00:48:42.249
+Omar Mansour: then we have to split them again. So that way, physically, they may have shared pages, but logically, they absolutely, definitely have their own separate memory space.
+
+409
+00:48:44.420 --> 00:48:51.330
+Omar Mansour: This is facilitated by using A copy or write mechanism in which the moment
+
+410
+00:48:52.860 --> 00:49:00.549
+Omar Mansour: a process, writes to a page, we mark all of them pages as COW, Copy, copy on rights.
+
+411
+00:49:02.190 --> 00:49:08.230
+Omar Mansour: Every processor tries to modify, meaning write to a copyright page, a page that is
+
+412
+00:49:08.730 --> 00:49:18.429
+Omar Mansour: declared to be a COW page, then it causes an exception, and then the kernel is actually, going to split the pages.
+
+413
+00:49:18.540 --> 00:49:19.519
+Omar Mansour: into June.
+
+414
+00:49:20.100 --> 00:49:22.689
+Omar Mansour: So that's all we have to know. So fork…
+
+415
+00:49:23.310 --> 00:49:40.329
+Omar Mansour: is implemented very efficiently in all of the modern systems. It's implemented by, initially, not really creating a second memory space for the child, not copying the data from the memory space of the parent to the newly created memory space of the child, but rather
+
+416
+00:49:40.750 --> 00:49:43.900
+Omar Mansour: Sharing the memory space physically.
+
+417
+00:49:44.010 --> 00:49:50.559
+Omar Mansour: But not logically. So, and then marking every page as a COW page, which means
+
+418
+00:49:51.230 --> 00:49:55.799
+Omar Mansour: If any process tries to write to any of those pages, any of those TWW pages.
+
+419
+00:49:56.110 --> 00:50:13.279
+Omar Mansour: it triggers an exception, and the kernel knows that these are logically distinct memory spaces, but physically optimized to share the memory pages. So the moment you try to write to any of them, the kernel then allocates a new frame, copies the data, and then
+
+420
+00:50:13.370 --> 00:50:18.880
+Omar Mansour: Every process, then the process that was trying to write is going to write into its own instance of that page.
+
+421
+00:50:19.400 --> 00:50:20.680
+Omar Mansour: Any questions?
+
+422
+00:50:21.310 --> 00:50:35.160
+Omar Mansour: In the past, yes. So, the reason we, we need to map the shared memory, is that they have, their own independent virtual address space. Yes. Okay.
+
+423
+00:50:35.260 --> 00:50:40.990
+Omar Mansour: They must have their own independent virtual address space. So that is the whole concept of creating a new process.
+
+424
+00:50:41.880 --> 00:50:42.980
+Omar Mansour: Okay?
+
+425
+00:50:45.750 --> 00:50:54.399
+Omar Mansour: Alright, so… Now… In the past, prior to this, concept of COW.
+
+426
+00:50:55.140 --> 00:50:59.330
+Omar Mansour: I'm gonna leave this, actually, as a reference-only page. You know, you can read it.
+
+427
+00:50:59.610 --> 00:51:08.379
+Omar Mansour: If you have time, don't read it if you don't have time. It will not be in the exam, but just to let you know, there used to be an old system called VFORK. vFork…
+
+428
+00:51:08.490 --> 00:51:21.300
+Omar Mansour: was useful prior to this efficient implementation of fork that we just talked about, which relies on using COW features of the memory. Prior to this technology.
+
+429
+00:51:22.700 --> 00:51:42.400
+Omar Mansour: fork was inefficient. Fork, like 25 years ago, 30 years ago, fork would have had to actually allocate a different set of pages for the child, so that way the child truly, physically has its own distinct memory space, logically and physically. So then fork was inefficient and just takes a long time to fork.
+
+430
+00:51:44.540 --> 00:51:46.819
+Omar Mansour: And when that was the case, then…
+
+431
+00:51:47.210 --> 00:51:53.639
+Omar Mansour: That was the case, like, 30 years ago with older systems. Then the older systems would have actually had to use
+
+432
+00:51:54.190 --> 00:51:56.649
+Omar Mansour: another system called vFork.
+
+433
+00:51:57.560 --> 00:52:07.349
+Omar Mansour: for very special situations, and I leave that as, you know, those very special situations, I leave that as a reading assignment, that you will not be examined.
+
+434
+00:52:09.030 --> 00:52:16.609
+Omar Mansour: Okay, so the next thing I wish to talk about is, we've talked about evicting a page many, many, many times.
+
+435
+00:52:16.620 --> 00:52:29.630
+Omar Mansour: So I want to talk about many different algorithms. In fact, two types of algorithms. I want to talk about frame allocation algorithms. We know, we have discussed the fact that every process already has a number of frames allocated to it.
+
+436
+00:52:30.140 --> 00:52:35.769
+Omar Mansour: The number of frames allocated to the process is less than the number of pages inside the process.
+
+437
+00:52:35.780 --> 00:52:54.159
+Omar Mansour: That is demand paging. If they are equal, then you will have zero probability of having a page fault. If a process is allocated a number of frames equal to its number of pages, then every page is loaded into memory, and you'll never be getting any page faults, but that's against the idea of demand paging.
+
+438
+00:52:54.290 --> 00:53:02.650
+Omar Mansour: This will limit your degree of multi-program. So typically, you allocate every process a number of frames smaller than the number of pages in the process.
+
+439
+00:53:03.270 --> 00:53:04.819
+Omar Mansour: How do you allocate this?
+
+440
+00:53:05.570 --> 00:53:14.709
+Omar Mansour: We're gonna talk about this, because it's a group of algorithms that we're gonna talk about. It could be dynamic or static, could be local or global. We're gonna talk about this in detail today.
+
+441
+00:53:16.130 --> 00:53:19.950
+Omar Mansour: But right now, I wish to talk about page replacement algorithms.
+
+442
+00:53:20.670 --> 00:53:23.940
+Omar Mansour: We're not gonna talk about how you fetch
+
+443
+00:53:24.340 --> 00:53:33.590
+Omar Mansour: the next page. This is mostly uses demand paging. The next… the next page you're going to be loading into main memory is always going to be
+
+444
+00:53:33.680 --> 00:53:52.440
+Omar Mansour: the page that caused the page fault. This is demand page. We discussed this already. We're not going to be talking about, if I have 100 frames available, and I wish to bring in a page, which one of those 100 frames available do I load the page in? Just load it in any of them, who cares? I'm not going to be talking about that either.
+
+445
+00:53:52.800 --> 00:53:57.200
+Omar Mansour: What we want to talk about now, or what we want to talk about next, is…
+
+446
+00:53:57.530 --> 00:54:02.740
+Omar Mansour: If a process is running out of frames, And…
+
+447
+00:54:03.210 --> 00:54:09.309
+Omar Mansour: There's a page that needs to be loaded, because that page demanded, because that page caused a page fault.
+
+448
+00:54:10.260 --> 00:54:16.310
+Omar Mansour: and I don't have any free frames available for the process, then we have to evict the page. We have to pick a victim page.
+
+449
+00:54:17.590 --> 00:54:19.729
+Omar Mansour: How do we pick a page to evict?
+
+450
+00:54:19.980 --> 00:54:22.950
+Omar Mansour: That is the discussion that we're going to be doing next.
+
+451
+00:54:23.070 --> 00:54:26.539
+Omar Mansour: But before we do it, we have to talk about a few things.
+
+452
+00:54:27.390 --> 00:54:33.360
+Omar Mansour: The first thing I want to talk about is something that's called a reference string, or a page phrase.
+
+453
+00:54:35.070 --> 00:54:38.810
+Omar Mansour: This is something that we use to evaluate the different algorithms.
+
+454
+00:54:40.200 --> 00:54:47.530
+Omar Mansour: In order to evaluate the different page replacement algorithms, which are the algorithms that pick a victim page to evict.
+
+455
+00:54:49.420 --> 00:54:53.190
+Omar Mansour: We have to run them against dirt and metrics.
+
+456
+00:54:53.760 --> 00:54:57.179
+Omar Mansour: And the metric we care about is the number of page folds.
+
+457
+00:54:58.040 --> 00:55:05.749
+Omar Mansour: And… We're gonna be using benchmarks. Has anyone used… have anyone heard the term benchmarks, or a benchmark?
+
+458
+00:55:06.470 --> 00:55:08.990
+Omar Mansour: A benchmark is a particular program.
+
+459
+00:55:09.640 --> 00:55:12.280
+Omar Mansour: That is designed to test some features.
+
+460
+00:55:12.480 --> 00:55:20.310
+Omar Mansour: One of those features is, for example, how well does your system handle when there's a lot of page faults?
+
+461
+00:55:21.390 --> 00:55:25.690
+Omar Mansour: So, a benchmark is a program to test the performance of your system.
+
+462
+00:55:26.710 --> 00:55:34.579
+Omar Mansour: So it is merely a program. A program that gets loaded to become a process, and it tests the behavior and the performance of your system.
+
+463
+00:55:34.950 --> 00:55:41.619
+Omar Mansour: For example, maybe it tests how many page folds did the process encounter. That is the metric we care about the most.
+
+464
+00:55:42.020 --> 00:55:45.729
+Omar Mansour: We wish to minimize… we wish to pick a victim page.
+
+465
+00:55:45.970 --> 00:55:48.830
+Omar Mansour: That minimizes the total number of page falls.
+
+466
+00:55:49.720 --> 00:55:56.019
+Omar Mansour: So I wish to reduce the page fault rate, the probability of having a page fault. I don't want it to be a zero.
+
+467
+00:55:56.210 --> 00:55:58.519
+Omar Mansour: I want to reduce it based on
+
+468
+00:55:58.760 --> 00:56:03.979
+Omar Mansour: An algorithm that does the page replacement, meaning selecting a victim page.
+
+469
+00:56:04.830 --> 00:56:10.210
+Omar Mansour: Not by assigning more frames. I don't want to do that. I want to give more frames to the process. I just want to…
+
+470
+00:56:10.320 --> 00:56:15.250
+Omar Mansour: be smart, About the choice of which page to evict.
+
+471
+00:56:16.430 --> 00:56:23.790
+Omar Mansour: So I have to first… Take a program that is going to examine my system and test its behavior.
+
+472
+00:56:24.160 --> 00:56:26.849
+Omar Mansour: And that is called a benchmark.
+
+473
+00:56:27.490 --> 00:56:32.309
+Omar Mansour: And I'm gonna have to take it and produce a page phrase.
+
+474
+00:56:33.760 --> 00:56:35.389
+Omar Mansour: So what is a page phrase?
+
+475
+00:56:35.560 --> 00:56:39.649
+Omar Mansour: Well, let's take a look at this example. I'm gonna assume we have a 16-bit system.
+
+476
+00:56:40.130 --> 00:56:41.180
+Omar Mansour: Why?
+
+477
+00:56:41.760 --> 00:56:53.209
+Omar Mansour: Why am I doing that even though most of your laptops are 64-bit systems? Because it's easier to handle, it's easier to demonstrate using very easy systems. I mean, there's no process
+
+478
+00:56:54.320 --> 00:57:04.320
+Omar Mansour: that's going to be having 8 pages. No process is going to be having 16 pages. 16 entries in the page table. Still 8 pages, 16 entries. There's no such a thing.
+
+479
+00:57:05.610 --> 00:57:14.400
+Omar Mansour: These are demonstration examples. They make life easier. I'm not going to be able to demonstrate with 500 pages. That is just difficult.
+
+480
+00:57:14.820 --> 00:57:22.889
+Omar Mansour: So for demonstration, it doesn't mean this is practically what we're going to be having, but for demonstrations, we're gonna talk about a 16-bit computer system.
+
+481
+00:57:23.110 --> 00:57:35.599
+Omar Mansour: Do they exist? Can they exist? Of course they can. Of course they do. I have a computer system, it's called Commodore 64. You can buy it from eBay, it's a collector-type system, you know, like a… like an antique, if you would.
+
+482
+00:57:36.060 --> 00:57:38.430
+Omar Mansour: It was a 64 kilobytes, okay?
+
+483
+00:57:39.570 --> 00:57:51.879
+Omar Mansour: This is a very old computer, one of the earliest computers, and, you know, I don't know how much they sell it for on eBay today, but it's a collector thing, it's an antique. Some people like to collect.
+
+484
+00:57:52.240 --> 00:57:56.849
+Omar Mansour: Similar systems could be like Atari, they had a computer system back in the 80s.
+
+485
+00:57:57.230 --> 00:57:59.950
+Omar Mansour: Still having a few kilobytes, 16-bit systems.
+
+486
+00:58:00.390 --> 00:58:07.030
+Omar Mansour: So it is doable, they do exist, they still run, by the way, you can still write code, you can still run them. They still run. No issues at all.
+
+487
+00:58:07.890 --> 00:58:11.299
+Omar Mansour: And not only that, This still exists today.
+
+488
+00:58:11.990 --> 00:58:13.720
+Omar Mansour: But not in a laptop.
+
+489
+00:58:14.120 --> 00:58:23.980
+Omar Mansour: 16-bit systems may still exist today, maybe in a refrigerator, some Internet of Things IoT-type device. Has anyone heard of that term, Internet of Things?
+
+490
+00:58:24.730 --> 00:58:30.710
+Omar Mansour: IoT devices. These are very, very small computer systems to make your,
+
+491
+00:58:31.230 --> 00:58:38.919
+Omar Mansour: refrigerator, your coffee machine a bit smart. Now, in a coffee machine, nobody wants to put a big
+
+492
+00:58:39.330 --> 00:58:52.019
+Omar Mansour: you know, computer that is capable of doing AI, that is capable of running a lot of applications, is merely a coffee machine, or merely a refrigerator, you put a very small computer, like a 16-bit computer, okay?
+
+493
+00:58:52.850 --> 00:58:55.319
+Omar Mansour: How much memory can I have in a 16-bit system?
+
+494
+00:58:58.630 --> 00:59:01.040
+Omar Mansour: We have covered this in Lecture 1.
+
+495
+00:59:01.370 --> 00:59:06.159
+Omar Mansour: If I have a 16-bit system, that means my address can be no more than 16 bits.
+
+496
+00:59:08.550 --> 00:59:10.810
+Omar Mansour: You need to use a calculator to do this?
+
+497
+00:59:12.330 --> 00:59:16.619
+Omar Mansour: I don't think so, because we've emphasized before, you can do it in your head without a calculator.
+
+498
+00:59:16.740 --> 00:59:20.509
+Omar Mansour: How many… how much memory can I have in a 16-bit system?
+
+499
+00:59:21.470 --> 00:59:27.039
+Omar Mansour: 64… Yes, use a calculator. I didn't want you to use a calculator. 64.
+
+500
+00:59:27.750 --> 00:59:33.700
+Omar Mansour: Because 2 to the part of 16 is 2 to the power of 10, Without a calculator.
+
+501
+00:59:33.880 --> 00:59:37.120
+Omar Mansour: You don't need a calculator, it's 2 to the power of 16,
+
+502
+00:59:37.420 --> 00:59:41.710
+Omar Mansour: is 2 to the power of 10 multiplied by 2 to the power of 6. What is 2 to the power of 10?
+
+503
+00:59:41.850 --> 00:59:47.370
+Omar Mansour: It's a kilobyte. What is to the power of 20? It's a megabyte. What's to the part of 30?
+
+504
+00:59:47.760 --> 00:59:49.870
+Omar Mansour: It's a gigabyte, okay?
+
+505
+00:59:50.130 --> 00:59:53.039
+Omar Mansour: We know that already, you don't need to calculate it for that.
+
+506
+00:59:53.420 --> 00:59:55.739
+Omar Mansour: And you know that 2 to the power of 6 is…
+
+507
+00:59:56.730 --> 01:00:01.649
+Omar Mansour: 2x2x26 times, it is 64. That is 64 kilobytes.
+
+508
+01:00:02.120 --> 01:00:04.270
+Omar Mansour: It's a very small amount of memo, okay?
+
+509
+01:00:04.570 --> 01:00:07.170
+Omar Mansour: That is what 16-bit addresses give you.
+
+510
+01:00:07.930 --> 01:00:14.249
+Omar Mansour: Okay, now, I'm telling you here, in this particular example, to demonstrate how you create a page trace.
+
+511
+01:00:14.710 --> 01:00:22.710
+Omar Mansour: I'm using a page size, because my memory is 64 kilobytes, I'm using a page size that is 256 bytes.
+
+512
+01:00:23.310 --> 01:00:25.860
+Omar Mansour: And we have mentioned last week.
+
+513
+01:00:26.560 --> 01:00:34.020
+Omar Mansour: That every address, every virtual address that is 16 bits in this example, We have two fields.
+
+514
+01:00:34.720 --> 01:00:38.789
+Omar Mansour: two components, two fields. One field is called
+
+515
+01:00:41.520 --> 01:00:44.389
+Omar Mansour: The page number, another field is called offset.
+
+516
+01:00:45.620 --> 01:00:50.899
+Omar Mansour: How many bits do we have inside… in the offset for a 256 page?
+
+517
+01:00:51.660 --> 01:00:54.049
+Omar Mansour: A 256-byte page.
+
+518
+01:00:55.040 --> 01:00:56.920
+Omar Mansour: Would have how many bits?
+
+519
+01:00:57.420 --> 01:00:58.540
+Omar Mansour: For the offset.
+
+520
+01:00:58.790 --> 01:01:00.480
+Omar Mansour: 8.
+
+521
+01:01:01.180 --> 01:01:03.249
+Omar Mansour: And how did we compute that last week?
+
+522
+01:01:05.270 --> 01:01:07.520
+Omar Mansour: Log the page size.
+
+523
+01:01:07.770 --> 01:01:09.240
+Omar Mansour: Blockbase 2.
+
+524
+01:01:09.590 --> 01:01:13.450
+Omar Mansour: So 8 bits of the 16, the lower 8 bits.
+
+525
+01:01:13.990 --> 01:01:22.220
+Omar Mansour: are the offsets. The upper 8 bits are the page number. So this means all of you should be able to extract the page number from here.
+
+526
+01:01:22.650 --> 01:01:26.249
+Omar Mansour: Who can help me figure out what is the page number for this address?
+
+527
+01:01:30.540 --> 01:01:32.980
+Omar Mansour: What is the page number for this address right here?
+
+528
+01:01:33.420 --> 01:01:36.360
+Omar Mansour: Hexadecimal 0610.
+
+529
+01:01:39.980 --> 01:01:41.659
+Omar Mansour: You don't need a calculator.
+
+530
+01:01:42.810 --> 01:01:43.610
+Omar Mansour: Zero.
+
+531
+01:01:57.570 --> 01:02:00.599
+Omar Mansour: That address here. Where is the page number?
+
+532
+01:02:06.080 --> 01:02:09.949
+Omar Mansour: I mean, the pages are 256 bytes each.
+
+533
+01:02:10.630 --> 01:02:13.830
+Omar Mansour: And this is the whole address, the whole 16-bit address.
+
+534
+01:02:15.410 --> 01:02:20.549
+Omar Mansour: You split the address into two fields, the offset and the page number.
+
+535
+01:02:21.750 --> 01:02:25.629
+Omar Mansour: Some bits are gonna be the opposite, other bits are gonna be the page number.
+
+536
+01:02:36.260 --> 01:02:38.489
+Omar Mansour: So here's my address, 16 bits.
+
+537
+01:02:43.080 --> 01:02:48.469
+Omar Mansour: And I'm telling you, Something here is gonna be the offset.
+
+538
+01:02:48.960 --> 01:02:50.469
+Omar Mansour: within the page.
+
+539
+01:02:50.960 --> 01:02:57.380
+Omar Mansour: And some fields are going to be the page number. So the first thing I need to determine, what is the size of the offset?
+
+540
+01:02:58.650 --> 01:03:00.160
+Omar Mansour: He said it's AIDS.
+
+541
+01:03:00.460 --> 01:03:04.670
+Omar Mansour: Why? Because it's… logged.
+
+542
+01:03:04.820 --> 01:03:06.230
+Omar Mansour: Age.
+
+543
+01:03:08.490 --> 01:03:14.549
+Omar Mansour: the page size, log of 256 is 8, so it's 8 bits. So what is that field here? Bits? 0 through what?
+
+544
+01:03:17.020 --> 01:03:17.930
+Omar Mansour: So, 7.
+
+545
+01:03:19.160 --> 01:03:27.450
+Omar Mansour: And bits 8… 215 is the page number, so can you tell me now What is the page number?
+
+546
+01:03:27.620 --> 01:03:28.980
+Omar Mansour: for this address.
+
+547
+01:03:30.360 --> 01:03:34.700
+Omar Mansour: 6. Six, thank you so much. It took us a long time.
+
+548
+01:03:35.170 --> 01:03:37.239
+Omar Mansour: Hit a 6. Why is that?
+
+549
+01:03:37.930 --> 01:03:39.869
+Omar Mansour: It was every 4 bits.
+
+550
+01:03:44.510 --> 01:03:48.110
+Omar Mansour: As we mentioned in Lecture 1, every 4 bits.
+
+551
+01:03:49.330 --> 01:03:55.760
+Omar Mansour: map to a hexadecimal digit. Every four binary bits map to a single hexadecimal digit. Why?
+
+552
+01:03:56.640 --> 01:04:10.560
+Omar Mansour: Because hexadecimal digits can take any value from 0 to 15. Actually, 0 to 9, and then A, B, C, D, E, F. Any of 16 different values. By the same argument, 4 binary bits can take any
+
+553
+01:04:10.690 --> 01:04:13.140
+Omar Mansour: Indeed, any of 16 different values.
+
+554
+01:04:13.990 --> 01:04:21.159
+Omar Mansour: 3 bits can take any of 8 different values, 2 bits can take any of 4 different values. Every bit is one of two possibilities only.
+
+555
+01:04:22.550 --> 01:04:28.950
+Omar Mansour: So this means this could be 06, 1-0.
+
+556
+01:04:31.100 --> 01:04:37.530
+Omar Mansour: So this one will be 0001, 000. What is the 6? 0110.
+
+557
+01:04:38.860 --> 01:04:41.069
+Omar Mansour: In… in Binance, okay?
+
+558
+01:04:41.760 --> 01:04:47.330
+Omar Mansour: Again, you don't need a calculator at all. At all. All you have to do is just visualize
+
+559
+01:04:47.740 --> 01:04:53.350
+Omar Mansour: The bits, and the fact that every hexadecimal digit maps to 4 bits is that simple.
+
+560
+01:04:53.940 --> 01:04:57.510
+Omar Mansour: So given that now we know how to extract the page number.
+
+561
+01:04:57.670 --> 01:05:00.800
+Omar Mansour: In a system that has a page size of 256,
+
+562
+01:05:01.800 --> 01:05:06.920
+Omar Mansour: And here's a hint. In the exam, in the final, I'll be giving you a system
+
+563
+01:05:07.460 --> 01:05:18.770
+Omar Mansour: Maybe I give you a 32-bit system, maybe a 16-bit, maybe a 24-bit system. I will tell you the size of my page, and then I will give you an address and tell you… and ask you to tell me the page number.
+
+564
+01:05:19.370 --> 01:05:22.050
+Omar Mansour: I mean, I even asked you to tell me what the offset is.
+
+565
+01:05:23.350 --> 01:05:25.849
+Omar Mansour: So please, be alert to that.
+
+566
+01:05:27.190 --> 01:05:28.670
+Omar Mansour: Let's examine this.
+
+567
+01:05:29.700 --> 01:05:33.989
+Omar Mansour: This is… these are the virtual addresses produced by the system.
+
+568
+01:05:34.820 --> 01:05:38.379
+Omar Mansour: address is produced by the CPU, address is produced by your process.
+
+569
+01:05:40.680 --> 01:05:52.690
+Omar Mansour: Every address here is for one of two reasons. Either for accessing a variable, or for fetching the next machine instruction. That is why you access the main memory. The main memory contains machine instructions.
+
+570
+01:05:52.710 --> 01:06:04.170
+Omar Mansour: as well as variables, could be constant variables, but there are variables. Local variables, global variables, they are variables. You're either accessing or fetching a machine instruction, or accessing a variable.
+
+571
+01:06:04.200 --> 01:06:06.360
+Omar Mansour: Possibly to read or write.
+
+572
+01:06:06.460 --> 01:06:08.689
+Omar Mansour: Using load and store instructions.
+
+573
+01:06:09.090 --> 01:06:21.490
+Omar Mansour: For example, I may be accessing a machine instruction, then accessing a variable, accessing the next machine instruction, then a variable, then the next machine instruction, the next machine instruction, the next machine instruction.
+
+574
+01:06:21.620 --> 01:06:26.689
+Omar Mansour: Back again to the first one, and then accessing a variable, the second, then a variable, and so on.
+
+575
+01:06:28.720 --> 01:06:29.750
+Omar Mansour: Okay.
+
+576
+01:06:31.890 --> 01:06:37.540
+Omar Mansour: As an alertness and a weakness test, How do you know
+
+577
+01:06:38.230 --> 01:06:46.629
+Omar Mansour: How does the CPU know or keep track of the next machine instruction? How does it know where to get the next machine instruction from?
+
+578
+01:06:46.750 --> 01:06:49.470
+Omar Mansour: It uses a register inside the CPU,
+
+579
+01:06:50.610 --> 01:06:54.630
+Omar Mansour: That tells you where the next machine instruction is in the main memory.
+
+580
+01:06:54.750 --> 01:06:57.070
+Omar Mansour: Who remembers the name of that register?
+
+581
+01:07:01.510 --> 01:07:03.310
+Omar Mansour: If you know, raise your hand.
+
+582
+01:07:07.670 --> 01:07:13.220
+Omar Mansour: the register inside the CPU that keeps track Of the next machine instruction.
+
+583
+01:07:14.300 --> 01:07:17.650
+Omar Mansour: Huh? Lucrum counter.
+
+584
+01:07:18.760 --> 01:07:22.810
+Omar Mansour: The program counter, that is the name of the register. Sometimes it's called…
+
+585
+01:07:23.170 --> 01:07:30.139
+Omar Mansour: Depends on where you studied before. It is the program counter, but it's also sometimes called the instruction pointer.
+
+586
+01:07:31.250 --> 01:07:40.080
+Omar Mansour: Both names are correct. It depends on where you studied. It doesn't matter, they both mean two terms for the same exact thing. Program counter. I use program counter.
+
+587
+01:07:40.340 --> 01:07:43.800
+Omar Mansour: Some of you might have encountered another name called Instruction Point.
+
+588
+01:07:44.780 --> 01:07:47.849
+Omar Mansour: Very good. Okay, so let's examine this.
+
+589
+01:07:48.520 --> 01:07:58.389
+Omar Mansour: Tracing of a program that is running, fetching machine instruction, fetching a variable or accessing a variable, fetching another machine instruction, then accessing another variable, and so on.
+
+590
+01:07:59.700 --> 01:08:10.130
+Omar Mansour: To… The first question is, how do I extract every virtual address Produced by the program.
+
+591
+01:08:10.950 --> 01:08:12.180
+Omar Mansour: How do I do that?
+
+592
+01:08:12.520 --> 01:08:17.819
+Omar Mansour: I need to run the program, of course. Here's the first hint. I need to run the program. When it is running.
+
+593
+01:08:18.279 --> 01:08:24.220
+Omar Mansour: I need to trace the addresses produced. How do I do it? Well, there are two ways of doing this.
+
+594
+01:08:27.390 --> 01:08:31.069
+Omar Mansour: And you will need to learn this if you're going to be doing research.
+
+595
+01:08:31.330 --> 01:08:33.660
+Omar Mansour: In this field of memory management.
+
+596
+01:08:33.920 --> 01:08:36.249
+Omar Mansour: If you're doing that, then you need to learn how to do it.
+
+597
+01:08:36.529 --> 01:08:39.239
+Omar Mansour: One way of doing it is the difficult way.
+
+598
+01:08:39.850 --> 01:08:43.690
+Omar Mansour: Which is not the typical way, but it is the difficult way, and that is…
+
+599
+01:08:44.310 --> 01:08:49.580
+Omar Mansour: using a device that is called a logic analyzer. What is that device? It's a device
+
+600
+01:08:50.490 --> 01:08:55.060
+Omar Mansour: you open your laptop, you plug that device into your CPU somewhere.
+
+601
+01:08:55.680 --> 01:09:00.760
+Omar Mansour: That device is going to record every address that a process has produced.
+
+602
+01:09:01.140 --> 01:09:04.970
+Omar Mansour: That device is called the Logic Analyzer, and it's gonna do a program tree.
+
+603
+01:09:06.290 --> 01:09:08.779
+Omar Mansour: That is the very, very, very difficult way.
+
+604
+01:09:09.310 --> 01:09:13.520
+Omar Mansour: Okay? There's an easier way, which is to run a simulator.
+
+605
+01:09:13.729 --> 01:09:16.769
+Omar Mansour: Something like a virtual machine, a simulator.
+
+606
+01:09:17.380 --> 01:09:23.600
+Omar Mansour: And the simulator for a particular CPU is then going to produce those addresses
+
+607
+01:09:24.750 --> 01:09:27.480
+Omar Mansour: And it's gonna record them and give you that trick.
+
+608
+01:09:28.439 --> 01:09:29.390
+Omar Mansour: Very good.
+
+609
+01:09:30.050 --> 01:09:32.179
+Omar Mansour: This is not the page praise.
+
+610
+01:09:32.490 --> 01:09:45.619
+Omar Mansour: The page trace means I'm going to extract the page numbers, for example, in here we have page 1 for this 256 byte pages, and then page 4, and then page 1 again, and then 6. So I have pages 1, then…
+
+611
+01:09:45.800 --> 01:09:50.580
+Omar Mansour: I record that, 104. Pages 106, I record that, 106.
+
+612
+01:09:50.700 --> 01:09:54.850
+Omar Mansour: And then I have page 1, page 1, page 1, page 1, 4 times.
+
+613
+01:09:55.380 --> 01:09:57.390
+Omar Mansour: I'm gonna record it only once.
+
+614
+01:09:57.810 --> 01:10:11.329
+Omar Mansour: Repeated access to the same page will be recorded only once in the page phrase. Be aware of that. So the page phrase does not keep repeating accesses to the same page again and again, only repeats it once.
+
+615
+01:10:14.130 --> 01:10:18.960
+Omar Mansour: And I keep going all the way until I… until the end, until I produce all
+
+616
+01:10:21.490 --> 01:10:25.639
+Omar Mansour: The pages, and this will be my page trace, also known as the reference frame.
+
+617
+01:10:26.460 --> 01:10:30.149
+Omar Mansour: Very good. So that's the first thing we need to know. The second thing we need to know
+
+618
+01:10:30.960 --> 01:10:35.310
+Omar Mansour: In order to evaluate things, is how does the page replacement happen?
+
+619
+01:10:36.660 --> 01:10:39.430
+Omar Mansour: If there are no free frames into…
+
+620
+01:10:39.620 --> 01:10:47.019
+Omar Mansour: for my process, then we have to evict… we're not going to terminate the process, we're going to have to find a victim page and evict that victim page.
+
+621
+01:10:47.980 --> 01:10:53.049
+Omar Mansour: one way… For selecting a page to evict is to look at the modify bit.
+
+622
+01:10:53.730 --> 01:10:55.389
+Omar Mansour: We have mentioned before.
+
+623
+01:10:55.680 --> 01:11:01.359
+Omar Mansour: Pages that are modifiable are pages that are not read-only, pages that are read and write.
+
+624
+01:11:01.820 --> 01:11:03.799
+Omar Mansour: Pages that are modifiable.
+
+625
+01:11:04.850 --> 01:11:12.010
+Omar Mansour: would have, or possibly may have, variables, local, global, it doesn't matter, or even dynamic variables.
+
+626
+01:11:12.440 --> 01:11:14.060
+Omar Mansour: That have been modified.
+
+627
+01:11:15.310 --> 01:11:18.379
+Omar Mansour: And… This means…
+
+628
+01:11:21.140 --> 01:11:27.240
+Omar Mansour: If I have a page here that pertains to variables, and the variables have been modified, this means the copy of that page
+
+629
+01:11:30.250 --> 01:11:48.360
+Omar Mansour: may be different from the copy that is in the backing store. This page may be different, because it contains variables. As your process runs, the variables have been modified, so the copy in the backing store may mismatch the copy that's in the main memory. Now, if I wish to evict this page.
+
+630
+01:11:48.590 --> 01:11:50.440
+Omar Mansour: I have to look at…
+
+631
+01:11:50.920 --> 01:11:57.390
+Omar Mansour: a bit in the page table that is called the modify bit. It tells me whether the page has been modified or not.
+
+632
+01:11:58.150 --> 01:12:02.990
+Omar Mansour: If the page has been modified, then…
+
+633
+01:12:03.490 --> 01:12:12.059
+Omar Mansour: the bit would be a 1. It means I have to then, if I wish to evict the page, I have to copy it into secondary storage, I have to swap it out.
+
+634
+01:12:12.600 --> 01:12:16.709
+Omar Mansour: If the page has not been modified, I'm gonna call that a clean page.
+
+635
+01:12:16.940 --> 01:12:23.459
+Omar Mansour: If the page has not been modified, that means the information in the page Page 2.
+
+636
+01:12:23.800 --> 01:12:35.639
+Omar Mansour: that resides in frame 6. The information in the page matches the information in the secondary storage, because the page has not been modified, then I don't need to save it into secondary storage. It has never been changed in the first place.
+
+637
+01:12:35.780 --> 01:12:37.530
+Omar Mansour: then I don't need to swap it out.
+
+638
+01:12:38.400 --> 01:12:39.990
+Omar Mansour: So keep that in mind.
+
+639
+01:12:40.180 --> 01:12:42.639
+Omar Mansour: So now we can start evaluating things.
+
+640
+01:12:43.510 --> 01:12:45.460
+Omar Mansour: How does page replacement happen?
+
+641
+01:12:46.760 --> 01:12:57.949
+Omar Mansour: I'm gonna go through this with an example. Again, a trivial example for demonstrations only, not a real-life example at all. I have a memory with only 8 frames, that's one heck of a small memory.
+
+642
+01:12:58.620 --> 01:13:03.420
+Omar Mansour: Two of them allocated for the kernel. Sometimes it's also called the monitor.
+
+643
+01:13:04.230 --> 01:13:10.869
+Omar Mansour: never let go of its pages. You don't evict parallel pages. It just doesn't happen, okay?
+
+644
+01:13:12.700 --> 01:13:15.709
+Omar Mansour: At least that… Core of the kernel.
+
+645
+01:13:16.240 --> 01:13:17.659
+Omar Mansour: So what happens here?
+
+646
+01:13:17.900 --> 01:13:20.740
+Omar Mansour: Now I have only 6 pages remaining.
+
+647
+01:13:21.110 --> 01:13:24.179
+Omar Mansour: But I have two processes, each with 4 pages.
+
+648
+01:13:25.400 --> 01:13:35.779
+Omar Mansour: So I'm going to locate 3 pages for one process, and 3 frames for one process, and 3 frames for another process. The first process has its first 3 pages, pages 0, 1, and 2.
+
+649
+01:13:36.110 --> 01:13:47.209
+Omar Mansour: with the present bit being at 1, meaning the frames, meaning these three pages occupy frames, 3, 4, and 5. Frames 3, 4, and 5 for the first process. Frames…
+
+650
+01:13:48.180 --> 01:13:51.080
+Omar Mansour: to… 6 and 7.
+
+651
+01:13:51.590 --> 01:13:53.000
+Omar Mansour: For the second process.
+
+652
+01:13:53.430 --> 01:13:56.110
+Omar Mansour: And for the second process, the second page.
+
+653
+01:13:56.740 --> 01:13:59.750
+Omar Mansour: In the page table is not memory resonant.
+
+654
+01:13:59.860 --> 01:14:02.960
+Omar Mansour: So every process has a page that is not in the main memory.
+
+655
+01:14:03.400 --> 01:14:05.810
+Omar Mansour: Why? Because we just don't have enough memory.
+
+656
+01:14:06.150 --> 01:14:07.569
+Omar Mansour: We just don't have…
+
+657
+01:14:07.830 --> 01:14:24.320
+Omar Mansour: enough available frames. We only have 6 frames, 3 to the first process, 3 to the second process, so every process is going to have one of its pages that is not in the main memory, and that is con… that is completely okay. That is the concept of demand paging. You partially load the process.
+
+658
+01:14:25.270 --> 01:14:30.089
+Omar Mansour: Okay, so now, the moment… Let's say the first process.
+
+659
+01:14:30.410 --> 01:14:33.630
+Omar Mansour: Tries to access that page, page number 3.
+
+660
+01:14:34.190 --> 01:14:36.110
+Omar Mansour: This is gonna trigger a page fault.
+
+661
+01:14:38.820 --> 01:14:45.620
+Omar Mansour: So when this happens, The process has to evict, because it's only allocated 3 frames.
+
+662
+01:14:45.790 --> 01:14:52.950
+Omar Mansour: it wants to access the fourth one. To test to evict… test to evict one of the pages.
+
+663
+01:14:53.130 --> 01:14:56.189
+Omar Mansour: To clear up. To free up a frame.
+
+664
+01:14:56.620 --> 01:14:59.100
+Omar Mansour: Because all of the frames are being used.
+
+665
+01:14:59.280 --> 01:15:17.090
+Omar Mansour: We are executing here, we are executing in the second page, page 1, and we are executing page 1 that is loaded in frame 4. This is the machine instruction we're executing. It says load M. We wish to access a variable, M, in the final page.
+
+666
+01:15:19.310 --> 01:15:23.039
+Omar Mansour: This dictates that we have to evict one of the three pages.
+
+667
+01:15:24.510 --> 01:15:26.650
+Omar Mansour: To get a free frame.
+
+668
+01:15:27.040 --> 01:15:28.799
+Omar Mansour: Which one do we choose?
+
+669
+01:15:29.090 --> 01:15:31.300
+Omar Mansour: I have 3 choices. I can evict.
+
+670
+01:15:33.460 --> 01:15:36.050
+Omar Mansour: The first page, or the second page, or the third.
+
+671
+01:15:37.470 --> 01:15:43.700
+Omar Mansour: So, we're gonna learn, right now, How to evict a beach.
+
+672
+01:15:46.460 --> 01:15:51.269
+Omar Mansour: And… Actually, we discussed this already, so I'm gonna move on.
+
+673
+01:15:53.990 --> 01:15:57.109
+Omar Mansour: The first method I wish to talk about is
+
+674
+01:15:57.230 --> 01:15:59.560
+Omar Mansour: I evict the page that is the oldest.
+
+675
+01:16:00.100 --> 01:16:04.169
+Omar Mansour: evicting the oldest page of the process. How do we do it? Well.
+
+676
+01:16:04.290 --> 01:16:07.700
+Omar Mansour: I'm gonna first… I'm gonna use a first-in, first-out algorithm.
+
+677
+01:16:07.910 --> 01:16:10.280
+Omar Mansour: The first page that was loaded
+
+678
+01:16:10.760 --> 01:16:13.910
+Omar Mansour: It's the oldest page. That is the page about to evict.
+
+679
+01:16:15.710 --> 01:16:20.600
+Omar Mansour: I'm gonna use a reference ring to evaluate this…
+
+680
+01:16:20.930 --> 01:16:25.029
+Omar Mansour: method, this algorithm. First in, first out algorithm.
+
+681
+01:16:26.320 --> 01:16:34.419
+Omar Mansour: I'm gonna assume, just like this one, I'm given 3 frames, but I'm gonna assume my process has 8 pages.
+
+682
+01:16:34.980 --> 01:16:38.230
+Omar Mansour: And this is the page trace.
+
+683
+01:16:38.790 --> 01:16:40.520
+Omar Mansour: And I'm going to evaluate.
+
+684
+01:16:41.120 --> 01:16:47.340
+Omar Mansour: PageRace is just pages extracted, without repeating, pages extracted
+
+685
+01:16:47.760 --> 01:16:52.039
+Omar Mansour: From running a program, a test program, called a benchmark.
+
+686
+01:16:52.670 --> 01:16:59.180
+Omar Mansour: we're evaluating The performance of this page replacement algorithm.
+
+687
+01:17:01.110 --> 01:17:14.639
+Omar Mansour: So, at the beginning, I'm gonna use the concept of pure demand paging, and in pure demand paging, by the way, if I don't mention otherwise, you always have to assume pure demand paging, meaning the process starts
+
+688
+01:17:14.960 --> 01:17:26.429
+Omar Mansour: as we mentioned last week, the process starts without any of its pages loaded into memory. That's how we start. This is my program, it is going to start executing, it's going to become a process.
+
+689
+01:17:26.840 --> 01:17:35.090
+Omar Mansour: We start with trying to access page 7, and in pure demand paging, none of the pages are loaded at the beginning.
+
+690
+01:17:36.200 --> 01:17:38.109
+Omar Mansour: If none of the pages are loaded.
+
+691
+01:17:38.600 --> 01:17:42.110
+Omar Mansour: When it starts executing page 7, on page 7.
+
+692
+01:17:42.260 --> 01:17:46.779
+Omar Mansour: Would this cause a page fault, or would it be found in the main memory?
+
+693
+01:17:48.470 --> 01:17:54.469
+Omar Mansour: It will cause a page fault, because none of the pages are in the memory. That's fine.
+
+694
+01:17:55.240 --> 01:17:58.060
+Omar Mansour: I tried to access page 7,
+
+695
+01:17:58.690 --> 01:18:13.570
+Omar Mansour: This triggers a page fault, these are my frames, I load page 7. Then I try to access 0, it causes a page fault, then I load page 0 to the second frame available to my process, then I try to access page 1, a third page fault.
+
+696
+01:18:14.040 --> 01:18:16.270
+Omar Mansour: I load it into a frame.
+
+697
+01:18:16.970 --> 01:18:21.070
+Omar Mansour: And now, I've consumed all my frames, and I have 3 page folds already.
+
+698
+01:18:21.490 --> 01:18:23.519
+Omar Mansour: I tried to access page 2,
+
+699
+01:18:23.680 --> 01:18:31.329
+Omar Mansour: Now I have 3 frames in my main memory containing page 0, 1, and 7, but I wish to access page 2.
+
+700
+01:18:31.880 --> 01:18:34.850
+Omar Mansour: And I'm not going to be giving more frames to the process.
+
+701
+01:18:35.310 --> 01:18:37.750
+Omar Mansour: The process will stick to 3 frames.
+
+702
+01:18:38.350 --> 01:18:48.720
+Omar Mansour: And the process wants to execute, maybe wants to access a variable, maybe wants to fetch an instruction, either one of the two, from page 2.
+
+703
+01:18:49.770 --> 01:18:51.770
+Omar Mansour: Page 2 is not in my main memory.
+
+704
+01:18:52.050 --> 01:18:58.910
+Omar Mansour: But I have to, you know, I have to be able to access page 2, or else I won't be able to proceed with the process.
+
+705
+01:19:00.820 --> 01:19:03.449
+Omar Mansour: So we have to evict one of these.
+
+706
+01:19:04.110 --> 01:19:10.460
+Omar Mansour: I have pages 7, 0, and 1. I'm gonna evict one of them based on first in.
+
+707
+01:19:13.500 --> 01:19:16.309
+Omar Mansour: First, out. Out meaning evicted.
+
+708
+01:19:16.880 --> 01:19:22.290
+Omar Mansour: Which page came in out of the three? I have 7, 0, and 1. Which one came in first?
+
+709
+01:19:23.100 --> 01:19:32.609
+Omar Mansour: 7. That's the first N, so I'm gonna kick it out. 7 gets evicted, 2 gets… so I evict a page, I swap out.
+
+710
+01:19:33.180 --> 01:19:34.829
+Omar Mansour: And I swap in page 2.
+
+711
+01:19:36.420 --> 01:19:44.500
+Omar Mansour: Now I have 2, 0, and 1, and I'm trying to access page 0. I access page 0 for one of two things, either for fetching the next machine instruction.
+
+712
+01:19:44.700 --> 01:19:47.729
+Omar Mansour: Which is typically in the program counter, or…
+
+713
+01:19:48.620 --> 01:19:50.370
+Omar Mansour: Maybe I wish to access a variable.
+
+714
+01:19:51.770 --> 01:19:54.719
+Omar Mansour: Page 0, is it memory resident or not?
+
+715
+01:19:55.030 --> 01:20:00.690
+Omar Mansour: It is memory resident, because I have 3 frames, P0 occupies one of them.
+
+716
+01:20:01.470 --> 01:20:04.730
+Omar Mansour: So this is not going to cause a page fault.
+
+717
+01:20:05.230 --> 01:20:08.709
+Omar Mansour: If it's not gonna cause a page fault, I'm not gonna be drawing the frames again.
+
+718
+01:20:09.480 --> 01:20:11.609
+Omar Mansour: I'm only gonna be drawing the frames.
+
+719
+01:20:11.810 --> 01:20:15.729
+Omar Mansour: when there's two page faults, then I can go ahead and count how many page faults did we have.
+
+720
+01:20:17.370 --> 01:20:22.200
+Omar Mansour: The access to page 0 did not cause a page fault. Now I'm going to have to access page 3,
+
+721
+01:20:22.480 --> 01:20:30.029
+Omar Mansour: So page 3 is going to say, okay, page 3 is not memory resident, I have 3 frames for this process, frames 2, 0, and 1, page 3…
+
+722
+01:20:30.820 --> 01:20:32.320
+Omar Mansour: Doesn't throw any of them.
+
+723
+01:20:33.580 --> 01:20:39.699
+Omar Mansour: Page 3 is not in any of the frames. So now I have to pick one to evict. I have 2,0 and 1.
+
+724
+01:20:40.210 --> 01:20:41.699
+Omar Mansour: Which one is the oldest?
+
+725
+01:20:42.450 --> 01:20:46.740
+Omar Mansour: Is it 0, or 2, or 1? Which one is the oldest? Which one came in first?
+
+726
+01:20:49.970 --> 01:20:53.900
+Omar Mansour: Zero. Zero is the oldest, because it came in right here.
+
+727
+01:20:54.050 --> 01:20:58.009
+Omar Mansour: Yeah, I used it here, but it arrived here. It's first in…
+
+728
+01:20:58.140 --> 01:21:01.489
+Omar Mansour: The first pay, the first in, the first one that got in.
+
+729
+01:21:03.750 --> 01:21:06.039
+Omar Mansour: Okay, so it is the oldest.
+
+730
+01:21:06.360 --> 01:21:11.689
+Omar Mansour: Page 0 has been there for a long time, so first in is first evicted.
+
+731
+01:21:12.480 --> 01:21:17.430
+Omar Mansour: So I'm gonna kick page 0 out, so now I can load page 3 in its place.
+
+732
+01:21:18.040 --> 01:21:23.649
+Omar Mansour: And then I move on with executing the page space, and the next thing I know is a real bummer.
+
+733
+01:21:24.600 --> 01:21:26.399
+Omar Mansour: Page zero is needed again.
+
+734
+01:21:27.820 --> 01:21:30.159
+Omar Mansour: I just evicted page zero.
+
+735
+01:21:30.690 --> 01:21:33.460
+Omar Mansour: Only to need it on the… on the next.
+
+736
+01:21:33.830 --> 01:21:35.460
+Omar Mansour: Access to our page.
+
+737
+01:21:37.060 --> 01:21:46.280
+Omar Mansour: What a wrong choice that I made previously. Maybe evicting page zero was not the best choice, because now I'm going to have another page fault.
+
+738
+01:21:46.630 --> 01:21:53.259
+Omar Mansour: And I'm gonna see which one is the oldest. 3 was not the oldest. 3 was just… just came in in the prior cycle.
+
+739
+01:21:53.930 --> 01:21:58.959
+Omar Mansour: Is zero the oldest? Well, yeah, but zero is not here. I need to evict 1, 2, or 3.
+
+740
+01:22:00.010 --> 01:22:04.580
+Omar Mansour: Which one is the oldest? I think one is the oldest. I evict page 1, and I look page 0.
+
+741
+01:22:05.240 --> 01:22:09.269
+Omar Mansour: Okay? That is how first in, first out works.
+
+742
+01:22:09.480 --> 01:22:12.499
+Omar Mansour: The oldest page, Gets out first.
+
+743
+01:22:13.050 --> 01:22:19.450
+Omar Mansour: And I keep going with this all the way until I finish the page trace, and then, because I only listed
+
+744
+01:22:19.870 --> 01:22:33.069
+Omar Mansour: I only drew the frames only when there is a page fault, so I can count 1, 2, 3, 4, 5, 6, 7, 8, 9… well, 4 and 6 is 10, 11, 12, and 3, that is 15. I had 15 page faults.
+
+745
+01:22:34.090 --> 01:22:35.070
+Omar Mansour: Okay.
+
+746
+01:22:36.510 --> 01:22:44.299
+Omar Mansour: Can I optimize on this behavior? I can tell you I can, because maybe I made the wrong decision here, and I made it a few times, actually.
+
+747
+01:22:46.130 --> 01:22:50.260
+Omar Mansour: In many cases, I evicted a page only to read it again immediately.
+
+748
+01:22:50.910 --> 01:22:53.960
+Omar Mansour: Maybe I should not have evicted page 0.
+
+749
+01:22:55.130 --> 01:23:03.269
+Omar Mansour: That wouldn't have been a good idea. Maybe a better idea is to evict another page. So here is the thing. I'm gonna tell you what the optimal
+
+750
+01:23:04.080 --> 01:23:05.469
+Omar Mansour: Algorithm would be.
+
+751
+01:23:05.920 --> 01:23:17.930
+Omar Mansour: What is the optimal means minimizes? What is the algorithm that minimizes the number of page faults? Because that is the whole concept here. That's all we're doing now. Finding an algorithm
+
+752
+01:23:18.260 --> 01:23:20.690
+Omar Mansour: That results in the smallest
+
+753
+01:23:21.090 --> 01:23:28.819
+Omar Mansour: amount of page faults, so I can have the lowest possible page fault rate, page fault probability, they both be the same thing.
+
+754
+01:23:30.290 --> 01:23:32.589
+Omar Mansour: I need to minimize the page faults.
+
+755
+01:23:33.970 --> 01:23:38.110
+Omar Mansour: So I'm gonna say, here's the optimal, okay? The optimal is…
+
+756
+01:23:38.250 --> 01:23:49.260
+Omar Mansour: Here, when I made this decision to evict page zero, that was the wrong decision, because I'm going to need it again immediately. So the optimal is, to minimize the page fault, is to pick a page
+
+757
+01:23:49.700 --> 01:23:51.369
+Omar Mansour: that I'm never gonna need.
+
+758
+01:23:52.110 --> 01:23:53.070
+Omar Mansour: Okay.
+
+759
+01:23:53.430 --> 01:24:02.259
+Omar Mansour: If I never need the page again, and I evict it, then evicting it will never have any consequences, because I will never need it again. Unfortunately, that is not possible.
+
+760
+01:24:02.390 --> 01:24:07.569
+Omar Mansour: So, the optimal… I'm not gonna make the page fold zero, I'm gonna make it minimum.
+
+761
+01:24:07.700 --> 01:24:10.610
+Omar Mansour: The optimal here is to pick a page to evict.
+
+762
+01:24:10.810 --> 01:24:16.670
+Omar Mansour: that I'm not gonna need it for as long as possible. That means for as long as possible, I'm not gonna have a page fault.
+
+763
+01:24:16.800 --> 01:24:21.769
+Omar Mansour: So which is the page out of these three that I'm not gonna need
+
+764
+01:24:21.930 --> 01:24:29.220
+Omar Mansour: For as long as possible. I have two, zero, and 1. Okay, let's take a look. I'm right here.
+
+765
+01:24:29.350 --> 01:24:38.200
+Omar Mansour: Let's take a look at 0, 1, and 2.0, I'm gonna need it immediately. I need a page that I'm not gonna need for the longest time. So 0 is not a good candidate.
+
+766
+01:24:38.310 --> 01:24:49.880
+Omar Mansour: 2 is right there, but 1 is over there. 1 is the page that I'm not gonna need for the longest time. That means I'm gonna minimize my page faults. So…
+
+767
+01:24:49.990 --> 01:24:54.150
+Omar Mansour: Picking page number one means it is the optimal algorithm.
+
+768
+01:24:54.410 --> 01:25:00.549
+Omar Mansour: And it is the algorithm that searches for the maximum forward distance from our present time.
+
+769
+01:25:01.670 --> 01:25:04.990
+Omar Mansour: That is the optimal algorithm, that is the optimal choice.
+
+770
+01:25:05.680 --> 01:25:07.000
+Omar Mansour: But there's a problem.
+
+771
+01:25:07.900 --> 01:25:09.150
+Omar Mansour: Here's the problem.
+
+772
+01:25:09.620 --> 01:25:15.230
+Omar Mansour: The kernel, so this is, okay, it's very nice when you have a page trace, when you're trying to evaluate an algorithm.
+
+773
+01:25:15.450 --> 01:25:16.820
+Omar Mansour: after the fact.
+
+774
+01:25:17.110 --> 01:25:19.690
+Omar Mansour: In simulations, it's fantastic.
+
+775
+01:25:20.020 --> 01:25:22.859
+Omar Mansour: But in real life, when you're running this on the kernel.
+
+776
+01:25:23.440 --> 01:25:28.859
+Omar Mansour: The kernel has to make a decision right at this instance of time.
+
+777
+01:25:28.980 --> 01:25:32.009
+Omar Mansour: The kernel cannot do time travel forward.
+
+778
+01:25:32.440 --> 01:25:34.560
+Omar Mansour: To see what's gonna happen in the future.
+
+779
+01:25:34.830 --> 01:25:38.119
+Omar Mansour: And then time travel backwards to make the decision.
+
+780
+01:25:38.710 --> 01:25:44.160
+Omar Mansour: The kernel is incapable of time traveling. In fact, no one is incapable of time traveling at this point.
+
+781
+01:25:45.500 --> 01:25:48.300
+Omar Mansour: So the optimal algorithm is fantastic.
+
+782
+01:25:48.470 --> 01:25:51.849
+Omar Mansour: But it's not implementable. It's only a theoretical system.
+
+783
+01:25:52.120 --> 01:25:57.430
+Omar Mansour: Why? Because time travel doesn't exist. Just like we did with the schedulers.
+
+784
+01:25:57.700 --> 01:26:13.149
+Omar Mansour: Just like we've emphasized that the shortest drop-first scheduling algorithm required that we know the burst time of a process, meaning the burst time of the process signifies the request, or an I.O. request, because we cannot predict the future.
+
+785
+01:26:13.290 --> 01:26:21.329
+Omar Mansour: Unless we analyze the source code, and still you still cannot predict it, because it might depend on user input, it might depend on other events. Impossible to predict.
+
+786
+01:26:22.430 --> 01:26:24.919
+Omar Mansour: And we cannot look to the future and come back.
+
+787
+01:26:25.720 --> 01:26:31.220
+Omar Mansour: So what did we do with the schedulers? If we could not predict the shortest drop first.
+
+788
+01:26:31.660 --> 01:26:35.069
+Omar Mansour: Which is an optimal algorithm for the wait times.
+
+789
+01:26:36.270 --> 01:26:42.140
+Omar Mansour: What did we do? If we cannot time travel forward, we did something instead. What was it?
+
+790
+01:26:43.200 --> 01:26:44.349
+Omar Mansour: We'll just cancel.
+
+791
+01:26:45.020 --> 01:26:46.799
+Omar Mansour: Prediction. We need prediction.
+
+792
+01:26:46.960 --> 01:26:57.639
+Omar Mansour: We use prior history to predict the future. Not 100% accurate prediction, but it's better than nothing. We're gonna do the same exact thing. So if the optimal algorithm
+
+793
+01:26:59.790 --> 01:27:06.590
+Omar Mansour: It's an algorithm that picks a page for eviction, for example, I'm going to be evicting page 1,
+
+794
+01:27:06.910 --> 01:27:14.659
+Omar Mansour: Because it's the page with the maximum forward distance. That is the optimal algorithm. That is the one that minimizes the page fault.
+
+795
+01:27:15.660 --> 01:27:21.370
+Omar Mansour: If I can do that, we're golden, but unfortunately, we're gonna do time travel, so I have to try and estimate
+
+796
+01:27:21.730 --> 01:27:23.040
+Omar Mansour: I have to predict.
+
+797
+01:27:23.160 --> 01:27:25.020
+Omar Mansour: Based on prior information.
+
+798
+01:27:26.210 --> 01:27:32.760
+Omar Mansour: Based on prior history, I'm gonna use that to predict which page?
+
+799
+01:27:33.020 --> 01:27:36.710
+Omar Mansour: will be used Furthest from the current time.
+
+800
+01:27:37.750 --> 01:27:39.360
+Omar Mansour: How do I predict? Well.
+
+801
+01:27:39.750 --> 01:27:50.330
+Omar Mansour: It's not an accurate prediction, but it's better than nothing. I'm gonna use something that is called Least Recently Used Algorithm. So the least recently used algorithm
+
+802
+01:27:50.710 --> 01:27:53.600
+Omar Mansour: It's going to look… In the past.
+
+803
+01:27:54.060 --> 01:27:57.949
+Omar Mansour: And I assume… The present is going to be similar to the past.
+
+804
+01:27:58.490 --> 01:28:01.349
+Omar Mansour: Just like we did with the schedulers.
+
+805
+01:28:02.160 --> 01:28:08.549
+Omar Mansour: We're gonna time travel, we're gonna have to use the past information to be indicative of what happens in the future.
+
+806
+01:28:08.840 --> 01:28:15.790
+Omar Mansour: So, instead of looking for the maximum forward distance, like, optimal.
+
+807
+01:28:18.070 --> 01:28:29.090
+Omar Mansour: the page that is not going to be used anytime soon, that is going to be used the furthest in the future, I'm going to use the opposite. I'm going to find the page that was used the furthest in the past.
+
+808
+01:28:30.080 --> 01:28:32.200
+Omar Mansour: least recently used.
+
+809
+01:28:33.930 --> 01:28:35.989
+Omar Mansour: So, at this point.
+
+810
+01:28:37.720 --> 01:28:50.880
+Omar Mansour: I'm gonna make the decision of saying, okay, okay, I have pages 2,0 and 1 that are loaded in my main memory. I have to pick one of them to evict. I'm gonna look at the past and assume the present is gonna follow the past.
+
+811
+01:28:51.010 --> 01:29:03.230
+Omar Mansour: So I'm gonna say, okay, if a page has not been used any time recently, least recently used, for example, page 0 has been used recently, I'm gonna say maybe this means page 0 is going to be used again.
+
+812
+01:29:04.500 --> 01:29:07.040
+Omar Mansour: I'm using the past to predict the future.
+
+813
+01:29:07.410 --> 01:29:15.170
+Omar Mansour: By the same argument, okay, so page 0 is not by choice. Page 2 was used Two slots earlier.
+
+814
+01:29:15.540 --> 01:29:26.799
+Omar Mansour: Page 1 was used 3 slots earlier, so I'm gonna use the past to tell me that page 1, I'm gonna predict that page 1 will not be used anytime soon in the past, because it hasn't been used for a long time.
+
+815
+01:29:28.140 --> 01:29:39.670
+Omar Mansour: I'm gonna evict page 1 that is the least recently used. Out of pages 0, 1, and 2, page 1 is the least recently used, I evicted, download page 3, and…
+
+816
+01:29:39.850 --> 01:29:58.960
+Omar Mansour: My choice paid off immediately, because I needed page 0, and it is there. That is not a page fault. Now I need page 4. I have pages 0, 2, and 3. 0 was used recently, I'm not gonna evict that. 3 was used recently, so I'm gonna evict page 2. Page 2 gets evicted, and I load page 4.
+
+817
+01:29:59.840 --> 01:30:04.090
+Omar Mansour: And then I need 2 again, so yes, the prediction is not the best in many cases.
+
+818
+01:30:04.650 --> 01:30:14.000
+Omar Mansour: This is not the optimal algorithm. I'm using the past to tell me about the future, but I'm still… I still don't have a crystal ball.
+
+819
+01:30:14.430 --> 01:30:20.959
+Omar Mansour: The past can be indicative of the future, but it is not the future. It is not ever going to be optimal.
+
+820
+01:30:22.890 --> 01:30:38.409
+Omar Mansour: So if I count, the number of page faults is gonna be 12, whereas in the optimal algorithm, I only had 9 page faults. The optimal is the best you can ever have. So if the optimal algorithm is not implementable, why are we talking about it? Well, it gives me…
+
+821
+01:30:38.680 --> 01:30:40.700
+Omar Mansour: The best page faults.
+
+822
+01:30:41.230 --> 01:30:54.049
+Omar Mansour: the minimum number of page calls, so I can measure every other algorithm against the optimal, and see how good it is. I know I can never be in the optimal. The optimal requires time travel, which is not going to be there.
+
+823
+01:30:54.270 --> 01:30:56.370
+Omar Mansour: But I can try to be as close as possible.
+
+824
+01:30:56.600 --> 01:30:58.949
+Omar Mansour: So Optimal gave me 9-page fault.
+
+825
+01:30:59.220 --> 01:31:04.350
+Omar Mansour: the DOM algorithm, the first in, first out, gave me.
+
+826
+01:31:06.280 --> 01:31:10.360
+Omar Mansour: We're the first in, first out. Oh, here you go. 15 page faults.
+
+827
+01:31:11.410 --> 01:31:13.249
+Omar Mansour: And the optom gave me 9.
+
+828
+01:31:13.420 --> 01:31:20.040
+Omar Mansour: And the… You know, the least recently used gave me 12, so it is better
+
+829
+01:31:20.390 --> 01:31:27.239
+Omar Mansour: than the first in, first out, but it's not as good as the optimal, and nothing is going to be good… as good as the optimal. We can only get closer.
+
+830
+01:31:29.550 --> 01:31:32.420
+Omar Mansour: A few things I wish to discuss here. First of all.
+
+831
+01:31:32.670 --> 01:31:35.119
+Omar Mansour: Going back to the first in, first out.
+
+832
+01:31:35.820 --> 01:31:37.920
+Omar Mansour: You will notice something very weird.
+
+833
+01:31:38.120 --> 01:31:42.540
+Omar Mansour: If a process is allocated 3 frames, I get a certain number of page folds.
+
+834
+01:31:43.280 --> 01:31:48.180
+Omar Mansour: If it's allocated two frames, I get more page fault, and the expectation all the time is.
+
+835
+01:31:48.540 --> 01:31:51.920
+Omar Mansour: If I give a process more frames, I get less page folds.
+
+836
+01:31:52.870 --> 01:31:54.480
+Omar Mansour: If I give a process.
+
+837
+01:31:55.960 --> 01:32:09.250
+Omar Mansour: a number of frames equal to the number of pages, I should be having zero page faults. The probability of page faults, the page fault rate, should be zero, if the process is given a number of frames equal to its number of pages.
+
+838
+01:32:09.820 --> 01:32:12.189
+Omar Mansour: So, my expectation is…
+
+839
+01:32:13.420 --> 01:32:23.699
+Omar Mansour: The more I give frames to the process, the less the number of page faults, and if the frames are equal to the number of pages, the page folds should be zero.
+
+840
+01:32:24.250 --> 01:32:26.499
+Omar Mansour: Now, in the first in, first out.
+
+841
+01:32:26.670 --> 01:32:29.840
+Omar Mansour: It was following this term, but all of a sudden.
+
+842
+01:32:30.050 --> 01:32:34.540
+Omar Mansour: It went non-monic, went up, and then backed down.
+
+843
+01:32:35.430 --> 01:32:39.259
+Omar Mansour: So that's weird. It's counter to… counterintuitive.
+
+844
+01:32:39.790 --> 01:32:41.550
+Omar Mansour: Just gonna keep it here for now.
+
+845
+01:32:42.690 --> 01:32:50.920
+Omar Mansour: We're gonna call it an anomaly. In fact, we're gonna call this the Velades Anomaly, which… increasing the number of frames given to our process
+
+846
+01:32:51.200 --> 01:32:55.860
+Omar Mansour: does not improve on the number of page calls. Instead, it does the opposite.
+
+847
+01:32:56.170 --> 01:32:58.650
+Omar Mansour: I give the process an extra frame.
+
+848
+01:32:59.000 --> 01:33:01.429
+Omar Mansour: This results on extra page fault.
+
+849
+01:33:01.610 --> 01:33:05.569
+Omar Mansour: How is that? Well, we're gonna figure it out very soon. For now.
+
+850
+01:33:05.890 --> 01:33:08.850
+Omar Mansour: We're gonna call this, have a ladder that operate, okay?
+
+851
+01:33:09.810 --> 01:33:13.089
+Omar Mansour: Let's continue our discussion of the least recently.
+
+852
+01:33:14.820 --> 01:33:21.060
+Omar Mansour: Here's a problem, or actually, here's a question. Let's take this as a question first. How do we implement
+
+853
+01:33:21.320 --> 01:33:23.270
+Omar Mansour: The least recently used algorithm.
+
+854
+01:33:27.380 --> 01:33:29.850
+Omar Mansour: How do I figure out which one is the oldest?
+
+855
+01:33:30.560 --> 01:33:36.710
+Omar Mansour: So at this point, if I have 3 pages in my main memory, how do I figure which one is the oldest?
+
+856
+01:33:37.710 --> 01:33:45.270
+Omar Mansour: Now remember, a program, we have a trace that is thousands and millions book entries.
+
+857
+01:33:47.030 --> 01:33:57.819
+Omar Mansour: I'm not going to be keeping a program in the base. A program could be running for hours and hours and hours. Imagine this is a server. A server could be running for hours and hours and hours.
+
+858
+01:33:58.240 --> 01:34:02.399
+Omar Mansour: I'll be running for… From the start of time to the end of time.
+
+859
+01:34:02.720 --> 01:34:13.029
+Omar Mansour: the start of your computer system like a daemon. So it is not feasible, it is not practical. I mean, it is good for evaluations, but on a running, real running system.
+
+860
+01:34:13.170 --> 01:34:16.200
+Omar Mansour: You're not going to be keeping program trees, okay?
+
+861
+01:34:16.690 --> 01:34:24.740
+Omar Mansour: In a real running system, a process may be running for a very long time. How do we keep track… the question is, how do we keep track of
+
+862
+01:34:25.440 --> 01:34:31.480
+Omar Mansour: It's kind of the oldest page. If I have 3 frames at any given point of time, I'll be having 3 frames.
+
+863
+01:34:31.620 --> 01:34:34.259
+Omar Mansour: How can I keep track of which one of them is the oldest?
+
+864
+01:34:39.610 --> 01:34:41.110
+Omar Mansour: Who has any good idea?
+
+865
+01:34:42.810 --> 01:34:44.190
+Omar Mansour: I'm so pleased.
+
+866
+01:34:46.240 --> 01:34:47.300
+Omar Mansour: Nice.
+
+867
+01:34:47.460 --> 01:34:52.220
+Omar Mansour: Traced up, Paige. You want to use a list? Okay. A list of what?
+
+868
+01:34:53.640 --> 01:35:00.570
+Omar Mansour: a list, to record, record a page I use.
+
+869
+01:35:00.670 --> 01:35:06.079
+Omar Mansour: Okay, so you want to keep a sorted list. Yeah, yeah. A sorted list, okay?
+
+870
+01:35:06.860 --> 01:35:10.160
+Omar Mansour: She wants to… okay, and what is… how are you gonna sort that list?
+
+871
+01:35:10.350 --> 01:35:13.179
+Omar Mansour: How about sort of this,
+
+872
+01:35:14.930 --> 01:35:20.470
+Omar Mansour: Both shoes and lease shoes? The least recently, okay, so every time you would use a page.
+
+873
+01:35:20.610 --> 01:35:28.159
+Omar Mansour: I, I insert, every time I… Insert it where? At the top of the list? Insert it to the tail. At the middle of the list. The tail?
+
+874
+01:35:28.570 --> 01:35:32.010
+Omar Mansour: Okay, so every time I use a page.
+
+875
+01:35:32.670 --> 01:35:35.450
+Omar Mansour: Let's put it actually on the top of the list, okay?
+
+876
+01:35:36.240 --> 01:35:44.999
+Omar Mansour: Every time I use a page, let's put it at the top of the list. So that implementation, we call that a stack implementation, okay? That's one way of doing things.
+
+877
+01:35:47.450 --> 01:35:57.050
+Omar Mansour: Let's say I'm gonna take all the pages, because that is not infinite. A process can run for an infinite amount of time, but a process has a finite number of pages.
+
+878
+01:35:57.310 --> 01:35:59.630
+Omar Mansour: I take all the pages in the process.
+
+879
+01:35:59.760 --> 01:36:07.490
+Omar Mansour: And I organize them in a list, I'm gonna call that the stack, for lack of a better name, such that the top of the stack
+
+880
+01:36:07.650 --> 01:36:12.799
+Omar Mansour: is the page that I just used. So I just take it and put it on the top of the stair, okay?
+
+881
+01:36:14.860 --> 01:36:21.289
+Omar Mansour: And if I do this, unfortunately, I have to do it in a doubly linked list.
+
+882
+01:36:21.530 --> 01:36:23.880
+Omar Mansour: Why do I have to do this in Adobe linked list?
+
+883
+01:36:25.150 --> 01:36:28.400
+Omar Mansour: Let's take a look at this particular page trace.
+
+884
+01:36:28.840 --> 01:36:32.949
+Omar Mansour: Let's say this was the organization, this is the most recently used.
+
+885
+01:36:33.120 --> 01:36:48.449
+Omar Mansour: The one used before it, before it, and this was the least recently used page. Anytime I use a page, I have to put it on top of that stack. So, at instance A, that was the case. Then I accessed page 7, so I have to take page 7.
+
+886
+01:36:48.600 --> 01:36:50.780
+Omar Mansour: from here, and I put it on top.
+
+887
+01:36:51.640 --> 01:36:54.190
+Omar Mansour: So, preparing always a sorted list.
+
+888
+01:36:54.460 --> 01:37:03.829
+Omar Mansour: from recently used down to the least recently used, but the problem is, I cannot control which page is going to be accessed next. So…
+
+889
+01:37:03.940 --> 01:37:07.969
+Omar Mansour: If it is page 7, I have two choices here.
+
+890
+01:37:09.390 --> 01:37:14.909
+Omar Mansour: Well, first of all, if it is page 7, I have to extract it, put it on the top of the stack.
+
+891
+01:37:15.710 --> 01:37:18.870
+Omar Mansour: And then… The page prior to that
+
+892
+01:37:19.040 --> 01:37:24.369
+Omar Mansour: Page 0 has to point to page 4. That is a list. A list means a linked list.
+
+893
+01:37:24.730 --> 01:37:39.080
+Omar Mansour: Every… we've got a linked list already in this course. We have reviewed linked lists in this course. Every node has to point to the next node. That is in a singly linked list. The problem is, if I extract page 7 out of the list.
+
+894
+01:37:39.600 --> 01:37:44.629
+Omar Mansour: I need to know the prior node, so I can make the prior node point to page 4.
+
+895
+01:37:45.310 --> 01:37:53.420
+Omar Mansour: In a single linked list, to do that, I would have to traverse from the beginning all the way until I find this node, keeping track of the prime.
+
+896
+01:37:54.070 --> 01:37:54.870
+Omar Mansour: Listen.
+
+897
+01:37:55.280 --> 01:37:57.130
+Omar Mansour: H7 only has
+
+898
+01:37:57.450 --> 01:38:10.850
+Omar Mansour: a pointer to the next node in a singly linked list. In a doubly linked list, I don't need to traverse the list. In a doubly linked list, if I access page 7, I have the prior, and I have the next. A doubly linked list have two links.
+
+899
+01:38:10.950 --> 01:38:20.980
+Omar Mansour: One to the prior node, one to the next node. That makes my life easier. I say, okay, the prior node, if I remove page 7, the prior node 0 has to point to 4.
+
+900
+01:38:21.330 --> 01:38:27.230
+Omar Mansour: And also, 4 has to point, because it's a doubly linked list, 4 also has to point to zero.
+
+901
+01:38:28.740 --> 01:38:31.429
+Omar Mansour: That's how it's going to be. And then I put 7 on top.
+
+902
+01:38:32.930 --> 01:38:34.770
+Omar Mansour: Now I've changed two pointers.
+
+903
+01:38:34.990 --> 01:38:40.609
+Omar Mansour: I'm gonna change the two pointers for node number 2, and also for node number 7. So I'm gonna end up…
+
+904
+01:38:41.120 --> 01:38:43.730
+Omar Mansour: Changing 6 pointers, indeed.
+
+905
+01:38:44.180 --> 01:38:49.020
+Omar Mansour: 6 pointers in this WLink 2. Every time I access the page.
+
+906
+01:38:49.520 --> 01:38:53.489
+Omar Mansour: I'm gonna have to change 6 pointers. That's a lot of changes, okay?
+
+907
+01:38:54.190 --> 01:38:55.400
+Omar Mansour: That's one thing.
+
+908
+01:38:56.850 --> 01:39:01.239
+Omar Mansour: The second thing is… Every time I access a page.
+
+909
+01:39:01.800 --> 01:39:05.409
+Omar Mansour: It doesn't necessarily mean it's gonna trigger a page fault.
+
+910
+01:39:06.680 --> 01:39:14.390
+Omar Mansour: However, I need to organize the pages based on the most recently used versus down to the least recently used.
+
+911
+01:39:15.080 --> 01:39:18.630
+Omar Mansour: I have to organize them that way, even if I don't have a page full.
+
+912
+01:39:19.140 --> 01:39:22.849
+Omar Mansour: To keep in mind, With paging systems.
+
+913
+01:39:26.120 --> 01:39:28.890
+Omar Mansour: Keep something in mind that is very important.
+
+914
+01:39:32.240 --> 01:39:36.909
+Omar Mansour: A page, as your processes running, your process is accessing pages.
+
+915
+01:39:38.480 --> 01:39:42.620
+Omar Mansour: The kernel is not involved. The kernel is not involved with every
+
+916
+01:39:43.190 --> 01:39:47.809
+Omar Mansour: variable that you're accessing. Your process is running, your process is accessing variables.
+
+917
+01:39:48.360 --> 01:39:53.610
+Omar Mansour: your process is fetching instructions. It's only that when your process
+
+918
+01:39:55.370 --> 01:40:00.450
+Omar Mansour: triggers a page fault. This causes an interrupt, A trap to the curve.
+
+919
+01:40:01.010 --> 01:40:07.269
+Omar Mansour: Your kernel doesn't know What pages is your process accessing? It doesn't know.
+
+920
+01:40:08.180 --> 01:40:10.310
+Omar Mansour: Unless there's a page fault.
+
+921
+01:40:10.470 --> 01:40:18.320
+Omar Mansour: Your process is running, and the kernel is not really recording. The kernel is not recording what's running in your process.
+
+922
+01:40:18.730 --> 01:40:22.930
+Omar Mansour: like I said, you have to either simulate that to get a page trace.
+
+923
+01:40:23.440 --> 01:40:27.470
+Omar Mansour: That's one of the problems. The page phase is something you do in simulation, or…
+
+924
+01:40:27.660 --> 01:40:30.999
+Omar Mansour: You can put a recording device called a logic analyzer.
+
+925
+01:40:31.140 --> 01:40:32.499
+Omar Mansour: We don't have none of that.
+
+926
+01:40:32.800 --> 01:40:34.819
+Omar Mansour: In a normal running system.
+
+927
+01:40:35.290 --> 01:40:41.050
+Omar Mansour: So the problem in this implementation is that I need to organize the pages.
+
+928
+01:40:41.750 --> 01:40:49.219
+Omar Mansour: Well, the kernel is not aware of what the heck was going on, which page was being accessed, the kernel is not aware of the page trace.
+
+929
+01:40:50.520 --> 01:40:53.959
+Omar Mansour: Okay, so… This is not accidental.
+
+930
+01:40:54.170 --> 01:40:57.879
+Omar Mansour: Another approach… It's a very good idea.
+
+931
+01:40:58.390 --> 01:41:01.020
+Omar Mansour: We're actually gonna use it to…
+
+932
+01:41:02.320 --> 01:41:04.800
+Omar Mansour: This crime that we'll add is an anomaly.
+
+933
+01:41:06.130 --> 01:41:07.740
+Omar Mansour: But it's not implemented.
+
+934
+01:41:08.650 --> 01:41:09.530
+Omar Mansour: Okay?
+
+935
+01:41:12.760 --> 01:41:16.570
+Omar Mansour: Another idea is to say, okay, let's take another idea.
+
+936
+01:41:17.490 --> 01:41:22.719
+Omar Mansour: see if that's even implementable. What's another idea? Another idea is to say, okay.
+
+937
+01:41:24.090 --> 01:41:26.959
+Omar Mansour: Let's forget about, keeping a list.
+
+938
+01:41:27.100 --> 01:41:29.819
+Omar Mansour: Because the curler is not aware
+
+939
+01:41:29.920 --> 01:41:35.929
+Omar Mansour: Any page is being accessed unless they trigger a page fault, that is what causes a trap to occur.
+
+940
+01:41:36.310 --> 01:41:45.720
+Omar Mansour: Other than that, processes are running, fetching variables from 10 different pages. As long as the pages are not triggering a page fault, a parallel is not aware.
+
+941
+01:41:48.210 --> 01:41:55.420
+Omar Mansour: Okay, so, the other idea is to say, okay, with every page accessed, I'm gonna keep a timestamp.
+
+942
+01:41:55.790 --> 01:41:58.569
+Omar Mansour: I'm gonna save the timestamp in the page table.
+
+943
+01:42:00.210 --> 01:42:02.700
+Omar Mansour: That's another idea. The problem is…
+
+944
+01:42:03.530 --> 01:42:09.670
+Omar Mansour: Again, the kernel will not be aware of every access to a page unless it causes a page fault.
+
+945
+01:42:10.990 --> 01:42:13.769
+Omar Mansour: So, even that idea is not even implementable.
+
+946
+01:42:14.650 --> 01:42:23.459
+Omar Mansour: However, what's being implementable here It's something that is called a reference bit.
+
+947
+01:42:25.590 --> 01:42:29.119
+Omar Mansour: This is what's available to us on the hardware.
+
+948
+01:42:30.210 --> 01:42:35.880
+Omar Mansour: The hardware actually keeps track of every Page that has been referenced.
+
+949
+01:42:38.640 --> 01:42:43.859
+Omar Mansour: Meaning… We'll do this pictorially, and then we can take a break, a 5-minute break.
+
+950
+01:42:43.960 --> 01:42:45.560
+Omar Mansour: The hardware, gladly.
+
+951
+01:42:50.130 --> 01:42:54.709
+Omar Mansour: E-Strack, of… Using only one single bit.
+
+952
+01:42:55.180 --> 01:43:12.860
+Omar Mansour: of when a page was referenced or not. So, the hardware has access to the page table. The page table is a memory, dynamically allocated inside the kernel. Every process has its own very distinct page table, but the hardware knows where it is. So, this is my page table.
+
+953
+01:43:25.160 --> 01:43:31.110
+Omar Mansour: every… entry in the page table, I have something that's called a reference bit.
+
+954
+01:43:34.000 --> 01:43:39.390
+Omar Mansour: And every time the hardware accesses that page, meaning when your program is executing.
+
+955
+01:43:40.550 --> 01:43:45.229
+Omar Mansour: If your program accesses a page, the reference bit would be set to a 1.
+
+956
+01:43:46.810 --> 01:43:49.180
+Omar Mansour: The program did not access the page.
+
+957
+01:43:50.320 --> 01:43:51.660
+Omar Mansour: The reference bit.
+
+958
+01:43:52.980 --> 01:43:54.600
+Omar Mansour: Will not be set somewhere.
+
+959
+01:43:56.480 --> 01:43:59.949
+Omar Mansour: I'm gonna take advantage of this feature that already exists.
+
+960
+01:44:00.780 --> 01:44:03.560
+Omar Mansour: And I'm gonna take advantage of that.
+
+961
+01:44:03.890 --> 01:44:13.990
+Omar Mansour: to figure out the least recently used page. I'm gonna do it by implementing another table.
+
+962
+01:44:19.400 --> 01:44:21.520
+Omar Mansour: I'm gonna call that the shift.
+
+963
+01:44:22.310 --> 01:44:23.540
+Omar Mansour: Registered.
+
+964
+01:44:24.210 --> 01:44:25.150
+Omar Mansour: table.
+
+965
+01:44:27.080 --> 01:44:28.289
+Omar Mansour: Now, what is that?
+
+966
+01:44:28.880 --> 01:44:31.799
+Omar Mansour: in my implementation, I'm gonna be taking
+
+967
+01:44:34.000 --> 01:44:44.279
+Omar Mansour: I'm gonna implementing… I'm gonna implement it using 8 bits, meaning a byte. So this is a table, and what did I say about a table? A table is an array.
+
+968
+01:44:44.470 --> 01:44:47.160
+Omar Mansour: Every time I say a table, I mean an array.
+
+969
+01:44:47.460 --> 01:44:53.269
+Omar Mansour: Meaning, it has an index that is the page number, and of course, here we have the frame numbers.
+
+970
+01:44:56.050 --> 01:45:05.790
+Omar Mansour: Because the page table is a mapping from a page number being the index to the table, to a frame number where the page is actually loaded. In here, I'm actually going to have 8 bits.
+
+971
+01:45:05.940 --> 01:45:07.530
+Omar Mansour: For every page entry.
+
+972
+01:45:09.980 --> 01:45:11.999
+Omar Mansour: It's 0 all the way through 7.
+
+973
+01:45:13.290 --> 01:45:16.609
+Omar Mansour: And I'm gonna have an interrupt timer.
+
+974
+01:45:16.940 --> 01:45:18.960
+Omar Mansour: They're having a rough timer.
+
+975
+01:45:20.400 --> 01:45:22.390
+Omar Mansour: interrupt every…
+
+976
+01:45:26.350 --> 01:45:27.980
+Omar Mansour: 1 millisecond.
+
+977
+01:45:28.600 --> 01:45:29.520
+Omar Mansour: Okay?
+
+978
+01:45:30.340 --> 01:45:34.730
+Omar Mansour: And every interrupt, I'm gonna have a handler in the kernel.
+
+979
+01:45:36.280 --> 01:45:39.969
+Omar Mansour: That takes the reference bit… well, first of all, it does three things.
+
+980
+01:45:40.330 --> 01:45:43.189
+Omar Mansour: Step number one, we shift right.
+
+981
+01:45:43.760 --> 01:45:46.790
+Omar Mansour: I want bids. What happens when I shift rates?
+
+982
+01:45:47.180 --> 01:45:52.240
+Omar Mansour: It means every bit goes to one location to the right.
+
+983
+01:45:57.570 --> 01:46:00.729
+Omar Mansour: So that means bid 7 is empty at this point.
+
+984
+01:46:00.840 --> 01:46:02.670
+Omar Mansour: I'm gonna be shifting right.
+
+985
+01:46:03.760 --> 01:46:05.700
+Omar Mansour: Who doesn't know how to shift and see?
+
+986
+01:46:07.070 --> 01:46:08.539
+Omar Mansour: I'll do Shift and C?
+
+987
+01:46:09.650 --> 01:46:11.000
+Omar Mansour: How do I shift right?
+
+988
+01:46:16.670 --> 01:46:18.670
+Omar Mansour: What is the operator for shifting right?
+
+989
+01:46:20.510 --> 01:46:21.230
+Omar Mansour: Beautiful.
+
+990
+01:46:22.480 --> 01:46:27.809
+Omar Mansour: No, I can… no, no, no, no, you divide by 2 if you wish, but that's not how we shift.
+
+991
+01:46:28.720 --> 01:46:38.109
+Omar Mansour: If you can… if shifting… multiplying by 2 is shifting left. Dividing by 2, I don't want to divide by 2, there's an operator for shifting right, what is it?
+
+992
+01:46:38.210 --> 01:46:43.660
+Omar Mansour: Under the symbol? Greater… two greater than. That is the shift right, okay?
+
+993
+01:46:43.790 --> 01:46:45.179
+Omar Mansour: So, step one.
+
+994
+01:46:45.850 --> 01:46:47.300
+Omar Mansour: Shift right.
+
+995
+01:46:49.420 --> 01:46:50.480
+Omar Mansour: By one.
+
+996
+01:46:55.270 --> 01:47:01.900
+Omar Mansour: And then… We copy the reference bit for every page, COVID7.
+
+997
+01:47:03.340 --> 01:47:04.950
+Omar Mansour: That is step number two.
+
+998
+01:47:07.370 --> 01:47:13.200
+Omar Mansour: Step number 3… I clear up the reference bit to a zero.
+
+999
+01:47:15.060 --> 01:47:17.260
+Omar Mansour: And I do this in a loop.
+
+1000
+01:47:17.730 --> 01:47:19.840
+Omar Mansour: So I do it for every page.
+
+1001
+01:47:27.160 --> 01:47:31.350
+Omar Mansour: For every page, and my page data. So for every page, I'm gonna be doing 3 steps.
+
+1002
+01:47:31.480 --> 01:47:33.540
+Omar Mansour: The first step, shift.
+
+1003
+01:47:33.890 --> 01:47:40.659
+Omar Mansour: The entry for the page, the shift register table, the entry for the shift register table, shifted right by one bit.
+
+1004
+01:47:40.810 --> 01:47:47.719
+Omar Mansour: Now I have an empty location for bit 7. Company the reference bid into bid 7. Step 3, clear the reference bit.
+
+1005
+01:47:49.640 --> 01:47:57.839
+Omar Mansour: So what does that tell me? That tells me that after 8 interrupts, after 8 milliseconds, this happens every 1 millisecond.
+
+1006
+01:47:58.220 --> 01:48:03.860
+Omar Mansour: After 8 milliseconds, I would have had an 8 millisecond history.
+
+1007
+01:48:04.450 --> 01:48:11.850
+Omar Mansour: For example, I may have an entry 1, 001, 000.
+
+1008
+01:48:11.970 --> 01:48:17.250
+Omar Mansour: I may have another entry, 0001000.
+
+1009
+01:48:17.860 --> 01:48:18.700
+Omar Mansour: Okay?
+
+1010
+01:48:19.180 --> 01:48:21.190
+Omar Mansour: Let's compare these two entries.
+
+1011
+01:48:21.850 --> 01:48:27.459
+Omar Mansour: Can you tell which one of these two Was least recently used.
+
+1012
+01:48:27.840 --> 01:48:29.640
+Omar Mansour: Given all what I told you.
+
+1013
+01:48:35.820 --> 01:48:43.969
+Omar Mansour: Okay, so the first bit, the most significant bit, 7, represents currently what happened, or actually.
+
+1014
+01:48:44.220 --> 01:48:46.660
+Omar Mansour: But I just moved in here.
+
+1015
+01:48:47.540 --> 01:48:53.499
+Omar Mansour: And this was 1 milliseconds away, 2 milliseconds away, 3 milliseconds away, until I reached 7 milliseconds away.
+
+1016
+01:48:54.390 --> 01:48:59.279
+Omar Mansour: I have prior history, 8 time slots, including the current time.
+
+1017
+01:49:01.280 --> 01:49:07.850
+Omar Mansour: And that is the reference bit. What did we say about the reference bit? Let me remind you. Every time a page is referenced.
+
+1018
+01:49:08.240 --> 01:49:10.730
+Omar Mansour: The hardware sets the reference bit to a 1.
+
+1019
+01:49:13.180 --> 01:49:16.240
+Omar Mansour: However, I clear it every one millisecond.
+
+1020
+01:49:17.370 --> 01:49:21.360
+Omar Mansour: So, this is the information I have. Let's examine this.
+
+1021
+01:49:21.540 --> 01:49:27.250
+Omar Mansour: So, the current time slots, this page used more recently, or the one underneath it?
+
+1022
+01:49:33.470 --> 01:49:35.490
+Omar Mansour: Reference means access.
+
+1023
+01:49:36.080 --> 01:49:39.059
+Omar Mansour: It was accessed right here in the prior time slot.
+
+1024
+01:49:39.530 --> 01:49:41.720
+Omar Mansour: So, is that more recent, or that one?
+
+1025
+01:49:42.430 --> 01:49:45.930
+Omar Mansour: the top page, But it was more recent.
+
+1026
+01:49:46.110 --> 01:49:49.269
+Omar Mansour: Okay? Why? Because the reference bit…
+
+1027
+01:49:50.050 --> 01:49:53.110
+Omar Mansour: Of the most recent time slot is a 1.
+
+1028
+01:49:54.380 --> 01:49:56.649
+Omar Mansour: Okay, let's take another example.
+
+1029
+01:50:05.650 --> 01:50:06.960
+Omar Mansour: Let's say…
+
+1030
+01:50:14.330 --> 01:50:15.710
+Omar Mansour: We have this example.
+
+1031
+01:50:15.820 --> 01:50:19.960
+Omar Mansour: Which one was used more recently? The one on the top or the one on the bottom?
+
+1032
+01:50:23.900 --> 01:50:24.750
+Omar Mansour: The bottom.
+
+1033
+01:50:25.080 --> 01:50:28.689
+Omar Mansour: Yeah, the question is, which one was used more recently, on top or the bottom?
+
+1034
+01:50:29.510 --> 01:50:31.249
+Omar Mansour: She's saying the one on the top.
+
+1035
+01:50:31.630 --> 01:50:33.060
+Omar Mansour: Who agrees with her?
+
+1036
+01:50:40.170 --> 01:50:42.179
+Omar Mansour: Okay, let's try to read it better.
+
+1037
+01:50:42.740 --> 01:50:45.909
+Omar Mansour: The reference bit means the page was referenced.
+
+1038
+01:50:47.350 --> 01:50:54.000
+Omar Mansour: The one on the top was referenced, 1, 2, 3, 4… Five, six time slots away.
+
+1039
+01:50:54.450 --> 01:50:58.830
+Omar Mansour: The one on the bottom was referenced 1, 2, 3, 4, 5 time slots earlier.
+
+1040
+01:50:59.340 --> 01:51:04.510
+Omar Mansour: Which one was accessed more recently? 5 time slots earlier, or 6 time slots earlier?
+
+1041
+01:51:06.380 --> 01:51:07.950
+Omar Mansour: Five time slots earlier.
+
+1042
+01:51:08.070 --> 01:51:11.720
+Omar Mansour: So which one was more recent? The one on the top or the one on the bottom?
+
+1043
+01:51:12.830 --> 01:51:14.130
+Omar Mansour: The one in the bottom.
+
+1044
+01:51:14.470 --> 01:51:15.420
+Omar Mansour: Okay.
+
+1045
+01:51:17.170 --> 01:51:18.969
+Omar Mansour: This one's accessed more recently.
+
+1046
+01:51:19.220 --> 01:51:24.010
+Omar Mansour: Okay, which value here is bigger? The one on the top, or the one on the bottom?
+
+1047
+01:51:27.220 --> 01:51:28.720
+Omar Mansour: Which value is bigger?
+
+1048
+01:51:30.090 --> 01:51:34.209
+Omar Mansour: The auto value is bigger? Well, let's actually… how is that?
+
+1049
+01:51:35.420 --> 01:51:37.779
+Omar Mansour: What is this value here?
+
+1050
+01:51:38.360 --> 01:51:39.410
+Omar Mansour: Next.
+
+1051
+01:51:42.500 --> 01:51:48.980
+Omar Mansour: I have 0, 1, 0, 0, and instead I have 1000. Which one is bigger?
+
+1052
+01:51:49.350 --> 01:51:53.410
+Omar Mansour: Well, this one is for… QX?
+
+1053
+01:51:53.610 --> 01:51:56.099
+Omar Mansour: And this one is 80 hex.
+
+1054
+01:51:58.430 --> 01:52:07.929
+Omar Mansour: The 0100. 0100 is the smaller value. Smaller one. And the other one is the bigger one. This is the bigger, because…
+
+1055
+01:52:08.100 --> 01:52:10.629
+Omar Mansour: 80 is bigger than 40 in half.
+
+1056
+01:52:11.160 --> 01:52:21.359
+Omar Mansour: It means I would choose the least recently used being the smallest value. That is how this works. I choose the smallest value, the lowest value.
+
+1057
+01:52:22.080 --> 01:52:24.049
+Omar Mansour: He's the one chosen for eviction.
+
+1058
+01:52:24.990 --> 01:52:26.080
+Omar Mansour: Okay?
+
+1059
+01:52:26.700 --> 01:52:31.879
+Omar Mansour: The smaller the value, that means… this means the least recently used.
+
+1060
+01:52:32.160 --> 01:52:35.969
+Omar Mansour: And the least recently used It's not what I've picked for eviction.
+
+1061
+01:52:36.570 --> 01:52:37.490
+Omar Mansour: Okay?
+
+1062
+01:52:37.750 --> 01:52:39.530
+Omar Mansour: That is how this algorithm works.
+
+1063
+01:52:40.750 --> 01:52:44.520
+Omar Mansour: Okay, I want to go back very briefly to the Galadis anomaly.
+
+1064
+01:52:46.700 --> 01:52:50.410
+Omar Mansour: And I want to evaluate if a lot is anopoly. Any algorithm
+
+1065
+01:52:51.240 --> 01:52:57.089
+Omar Mansour: That force-based, even though it's not implementable, any algorithm that can be described
+
+1066
+01:52:57.340 --> 01:53:02.190
+Omar Mansour: based on this sorted list. It's gonna be referred to as a stack algorithm.
+
+1067
+01:53:02.360 --> 01:53:07.409
+Omar Mansour: Meaning, if the least recently used is at the bottom, the most recently used is at the top.
+
+1068
+01:53:07.700 --> 01:53:13.910
+Omar Mansour: which I can organize all the time like that, hypothetically. Theoretically, I can.
+
+1069
+01:53:16.280 --> 01:53:20.399
+Omar Mansour: Practically, I cannot, but theoretically I can. Any algorithm that follows
+
+1070
+01:53:20.840 --> 01:53:23.120
+Omar Mansour: this, because then I can pick
+
+1071
+01:53:23.320 --> 01:53:26.740
+Omar Mansour: The least recently used from the bottom, and that's the one I can evict.
+
+1072
+01:53:26.940 --> 01:53:29.119
+Omar Mansour: So, theoretically, I may be able to do it.
+
+1073
+01:53:29.480 --> 01:53:37.200
+Omar Mansour: But practically, I cannot. The hardware doesn't do it. There's no hardware that would do that, okay? No hardware is going to implement a W-linked list. It's just not going to happen.
+
+1074
+01:53:37.860 --> 01:53:42.339
+Omar Mansour: It doesn't exist. It doesn't exist, but theoretically, maybe it can.
+
+1075
+01:53:43.230 --> 01:53:56.890
+Omar Mansour: Any algorithm that can be described using a stack implementation is going to be called a stack-based algorithm, and if you look at this algorithm, if I allocate 3 frames to the process.
+
+1076
+01:53:57.390 --> 01:53:58.690
+Omar Mansour: the usage…
+
+1077
+01:53:59.180 --> 01:54:14.110
+Omar Mansour: organization would be still the same. The most recently used is in the top, the least recently used is in the bottom. If I only have 3 frames, I would still have 2, 1, and 0. If I had 4 frames allocated to the process, I would have 2, 1, 0, and 7 occupying frames.
+
+1078
+01:54:14.600 --> 01:54:22.699
+Omar Mansour: I would always evict the one that is least recently used, that is from the bottom. So the decision
+
+1079
+01:54:23.450 --> 01:54:27.639
+Omar Mansour: of eviction, Well, whether I had 3 frames.
+
+1080
+01:54:28.270 --> 01:54:32.430
+Omar Mansour: As opposed to having 4 frames, The decision would be.
+
+1081
+01:54:33.570 --> 01:54:41.669
+Omar Mansour: Or at least having more frames guarantees That the choice of eviction It's always gonna be better.
+
+1082
+01:54:41.900 --> 01:54:43.480
+Omar Mansour: than if I had 3 freaks.
+
+1083
+01:54:43.870 --> 01:54:49.749
+Omar Mansour: This means… Anytime I increase the frames allocated to the process.
+
+1084
+01:54:50.540 --> 01:54:53.080
+Omar Mansour: If I increase them from 3 to 4,
+
+1085
+01:54:54.330 --> 01:54:57.959
+Omar Mansour: I would have the same choice as before, and one additional frame.
+
+1086
+01:54:58.220 --> 01:54:59.640
+Omar Mansour: I would have…
+
+1087
+01:55:00.950 --> 01:55:10.430
+Omar Mansour: a page fault that is always going to be less than when I had 3 frames. Any algorithm that can be described using this stack implementation
+
+1088
+01:55:10.490 --> 01:55:28.150
+Omar Mansour: is always going to be an algorithm that doesn't follow the Pilates anomaly, in which, if I increase the number of frames, I would have the same choices for eviction and one more. And that one more means I'm not going to evict. I'm always going to be doing better in terms of the selection of which
+
+1089
+01:55:28.310 --> 01:55:29.570
+Omar Mansour: Beach moving.
+
+1090
+01:55:29.890 --> 01:55:34.899
+Omar Mansour: So, this explains why it's always going to be the case that
+
+1091
+01:55:35.660 --> 01:55:45.869
+Omar Mansour: The moment I increase the number of frames from n to n plus 1, I'm always having a better choice for the picture, and I'm always reducing the number of page calls.
+
+1092
+01:55:48.410 --> 01:55:49.550
+Omar Mansour: Whoa.
+
+1093
+01:55:51.980 --> 01:55:58.230
+Omar Mansour: I actually… let's actually take a break, a 5-minute break, and then we can go with the least recent used algorithm.
+
+1094
+01:55:58.430 --> 01:56:05.300
+Omar Mansour: But now it's 8.03, let's actually reconvene at 8.08, and I have to reconvene at 8.08 short, because we still have a lot to cover.
+
+1095
+01:56:06.170 --> 01:56:07.830
+Omar Mansour: Please meet in 5 minutes.
+
+1096
+01:56:08.120 --> 01:56:10.919
+Omar Mansour: We're gonna go to the bathroom or something, and then we can continue.
+
+1097
+01:58:21.560 --> 01:58:22.300
+Omar Mansour: People.
+
+1098
+01:58:29.660 --> 01:58:30.530
+Omar Mansour: gosh.
+
+1099
+01:58:38.380 --> 01:58:39.120
+Omar Mansour: Oh, beautiful.
+
+1100
+01:58:40.070 --> 01:58:41.299
+Omar Mansour: Oh, just one bill.
+
+1101
+01:58:50.620 --> 01:58:53.760
+Omar Mansour: I can leave for the rest of the citizens, yeah.
+
+1102
+01:58:55.460 --> 01:58:59.150
+Omar Mansour: So take one bit and put it into page numbers 7 and bit 70.
+
+1103
+01:59:02.120 --> 01:59:03.350
+Omar Mansour: the table.
+
+1104
+01:59:04.230 --> 01:59:07.779
+Omar Mansour: This is not the register table, this is a page table.
+
+1105
+01:59:08.120 --> 01:59:11.350
+Omar Mansour: We're gonna take the page table.
+
+1106
+01:59:11.490 --> 01:59:14.170
+Omar Mansour: This is in bit 7 of the shit register team.
+
+1107
+01:59:14.760 --> 01:59:17.239
+Omar Mansour: Grammatically, you have to do this with Bitmap.
+
+1108
+01:59:17.660 --> 01:59:20.690
+Omar Mansour: You can do bit manipulation, then.
+
+1109
+01:59:21.580 --> 01:59:23.440
+Omar Mansour: And C++ standard.
+
+1110
+01:59:24.390 --> 01:59:25.256
+Omar Mansour: grab it.
+
+1111
+01:59:28.040 --> 01:59:29.410
+Omar Mansour: Without the food.
+
+1112
+01:59:29.760 --> 01:59:31.130
+Omar Mansour: Yes.
+
+1113
+01:59:32.410 --> 01:59:33.240
+Omar Mansour: Yes.
+
+1114
+02:01:23.470 --> 02:01:25.450
+Omar Mansour: Alright, let us reconvene.
+
+1115
+02:01:26.120 --> 02:01:27.649
+Omar Mansour: In the interest of time.
+
+1116
+02:01:28.630 --> 02:01:30.599
+Omar Mansour: I have a lot to cover, actually.
+
+1117
+02:01:31.130 --> 02:01:33.289
+Omar Mansour: To the extent that we may stay a little bit longer.
+
+1118
+02:01:34.440 --> 02:01:39.659
+Omar Mansour: If you wish to leave, that's fine, the lecture will be recorded. You can leave early if you have to, and…
+
+1119
+02:01:40.660 --> 02:01:42.509
+Omar Mansour: What's the final 10 minutes at home?
+
+1120
+02:01:42.650 --> 02:01:48.830
+Omar Mansour: Alright, so… another approximation algorithm. So the first approximation algorithm
+
+1121
+02:01:49.120 --> 02:02:08.209
+Omar Mansour: the least recently used, as I mentioned, used the reference bit, used it to build a shift register table, in which the reference bit would have propagated from left to right, zeroed every time, would have propagated from bit 7 all the way to bit 0, giving us history of the prior 8 milliseconds.
+
+1122
+02:02:08.370 --> 02:02:13.310
+Omar Mansour: 8 milliseconds ago in bit 0, 7 milliseconds ago in bit 1,
+
+1123
+02:02:14.130 --> 02:02:16.699
+Omar Mansour: 6 milliseconds ago with bit 2, and so on.
+
+1124
+02:02:17.790 --> 02:02:23.709
+Omar Mansour: giving us a history. We use the values, we pick the entry with the smallest value.
+
+1125
+02:02:23.930 --> 02:02:27.550
+Omar Mansour: To indicate the least recently used page, and that's the one we evicted.
+
+1126
+02:02:28.030 --> 02:02:40.329
+Omar Mansour: This is actually a very efficient algorithm. It relies on features that already exist in the hardware using the reference bits. And the hardware has the responsibility of setting the reference bit to a 1 every time
+
+1127
+02:02:40.600 --> 02:02:45.899
+Omar Mansour: A page is being accessed. Access for fetching an instruction, access for appearing.
+
+1128
+02:02:47.440 --> 02:02:51.580
+Omar Mansour: Another… Algorithm that uses also the reference bits.
+
+1129
+02:02:52.870 --> 02:02:55.580
+Omar Mansour: It's called the Second Chance Algorithm.
+
+1130
+02:02:57.120 --> 02:03:11.689
+Omar Mansour: Instead of the first algorithm that we mentioned that is implemented as an interrupt service routine every 1 millisecond to update the shift register table, to give me an 8 millisecond history, because I have 8 bits in the shift register.
+
+1131
+02:03:12.230 --> 02:03:15.279
+Omar Mansour: This algorithm actually is only implemented
+
+1132
+02:03:15.520 --> 02:03:19.019
+Omar Mansour: It's only implemented when I get a page fault.
+
+1133
+02:03:19.890 --> 02:03:24.360
+Omar Mansour: So, in a page called… When a big bolt happens.
+
+1134
+02:03:24.500 --> 02:03:32.239
+Omar Mansour: We go through the page table from top to bottom, actually not from top to bottom, from the prior location. So we're gonna have to keep a pointer.
+
+1135
+02:03:32.650 --> 02:03:37.090
+Omar Mansour: That pointer is gonna stop at the last location in the prior page fault.
+
+1136
+02:03:37.590 --> 02:03:42.980
+Omar Mansour: We start from the prior location, and we start looking at the reference bit within the page table.
+
+1137
+02:03:44.130 --> 02:03:48.449
+Omar Mansour: If a page has a reference bit of 1, that means it has been referenced.
+
+1138
+02:03:48.650 --> 02:03:50.730
+Omar Mansour: I'm gonna clear that page.
+
+1139
+02:03:52.070 --> 02:03:54.400
+Omar Mansour: Clear the reference bit to a zero.
+
+1140
+02:03:54.640 --> 02:03:58.900
+Omar Mansour: And I'm not going to select that page for eviction, I'm going to move on to the page table.
+
+1141
+02:03:59.340 --> 02:04:01.170
+Omar Mansour: If I find a page…
+
+1142
+02:04:01.480 --> 02:04:07.209
+Omar Mansour: that had a reference bid of zero, I say, this is the page, this is my choice for eviction.
+
+1143
+02:04:09.360 --> 02:04:16.880
+Omar Mansour: The reason why it's called a second chance is because if a page has been referenced, I want to flip the bit, the reference bit, to zero, and move on.
+
+1144
+02:04:17.430 --> 02:04:21.520
+Omar Mansour: If it has not been referenced since the last page fault.
+
+1145
+02:04:22.120 --> 02:04:23.840
+Omar Mansour: That is a candidate for eviction.
+
+1146
+02:04:30.480 --> 02:04:37.150
+Omar Mansour: Okay, any questions? This is not as accurate as the approximation algorithm.
+
+1147
+02:04:37.510 --> 02:04:43.319
+Omar Mansour: the additional reference bit algorithm. It's called an additional reference bit, because I take one reference bit.
+
+1148
+02:04:43.450 --> 02:04:45.060
+Omar Mansour: And make AIDS.
+
+1149
+02:04:46.770 --> 02:04:57.150
+Omar Mansour: bits of history in the prior 8 time slots, in the prior 8 milliseconds, if you would, in this particular exam. So this one is not as accurate, but it still does the job.
+
+1150
+02:04:58.510 --> 02:05:16.979
+Omar Mansour: A third and final approximation algorithm we're going to talk about is called the enhanced second chance algorithm, in which case, we are not only going to be looking at the reference bits, we are going to also look at the modified bits that we talked about earlier. A modified bit tells us whether a page has been modified or not compared
+
+1151
+02:05:17.130 --> 02:05:20.580
+Omar Mansour: Indeed, compared to the secondary storage copy.
+
+1152
+02:05:21.350 --> 02:05:25.490
+Omar Mansour: A page may contain variables. Variables may have changed.
+
+1153
+02:05:25.930 --> 02:05:35.219
+Omar Mansour: If the variables have changed, the 5-bit would have been a 1. This is also set by the hardware. So, the hardware accesses the page table.
+
+1154
+02:05:35.480 --> 02:05:37.230
+Omar Mansour: Excuse us on the 5 minutes.
+
+1155
+02:05:37.400 --> 02:05:39.790
+Omar Mansour: Every page has about 5 minutes.
+
+1156
+02:05:42.450 --> 02:05:44.589
+Omar Mansour: If I look at the modify bits.
+
+1157
+02:05:46.500 --> 02:05:50.369
+Omar Mansour: And the reference bits, then the best choice is a page
+
+1158
+02:05:50.880 --> 02:05:54.139
+Omar Mansour: That has not been referenced anytime recently.
+
+1159
+02:05:55.390 --> 02:05:58.099
+Omar Mansour: This is what we're looking at, the reference base.
+
+1160
+02:05:58.610 --> 02:06:07.930
+Omar Mansour: And a page that has not been modified either. Why isn't it that a page that has not been modified is a good candidate for eviction?
+
+1161
+02:06:09.910 --> 02:06:11.469
+Omar Mansour: You'll need to swap out.
+
+1162
+02:06:11.850 --> 02:06:13.469
+Omar Mansour: I don't need to swap it out.
+
+1163
+02:06:13.750 --> 02:06:18.349
+Omar Mansour: The information in the page matches the information in the secondary storage.
+
+1164
+02:06:18.580 --> 02:06:24.170
+Omar Mansour: So why would I need to save it? I don't need to save it, I don't need to swap it out. So it saves me half the time.
+
+1165
+02:06:24.310 --> 02:06:35.829
+Omar Mansour: It saves me half the time of swapping in, swapping out. So that should be a good candidate. So the best candidate is a reference of 0 out of 5.0. So we run this same algorithm.
+
+1166
+02:06:39.020 --> 02:06:42.390
+Omar Mansour: flip the reference bit until I can find a good candidate.
+
+1167
+02:06:43.060 --> 02:06:46.580
+Omar Mansour: The best candidate is 0, the second best is…
+
+1168
+02:06:47.000 --> 02:06:57.190
+Omar Mansour: A page with a reference bit of 0, and I'm with a 5-bit of 1, and then a 1, 0, and finally, the least desirable candidate is a page with a 1 and 1.
+
+1169
+02:07:00.240 --> 02:07:01.430
+Omar Mansour: Very good.
+
+1170
+02:07:02.820 --> 02:07:04.380
+Omar Mansour: two other algorithms.
+
+1171
+02:07:04.540 --> 02:07:08.560
+Omar Mansour: They're not implementable, but they're just there for theoretical evaluation.
+
+1172
+02:07:08.850 --> 02:07:17.500
+Omar Mansour: They're called Least Frequently Used and Most Frequently Used. This, in these two algorithms, we're going to be counting the number
+
+1173
+02:07:17.610 --> 02:07:19.810
+Omar Mansour: Page forms.
+
+1174
+02:07:21.040 --> 02:07:22.170
+Omar Mansour: For every page.
+
+1175
+02:07:26.520 --> 02:07:28.880
+Omar Mansour: Sorry, the number of references for every page.
+
+1176
+02:07:29.110 --> 02:07:31.249
+Omar Mansour: Sorry, number of references for every page.
+
+1177
+02:07:31.990 --> 02:07:43.119
+Omar Mansour: The problem is, number of references have to be kept, again, by the hardware, and the hardware doesn't do that, so these are not implementable, they don't exist, they're only for theoretical evaluation.
+
+1178
+02:07:44.000 --> 02:07:46.979
+Omar Mansour: Just to make sure you're aware that they do exist.
+
+1179
+02:07:47.630 --> 02:07:50.029
+Omar Mansour: In theory, not in actuality.
+
+1180
+02:07:50.380 --> 02:07:52.580
+Omar Mansour: Least frequently used algorithm.
+
+1181
+02:07:53.240 --> 02:07:56.160
+Omar Mansour: We keep track of the number of page references.
+
+1182
+02:07:57.200 --> 02:08:02.709
+Omar Mansour: The one with the least number of page references is going to be the page picked for eviction.
+
+1183
+02:08:04.760 --> 02:08:13.859
+Omar Mansour: Most frequently used is, we pick the page with most references, and this would be the one that we pick for eviction.
+
+1184
+02:08:14.450 --> 02:08:19.649
+Omar Mansour: The page with the most references, is based on the argument that, okay, the smallest count
+
+1185
+02:08:20.630 --> 02:08:23.119
+Omar Mansour: Was probably just brought in.
+
+1186
+02:08:23.440 --> 02:08:26.839
+Omar Mansour: Recently brought in, so we're not gonna evict it, because it might be used again.
+
+1187
+02:08:27.990 --> 02:08:29.449
+Omar Mansour: Some of them work.
+
+1188
+02:08:30.820 --> 02:08:37.329
+Omar Mansour: In some scenarios best, others work in other scenarios best. They're both theoretical, not actually implemented.
+
+1189
+02:08:37.730 --> 02:08:40.209
+Omar Mansour: Some optimizations that we can do here.
+
+1190
+02:08:40.690 --> 02:08:47.619
+Omar Mansour: to any algorithm that we pick. No matter which algorithm that you pick, we can do some optimizations pertaining to swapping out.
+
+1191
+02:08:47.920 --> 02:08:57.740
+Omar Mansour: One optimization, of course, not optimization, it's actually part of the algorithm, is selecting a page that has not been modified. That's always going to be helping. It's going to avoid the swap-out time.
+
+1192
+02:08:58.000 --> 02:08:59.940
+Omar Mansour: But we can do other optimizations.
+
+1193
+02:09:01.410 --> 02:09:05.989
+Omar Mansour: No matter which algorithm, on the background.
+
+1194
+02:09:06.110 --> 02:09:08.949
+Omar Mansour: On the background meaning, prior to having a page fault.
+
+1195
+02:09:09.050 --> 02:09:12.260
+Omar Mansour: While we have a bunch of processes running on the system.
+
+1196
+02:09:12.470 --> 02:09:15.020
+Omar Mansour: You can have a kernel process.
+
+1197
+02:09:16.100 --> 02:09:18.589
+Omar Mansour: You can have a kernel process running on the background.
+
+1198
+02:09:18.960 --> 02:09:20.650
+Omar Mansour: Also, every process.
+
+1199
+02:09:21.380 --> 02:09:24.820
+Omar Mansour: I go to the pages, meaning the page table of every process.
+
+1200
+02:09:26.250 --> 02:09:31.559
+Omar Mansour: And we want to make sure that every process has at least one free frame available.
+
+1201
+02:09:32.550 --> 02:09:38.540
+Omar Mansour: At least. Maybe more, maybe 3 or 4. How do we make a free frame available?
+
+1202
+02:09:39.040 --> 02:09:43.560
+Omar Mansour: On the background, before a page fault ever, ever happens.
+
+1203
+02:09:44.250 --> 02:09:48.119
+Omar Mansour: Without a page fault happening, we have a background process in the kernel.
+
+1204
+02:09:48.340 --> 02:09:54.539
+Omar Mansour: It's gonna examine every page of our process, and we're gonna be swapping outs in the background.
+
+1205
+02:09:54.910 --> 02:10:08.940
+Omar Mansour: We're gonna be doing this ahead of time. We take a page for eviction before a page fault, and then we actually do evict that page. We evict it on the background before a page fault. So when the page fault happens.
+
+1206
+02:10:10.440 --> 02:10:12.769
+Omar Mansour: We don't encounter the swap-out time.
+
+1207
+02:10:13.400 --> 02:10:15.189
+Omar Mansour: We already have a free frame.
+
+1208
+02:10:16.010 --> 02:10:18.760
+Omar Mansour: So all we have to do to swap in the desired page.
+
+1209
+02:10:20.140 --> 02:10:21.230
+Omar Mansour: Fantastic.
+
+1210
+02:10:22.580 --> 02:10:36.789
+Omar Mansour: Another optimization is to say, okay, we're going to be cleaning up pages on the background. Again, a kernel process running on the background, going through the pages of a process, every process in the system, we go through the pages of the process.
+
+1211
+02:10:37.000 --> 02:10:38.030
+Omar Mansour: And…
+
+1212
+02:10:38.310 --> 02:10:45.940
+Omar Mansour: we find the dirty pages. What is the definition of a dirty page? A page that is not read-only, a page that is modifiable.
+
+1213
+02:10:46.380 --> 02:10:47.999
+Omar Mansour: That did get notified.
+
+1214
+02:10:48.510 --> 02:10:51.180
+Omar Mansour: As compared to the copy of the back-end story.
+
+1215
+02:10:51.650 --> 02:10:59.050
+Omar Mansour: We clean it up. What does cleaning up mean? Update the secondary storage. So that way, we have a bunch of clean pages.
+
+1216
+02:10:59.650 --> 02:11:04.630
+Omar Mansour: So if we have to actually evict it, we don't encounter the time it takes
+
+1217
+02:11:05.140 --> 02:11:10.050
+Omar Mansour: to swap it out. So, again, we save the time for swapping out a page.
+
+1218
+02:11:10.210 --> 02:11:17.820
+Omar Mansour: So, in one case, we swap out and clear off some frames on the background. In another case, we clean up some of the pages on the background.
+
+1219
+02:11:18.540 --> 02:11:22.379
+Omar Mansour: Your background processes run with the lowest priority.
+
+1220
+02:11:23.480 --> 02:11:29.840
+Omar Mansour: So… We are still… giving CPU priority to the other processes that need to run.
+
+1221
+02:11:30.370 --> 02:11:32.200
+Omar Mansour: And we're running in the background.
+
+1222
+02:11:32.340 --> 02:11:39.989
+Omar Mansour: Cleaning up pages, swapping out and clearing up some frames. These are two optimizations that improve on the swap-out times.
+
+1223
+02:11:40.310 --> 02:11:49.970
+Omar Mansour: Another optimization is keep pre-framed content intact whenever we decide to evict a page. If I decide to evict a page.
+
+1224
+02:11:50.730 --> 02:11:55.709
+Omar Mansour: I'm not gonna clear the content and make it zero. I'm gonna keep the content intact.
+
+1225
+02:11:56.530 --> 02:11:58.420
+Omar Mansour: Keep the content of the page.
+
+1226
+02:11:58.640 --> 02:12:02.640
+Omar Mansour: marked the frame, because I evicted the page, I marked the frame as free.
+
+1227
+02:12:03.430 --> 02:12:08.869
+Omar Mansour: In case I end up needing the page again. If I need the page again, I know
+
+1228
+02:12:09.020 --> 02:12:12.680
+Omar Mansour: In my free frames, what pages they represented.
+
+1229
+02:12:12.790 --> 02:12:15.539
+Omar Mansour: If I end up needing one of them again, I can just reuse it.
+
+1230
+02:12:17.330 --> 02:12:18.520
+Omar Mansour: Any questions?
+
+1231
+02:12:19.160 --> 02:12:26.810
+Omar Mansour: Okay, so now the final topic is allocation of frames. Actually, the topic before the final topic. How do we allocate frames? Well…
+
+1232
+02:12:27.010 --> 02:12:30.120
+Omar Mansour: I can allocate frames, aesthetically.
+
+1233
+02:12:30.470 --> 02:12:37.669
+Omar Mansour: And this would dictate that I use equal allocations, or I can allocate frames dynamically using proportional allocations.
+
+1234
+02:12:37.900 --> 02:12:40.590
+Omar Mansour: Statically means something that doesn't change over time.
+
+1235
+02:12:40.830 --> 02:12:42.059
+Omar Mansour: I have…
+
+1236
+02:12:43.010 --> 02:12:51.340
+Omar Mansour: a certain number of frames allocated to every process. Assuming I can have 5 processes in my system, I have 103 frames.
+
+1237
+02:12:52.510 --> 02:12:56.650
+Omar Mansour: outside of the kernel. The kernel's always outside of this equation.
+
+1238
+02:12:59.620 --> 02:13:00.390
+Omar Mansour: the bundle.
+
+1239
+02:13:04.090 --> 02:13:05.360
+Omar Mansour: A fire alarm.
+
+1240
+02:13:07.520 --> 02:13:11.250
+Omar Mansour: Okay, so… Okay, so we still have, like, 10-15 minutes.
+
+1241
+02:13:11.420 --> 02:13:17.720
+Omar Mansour: But I'm not gonna go through the file alarm, so I'm gonna stop this recording here. Oh, the fire alarm stopped.
+
+1242
+02:13:18.320 --> 02:13:35.829
+Omar Mansour: I don't smell nothing, I don't feel nothing. We can keep going. It stops, so we're gonna keep going, okay? Alarm stops, we're gonna keep going. Set a fire in my house the other day, and I got it out, so… Oh, okay. Alright, so there's no fire alarm, it stopped, so we're gonna continue going.
+
+1243
+02:13:36.380 --> 02:13:44.679
+Omar Mansour: Alright, so… static allocation, reallocate an X number of frames to every process.
+
+1244
+02:13:45.420 --> 02:13:50.760
+Omar Mansour: If I have 5 processes and 100 frames, I give 20 to each. Equal allocation never changes.
+
+1245
+02:13:51.700 --> 02:13:58.999
+Omar Mansour: We assume… prior to running the system, we can have a maximum of X number of processes to pre-allocate.
+
+1246
+02:13:59.220 --> 02:14:02.060
+Omar Mansour: Alternatively, I can have dynamic allocation.
+
+1247
+02:14:04.660 --> 02:14:19.350
+Omar Mansour: With dynamic allocation, I'm going to use proportional allocations, like what? Well, every process, which makes a lot more sense than the prior algorithm, every process is allocated a number of frames based on the size of the process that is proportional.
+
+1248
+02:14:19.630 --> 02:14:27.679
+Omar Mansour: Why? Because it doesn't make sense to allocate a number of frames for a 100MB process that is the same as
+
+1249
+02:14:27.890 --> 02:14:35.060
+Omar Mansour: a 10 megabyte process. If a process is 10 times bigger, perhaps it's a good idea to give it 10 times more frames.
+
+1250
+02:14:35.380 --> 02:14:40.990
+Omar Mansour: So, we compute the total number, or the total size of all processes, S,
+
+1251
+02:14:41.190 --> 02:14:43.919
+Omar Mansour: The size of every process is S sub i.
+
+1252
+02:14:44.560 --> 02:14:50.739
+Omar Mansour: The size of all processes is uppercase S, which is a summation of all sizes of all processes.
+
+1253
+02:14:51.710 --> 02:14:56.760
+Omar Mansour: then a fraction of the size of every process, S sub i over the total.
+
+1254
+02:14:57.020 --> 02:15:03.080
+Omar Mansour: is the proportion that it gets from the number of frames. The number of frames, M, is always going to be constant.
+
+1255
+02:15:03.660 --> 02:15:06.540
+Omar Mansour: So, if I had 5GB of memory.
+
+1256
+02:15:07.040 --> 02:15:10.650
+Omar Mansour: Actually, if I have 4GB of memory.
+
+1257
+02:15:11.330 --> 02:15:17.430
+Omar Mansour: And my page size is 4 kilobytes. This means I roughly have a million frames.
+
+1258
+02:15:17.840 --> 02:15:19.770
+Omar Mansour: I will give one quarter of them.
+
+1259
+02:15:20.690 --> 02:15:25.880
+Omar Mansour: to the kernel. The kernel typically takes 1GB in a 32-bit system. And then.
+
+1260
+02:15:26.110 --> 02:15:35.859
+Omar Mansour: The remaining 750,000 frames is a fixed number, it doesn't change, it is based on the size of my kernel, which is always in Linux, a gigabyte for 32 bits.
+
+1261
+02:15:36.280 --> 02:15:39.250
+Omar Mansour: And… The size of my memory.
+
+1262
+02:15:39.440 --> 02:15:44.060
+Omar Mansour: The size of my memory on the computer is not going to be changing. The size of my memory is fixed.
+
+1263
+02:15:44.830 --> 02:15:50.570
+Omar Mansour: The size, the kernel, in a 32-bit Linux always gets a gigabyte, so M is a constant.
+
+1264
+02:15:50.970 --> 02:16:00.030
+Omar Mansour: The only thing that changes here is the proportion, or diffraction, of the size of the process relative to the total size.
+
+1265
+02:16:02.290 --> 02:16:06.120
+Omar Mansour: Why is this dynamic? Well, one process might exit.
+
+1266
+02:16:06.290 --> 02:16:19.500
+Omar Mansour: another process might come in that becomes bigger, so S would become bigger, but the proportion would be different. So this is dynamic, it adapts to the other processes, and it gives every process its corresponding fraction.
+
+1267
+02:16:19.960 --> 02:16:33.320
+Omar Mansour: Alternatively, I can make this based on priority. I can have some processes with higher priority, not based on the size of the process. The higher the priority, the more frames that it gets. Or I can base it based on both.
+
+1268
+02:16:34.139 --> 02:16:36.819
+Omar Mansour: I can create something like a virtual site.
+
+1269
+02:16:37.450 --> 02:16:41.740
+Omar Mansour: A process with a high priority can be given double the actual size.
+
+1270
+02:16:41.930 --> 02:16:48.160
+Omar Mansour: A process with normal priority would be given its actual size, and then I can use the proportional
+
+1271
+02:16:48.459 --> 02:16:50.529
+Omar Mansour: Using the virtual sides of a process.
+
+1272
+02:16:51.340 --> 02:17:05.359
+Omar Mansour: I can allocate globally or locally. Everything we've been talking about so far about the frames is local allocation. Every process is given a certain number of frames, and it has to live within those certain number of frames.
+
+1273
+02:17:05.920 --> 02:17:20.849
+Omar Mansour: If it runs out of frames, it has to start evicting and doing page replacement algorithms. Alternatively, I can allocate frames globally. This is not a desired method, this is not what is practically being used. I can tell you right now, in Linux.
+
+1274
+02:17:21.389 --> 02:17:26.150
+Omar Mansour: The least recently used approximation algorithm is the one that is used in Linux.
+
+1275
+02:17:26.250 --> 02:17:30.990
+Omar Mansour: and Linux used, actually, local replacement, local place window frames.
+
+1276
+02:17:31.590 --> 02:17:37.959
+Omar Mansour: However, theoretically, global placement is possible, in which I only have a single pool of frames.
+
+1277
+02:17:38.200 --> 02:17:48.510
+Omar Mansour: that can actually give… be given into any process in the system. The problem is, your process runtime would be different, depending on whether you have
+
+1278
+02:17:48.629 --> 02:17:50.989
+Omar Mansour: More or less processes in the system.
+
+1279
+02:17:54.469 --> 02:17:58.790
+Omar Mansour: Finally, the final thing I want to talk about today is thrashing.
+
+1280
+02:17:58.930 --> 02:18:01.260
+Omar Mansour: which I promised to talk about earlier.
+
+1281
+02:18:01.379 --> 02:18:04.600
+Omar Mansour: What is thrashing? Thrashing is a situation
+
+1282
+02:18:04.850 --> 02:18:10.749
+Omar Mansour: In which a process is given less than the number of frames that it actually needs.
+
+1283
+02:18:11.969 --> 02:18:20.949
+Omar Mansour: Resulting in page faults that are very high, approaching 1. Every time the process tries to access a page, it gets a page fault.
+
+1284
+02:18:21.320 --> 02:18:26.269
+Omar Mansour: It evicts a page, And it tries to continue to get another page fault.
+
+1285
+02:18:26.450 --> 02:18:29.900
+Omar Mansour: When the page fault rate approaches 1,
+
+1286
+02:18:30.660 --> 02:18:36.260
+Omar Mansour: That means the process is only doing page faults, the process is blocked all the time.
+
+1287
+02:18:36.900 --> 02:18:42.720
+Omar Mansour: Blocked, because every process has to be blocked when it needs a page that is not in memory.
+
+1288
+02:18:42.990 --> 02:18:55.040
+Omar Mansour: So the kernel can then load that page. Only to find out that the page it evicted is needed immediately again. So the process spends all of its time in a blocked state, waiting for some page to be loaded.
+
+1289
+02:18:55.700 --> 02:19:03.110
+Omar Mansour: So, the utilization of the CPU then ends up looking very low, and then this results in thrashing.
+
+1290
+02:19:03.930 --> 02:19:09.119
+Omar Mansour: A process is busy swapping pages in and out, not actually being able to execute.
+
+1291
+02:19:09.360 --> 02:19:19.760
+Omar Mansour: A process is unable to execute is doing nothing but page faults, being blocked, loading a page, only to find out that it needs another page that is not there again, and it just keeps
+
+1292
+02:19:20.059 --> 02:19:22.109
+Omar Mansour: Swapping pages in and out.
+
+1293
+02:19:22.370 --> 02:19:32.950
+Omar Mansour: Not a good idea to have. Why does it happen? It happens if the process is given a number of pages that is less than its working sets. Every process, if I plot
+
+1294
+02:19:33.650 --> 02:19:37.530
+Omar Mansour: The time in the x-axis, and the addresses
+
+1295
+02:19:38.440 --> 02:19:45.460
+Omar Mansour: being referenced, and I can extract the upper bid of the addresses, so I can… down here, the page is being referenced.
+
+1296
+02:19:45.809 --> 02:19:58.340
+Omar Mansour: Over time, you would notice that some pages are being referenced, and then as we proceed in time, another set of pages is being referenced. So this means that at any given window of time.
+
+1297
+02:19:59.540 --> 02:20:04.170
+Omar Mansour: A fixed subset of pages is being used. As we proceed in time.
+
+1298
+02:20:05.350 --> 02:20:08.120
+Omar Mansour: A different set of pages may be being used.
+
+1299
+02:20:09.100 --> 02:20:15.609
+Omar Mansour: A very different set, maybe. Maybe some overlap. Maybe there is no overlap. It depends on the system, on the process.
+
+1300
+02:20:19.610 --> 02:20:20.919
+Omar Mansour: We're going to find.
+
+1301
+02:20:21.480 --> 02:20:26.780
+Omar Mansour: crashing into this context. We're gonna say, I have something that is called a working set window.
+
+1302
+02:20:27.650 --> 02:20:34.759
+Omar Mansour: Meaning, at any instance of time, and in this case, I'm gonna represent time possibly using milliseconds.
+
+1303
+02:20:35.550 --> 02:20:47.190
+Omar Mansour: That is a possibility, or I can normalize it based on your CPU speed, because the same program in one CPU that runs half as fast would run twice as long.
+
+1304
+02:20:47.500 --> 02:20:54.549
+Omar Mansour: So really, maybe I can normalize the time based on the CPU speed, and say time is the number of clock cycles.
+
+1305
+02:20:55.130 --> 02:21:01.030
+Omar Mansour: Because that's really normalized, that's really what counts. Alternatively, I can say.
+
+1306
+02:21:01.820 --> 02:21:06.389
+Omar Mansour: I can represent time in the number of instructions being fetched, assuming
+
+1307
+02:21:06.570 --> 02:21:17.440
+Omar Mansour: Like, it is the case in most CPUs, you're fetching one instruction per CPU cycle. So I can normalize time based on the speed of the CPU, or I can say, based on instruction fetches.
+
+1308
+02:21:17.880 --> 02:21:20.070
+Omar Mansour: I can say, every…
+
+1309
+02:21:20.500 --> 02:21:32.760
+Omar Mansour: maybe 10,000 instruction fetches, and every instruction fetch is a reference to a page. You're fetching from the main memory, so you're referencing a page. Again, referencing a page, meaning accessing a page.
+
+1310
+02:21:33.460 --> 02:21:37.910
+Omar Mansour: I can access a page for fetching an instruction, or for accessing a variable.
+
+1311
+02:21:39.130 --> 02:21:46.490
+Omar Mansour: Very good. So… No matter how you present the time, whether it is in cycles or in page references.
+
+1312
+02:21:47.030 --> 02:21:49.980
+Omar Mansour: I'm gonna use something called a page reference table.
+
+1313
+02:21:50.170 --> 02:21:52.619
+Omar Mansour: This is not the same as the page table.
+
+1314
+02:21:52.790 --> 02:22:04.380
+Omar Mansour: It is not a reference trace, none of that. It's a page reference table. Every time I access a page, I'm gonna put the page number, even if I have to repeat the same page again, and again, and again, and again.
+
+1315
+02:22:05.420 --> 02:22:10.119
+Omar Mansour: So at any given instance of time, I look at the previous
+
+1316
+02:22:10.470 --> 02:22:16.130
+Omar Mansour: few thousand cycles. In this case, I'm only looking at the previous 10 references.
+
+1317
+02:22:16.320 --> 02:22:17.999
+Omar Mansour: And memory accesses.
+
+1318
+02:22:18.430 --> 02:22:22.850
+Omar Mansour: At one memory access, we were accessing page 2, then accessing page 6.
+
+1319
+02:22:23.170 --> 02:22:24.870
+Omar Mansour: We need for instruction fetch.
+
+1320
+02:22:25.010 --> 02:22:31.590
+Omar Mansour: or variable axis, it doesn't matter. Then page 1, then page 5, 7, 7, 7, page 5, and then page 1.
+
+1321
+02:22:32.370 --> 02:22:36.490
+Omar Mansour: From these 10 axes, I'm gonna say I had a working set.
+
+1322
+02:22:37.270 --> 02:22:50.440
+Omar Mansour: What is the working set? That is the pages the program was accessing. For example, pages 2, 6, 1, 5, and 7. If I sort, I'm going to say 1, 2, 5, 6, 7. That is my working set. These are the pages
+
+1323
+02:22:50.440 --> 02:23:02.839
+Omar Mansour: that the process is accessing. Maybe some of them are code or text pages where you're fetching instructions from, some of them might be for global variables, others might be for local variables.
+
+1324
+02:23:02.960 --> 02:23:04.910
+Omar Mansour: Which would be a stack page.
+
+1325
+02:23:06.220 --> 02:23:08.500
+Omar Mansour: And what is the working set size in here?
+
+1326
+02:23:09.610 --> 02:23:11.289
+Omar Mansour: What is the size of this set?
+
+1327
+02:23:13.650 --> 02:23:21.770
+Omar Mansour: 5. Okay, at another instance of time, I had a very different working set. I'm accessing only pages 3 and 4.
+
+1328
+02:23:22.470 --> 02:23:27.180
+Omar Mansour: Very distinct set. There might be an overlap, maybe there isn't… there isn't an overlap.
+
+1329
+02:23:27.570 --> 02:23:32.430
+Omar Mansour: In this case, I'm accessing a very different working set. Working set is…
+
+1330
+02:23:32.830 --> 02:23:47.579
+Omar Mansour: at a small window of time, what are the pages being used by the process of the many, many pages of the process? So in this case, the working set are pages 3 and 4, and the size is 2. So the working set size is the size of the locality.
+
+1331
+02:23:47.990 --> 02:23:51.839
+Omar Mansour: Meaning, the number of pages being accessed at a small window of time.
+
+1332
+02:23:52.490 --> 02:23:54.899
+Omar Mansour: So here's the thing, thrashing will happen.
+
+1333
+02:23:55.340 --> 02:24:01.099
+Omar Mansour: Cashing will happen, meaning you're going to be getting a lot of page faults, your system will spend a lot of time
+
+1334
+02:24:01.240 --> 02:24:03.500
+Omar Mansour: swapping in and out pages, if…
+
+1335
+02:24:06.590 --> 02:24:08.399
+Omar Mansour: the total number
+
+1336
+02:24:08.960 --> 02:24:17.880
+Omar Mansour: For all processes of the working set sizes for all processes is bigger than the amount of physical memory that you have.
+
+1337
+02:24:19.920 --> 02:24:28.080
+Omar Mansour: If the total size of all working sets for all processes at any given instance of time is more than the physical memory.
+
+1338
+02:24:28.380 --> 02:24:34.100
+Omar Mansour: It means you're gonna be swapping in and out, you're gonna be suffering from trash, in which your system
+
+1339
+02:24:34.560 --> 02:24:54.110
+Omar Mansour: keeps blocking processes, allocating frames, swapping in and out, reallocating frames, and doing this. When this happens, this is when the medium-term scheduler has to be invoked. The medium-term scheduler would have to be invoked to avoid thrashing, will be invoked, it's going to suspend some of the processes.
+
+1340
+02:24:54.450 --> 02:25:00.049
+Omar Mansour: A good candidate for suspension are background processes. They're not interacting with the users, they can hold.
+
+1341
+02:25:00.310 --> 02:25:02.169
+Omar Mansour: It's a venture for some time.
+
+1342
+02:25:02.970 --> 02:25:07.960
+Omar Mansour: This would reduce The number of processes requesting memory.
+
+1343
+02:25:08.180 --> 02:25:11.670
+Omar Mansour: This will reduce the total number of working set sizes.
+
+1344
+02:25:15.700 --> 02:25:23.190
+Omar Mansour: How do we implement this? How do we actually get the working set? We're gonna use the same exact example we used before.
+
+1345
+02:25:23.500 --> 02:25:30.680
+Omar Mansour: The reference bits, and the 1 millisecond timer interrupt. To build a history, of…
+
+1346
+02:25:31.030 --> 02:25:33.979
+Omar Mansour: A page usage in the past 8…
+
+1347
+02:25:34.720 --> 02:25:42.920
+Omar Mansour: time interrupts 1 milliseconds. In the past 8 milliseconds, I have a history in every 1 millisecond slot of whether a page was used or not.
+
+1348
+02:25:43.930 --> 02:25:49.109
+Omar Mansour: That delta, this particular example, is 8 milliseconds.
+
+1349
+02:25:50.170 --> 02:25:58.810
+Omar Mansour: The question is, if you're given, and that's actually how we should implement this, inside the kernel, because we're studying how kernels are designed, how kernels are implemented.
+
+1350
+02:25:59.590 --> 02:26:12.910
+Omar Mansour: If you wish to obtain the working set using a page table and a shift register table, such that each entry corresponds to a particular page, I have pages 01 all the way to page n-1,
+
+1351
+02:26:13.000 --> 02:26:21.250
+Omar Mansour: Everyone has a shift register, indicative of page references in the past 8 milliseconds. Can you tell me
+
+1352
+02:26:21.400 --> 02:26:23.720
+Omar Mansour: How can you find out the working set?
+
+1353
+02:26:24.350 --> 02:26:26.389
+Omar Mansour: Take a few seconds to think about this.
+
+1354
+02:26:28.450 --> 02:26:30.610
+Omar Mansour: Of course, you're gonna have a loop.
+
+1355
+02:26:31.140 --> 02:26:34.880
+Omar Mansour: That iterates over the entire shift register table.
+
+1356
+02:26:35.790 --> 02:26:41.899
+Omar Mansour: if I had… In the process, a thousand pages, I will have to iterate over those thousand entries.
+
+1357
+02:26:42.640 --> 02:26:45.409
+Omar Mansour: And what do I do in each iteration? That's the question.
+
+1358
+02:26:45.550 --> 02:26:49.980
+Omar Mansour: How do I determine whether a CAD is part of the working set or not?
+
+1359
+02:27:01.370 --> 02:27:03.000
+Omar Mansour: Larger than zero.
+
+1360
+02:27:03.570 --> 02:27:08.679
+Omar Mansour: If it's larger than zero, exactly, meaning if it's not zero, it can't be a negative value, of course, okay?
+
+1361
+02:27:09.530 --> 02:27:12.310
+Omar Mansour: If it is not zero.
+
+1362
+02:27:12.440 --> 02:27:21.639
+Omar Mansour: Any page entry that is non-zero can be in one of the prior eight time slots, that is my time window.
+
+1363
+02:27:22.470 --> 02:27:23.940
+Omar Mansour: It has been referenced.
+
+1364
+02:27:25.160 --> 02:27:30.409
+Omar Mansour: If it has been referenced, maybe it has been accessed. That is the page reference table. So I can build this table.
+
+1365
+02:27:30.660 --> 02:27:37.320
+Omar Mansour: using the concept we studied earlier, except that now I'm not going to pick one for eviction, I'm just going to determine my working status.
+
+1366
+02:27:37.600 --> 02:27:39.889
+Omar Mansour: I'm gonna determine my working set.
+
+1367
+02:27:40.620 --> 02:27:43.860
+Omar Mansour: Which is the center of any page with a non-zero value.
+
+1368
+02:27:45.600 --> 02:27:48.580
+Omar Mansour: And then I can determine the working set size, and then I can…
+
+1369
+02:27:48.840 --> 02:27:58.999
+Omar Mansour: look for every process in my system, sum up all the working set sizes, and make sure it is smaller than the total number of frames that I have.
+
+1370
+02:27:59.220 --> 02:28:06.870
+Omar Mansour: is that I invoke the medium-term scheduler to suspend one of the processes and take away all of its memory to avoid thrashing.
+
+1371
+02:28:09.920 --> 02:28:19.570
+Omar Mansour: Okay, another approach… might appear easier, but it's not. What is this other approach?
+
+1372
+02:28:19.940 --> 02:28:30.410
+Omar Mansour: In this other approach, I'm going to say, okay, maybe I'm looking for an easier implementation. I don't want to iterate over all the pages. Let's find another alternative implementation.
+
+1373
+02:28:30.750 --> 02:28:37.000
+Omar Mansour: I'm gonna say, let's keep count of the number of page faults, And…
+
+1374
+02:28:38.240 --> 02:28:42.910
+Omar Mansour: Divide that by time, so I look at a window of time, I see how many page folds have occurred.
+
+1375
+02:28:43.690 --> 02:28:47.160
+Omar Mansour: And every, let's say, a few milliseconds.
+
+1376
+02:28:47.530 --> 02:28:51.769
+Omar Mansour: I would have an interrupt, I clear the number of page faults, and I keep counting with my…
+
+1377
+02:28:52.140 --> 02:28:53.720
+Omar Mansour: Assuming this is possible.
+
+1378
+02:28:55.430 --> 02:29:04.639
+Omar Mansour: I mean, a page fault is always going to be possible, because, you know, every page fault triggers a kernel interrupt. The kernel can always keep track of the page fault.
+
+1379
+02:29:05.260 --> 02:29:10.330
+Omar Mansour: So for every process, the kernel keeps track of the page faults through the window of time.
+
+1380
+02:29:10.640 --> 02:29:15.079
+Omar Mansour: And it looks at the page fault rate. If it exceeds a certain threshold.
+
+1381
+02:29:15.530 --> 02:29:25.999
+Omar Mansour: That means the page fault is getting higher than it should be. This means, okay, I'm gonna give more frames to the process. I'm gonna take frames from some other process and give more frames to the process.
+
+1382
+02:29:26.100 --> 02:29:31.730
+Omar Mansour: If it falls below a certain point, if the page fault rates are going really low.
+
+1383
+02:29:32.150 --> 02:29:47.979
+Omar Mansour: That means it's against the essence of demand paging. I want them to be low, but not zero. Then, if it's approaching zero, I'm going to say, I'm going to stop, take away some frames from the process, because I still want to have some… I want to stay around one page fault in every million accidents.
+
+1384
+02:29:50.690 --> 02:29:55.109
+Omar Mansour: That appears to be an easy thing to do. The problem is, if I look at this graph.
+
+1385
+02:29:56.250 --> 02:30:00.539
+Omar Mansour: If I plot against time, the working sets.
+
+1386
+02:30:01.560 --> 02:30:03.759
+Omar Mansour: And the page falterings.
+
+1387
+02:30:04.970 --> 02:30:07.870
+Omar Mansour: Actually, that's what I'm… I'm plotting the page full range.
+
+1388
+02:30:08.250 --> 02:30:10.439
+Omar Mansour: How many HPH faults am I getting?
+
+1389
+02:30:12.360 --> 02:30:19.799
+Omar Mansour: At the beginning, when I load the process, I start getting some page faults, a page fault rate that goes higher and higher until it peaks.
+
+1390
+02:30:20.980 --> 02:30:25.110
+Omar Mansour: And then it starts going down and down until it stabilizes at some point.
+
+1391
+02:30:26.230 --> 02:30:27.320
+Omar Mansour: And then…
+
+1392
+02:30:27.730 --> 02:30:35.719
+Omar Mansour: At some other point of time, the x-axis is the time, usually. I can't just know why, but there's a 90% chance the x-axis is the time axis.
+
+1393
+02:30:36.410 --> 02:30:43.500
+Omar Mansour: The page fault rate increases again and again and again, it peaks, then it decreases, and it goes stable.
+
+1394
+02:30:44.500 --> 02:30:50.179
+Omar Mansour: At some third point of time, it goes up again, peaks, goes down, and it stabilized.
+
+1395
+02:30:51.330 --> 02:30:55.449
+Omar Mansour: Why does this happen? Well, because we're switching locality.
+
+1396
+02:30:55.560 --> 02:31:04.029
+Omar Mansour: Your program might have done a function call, At this point, And it's executing a subroutine.
+
+1397
+02:31:04.170 --> 02:31:07.110
+Omar Mansour: That subroutine is using a whole different
+
+1398
+02:31:07.270 --> 02:31:12.989
+Omar Mansour: Part of the code, that's a code page, a text page that is very different, Oh, the initial one.
+
+1399
+02:31:13.110 --> 02:31:19.549
+Omar Mansour: It's using a bunch of variables that are very different, a bunch of data pages that are different.
+
+1400
+02:31:19.770 --> 02:31:22.590
+Omar Mansour: And maybe the stacked pages would be the same.
+
+1401
+02:31:22.770 --> 02:31:23.700
+Omar Mansour: Okay.
+
+1402
+02:31:24.140 --> 02:31:26.160
+Omar Mansour: So you switch locality.
+
+1403
+02:31:27.000 --> 02:31:38.799
+Omar Mansour: You switch the code, you're running, you did a function call that is in a very different set of pages, so you have to load those pages, implementing this subroutine, and it may be using a whole different set of data pages.
+
+1404
+02:31:38.800 --> 02:31:50.689
+Omar Mansour: They have to be loaded also. Once they're all loaded, then the page faults decrease, and then they stabilize. So this means I'm switching locality, I'm switching the working set. A working set of pages is switched.
+
+1405
+02:31:50.690 --> 02:32:00.339
+Omar Mansour: So here's the deal. When I said, if I cross a certain threshold, I have to give more frames to the process. I go below a certain threshold, I take some frames from the process.
+
+1406
+02:32:00.610 --> 02:32:16.839
+Omar Mansour: Now, this is true, except that I have to measure the page fault rate at this steady state here, not when I'm switching locality, but rather after I have stabilized. So that's why it's not as easy as you think, and it's not as quick as you think either, either.
+
+1407
+02:32:17.310 --> 02:32:23.769
+Omar Mansour: So, I have to keep track of the page rate fault, and only at the steady state is when I'm able
+
+1408
+02:32:24.020 --> 02:32:26.219
+Omar Mansour: To determine the thresholds.
+
+1409
+02:32:27.890 --> 02:32:35.130
+Omar Mansour: So this concludes our discussion today, and our final lecture is going to be next week. We're going to be talking about storage devices and file systems.
+
+1410
+02:32:35.850 --> 02:32:38.849
+Omar Mansour: Any questions about working sets and traction?
+
+1411
+02:32:42.480 --> 02:32:47.490
+Omar Mansour: Okay, thank you so much, and I'll see you next week. And our exam is in 2 weeks.
+
+1412
+02:32:47.970 --> 02:32:49.690
+Omar Mansour: Same format as a midterm.
+
+1413
+02:32:51.310 --> 02:32:52.970
+Omar Mansour: Are we gonna have, like, a…
+
+1414
+02:32:53.390 --> 02:32:55.770
+Omar Mansour: thing, like… We're gonna have a Zoom session.
+
+1415
+02:32:55.960 --> 02:32:59.579
+Omar Mansour: For questions and answers. But we tried that last time, it didn't work.
+
+1416
+02:33:00.630 --> 02:33:01.710
+Omar Mansour: Good, dude.
+
+1417
+02:33:01.970 --> 02:33:04.400
+Omar Mansour: They did, and some people attended. You did not, but…
+
+1418
+02:33:04.600 --> 02:33:13.750
+Omar Mansour: They wouldn't let me. Oh, I didn't know that, you never mentioned it. Well, other students attended, you must have had an issue with Zoom, so we can talk about it.
+
+1419
+02:33:14.510 --> 02:33:18.170
+Omar Mansour: I'm gonna send the Zoom meeting for everybody for the review session.
+
+1420
+02:33:18.820 --> 02:33:23.030
+Omar Mansour: And if you're having trouble logging in, email me at that time, so I can try to resolve it.
+

@@ -1,0 +1,5274 @@
+WEBVTT
+
+1
+00:00:02.800 --> 00:00:06.859
+Omar Mansour: Okay, so now… Minimize this.
+
+2
+00:00:12.520 --> 00:00:15.269
+Omar Mansour: Okay, any questions before we start today?
+
+3
+00:00:15.560 --> 00:00:21.070
+Omar Mansour: Didn't you have a question? Yes. You have 100 questions, but end up with only one. Okay.
+
+4
+00:00:21.250 --> 00:00:25.979
+Omar Mansour: But are these quizzes supposed to help us get ready for the final?
+
+5
+00:00:26.230 --> 00:00:36.179
+Omar Mansour: They are gonna hopefully help you get ready for the final. I mean, that's what bills are. They help me figure out where you guys are, which is very important, so I can tweak the final.
+
+6
+00:00:36.790 --> 00:00:42.650
+Omar Mansour: Or maybe give you additional material that you might need, and so on. So it helps us both, actually.
+
+7
+00:00:42.810 --> 00:00:44.400
+Omar Mansour: And…
+
+8
+00:00:44.730 --> 00:00:52.390
+Omar Mansour: It's, you know, I mean, I'm gonna give you two quizzes, because unfortunately you will not have the chance to have it. Maybe a third one, but I'm gonna be dropping the lowest quiz.
+
+9
+00:00:52.690 --> 00:00:57.240
+Omar Mansour: It also helps you get some points if you're doing bad in the homework.
+
+10
+00:00:57.710 --> 00:01:02.389
+Omar Mansour: Which, given that all the homeworks are going to be having a threshold of 50%,
+
+11
+00:01:02.760 --> 00:01:07.500
+Omar Mansour: And anything above 50% gets the full grade, then you shouldn't really have any trouble with the homework.
+
+12
+00:01:08.050 --> 00:01:08.900
+Omar Mansour: Yes.
+
+13
+00:01:09.050 --> 00:01:10.849
+Omar Mansour: Where we do well on all the quickness?
+
+14
+00:01:11.670 --> 00:01:18.540
+Omar Mansour: Then you get the full grade. If you did the full grade on all of them, then you get the full… well, I mean… You won't drop them? No, I'm gonna be dropping one.
+
+15
+00:01:18.950 --> 00:01:21.700
+Omar Mansour: Well, it's always gonna be better if I drop the worst one.
+
+16
+00:01:22.320 --> 00:01:23.690
+Omar Mansour: What if they're all under that?
+
+17
+00:01:24.140 --> 00:01:30.819
+Omar Mansour: then if I drop one of them, it doesn't matter. You're never going to be worse off by dropping the lowest quid. We'll never be worse.
+
+18
+00:01:30.930 --> 00:01:34.220
+Omar Mansour: Okay? It will always be better if I drop the lowest quiz.
+
+19
+00:01:35.130 --> 00:01:38.290
+Omar Mansour: You dropped the lowest homework, too, right? Yes, I do.
+
+20
+00:01:39.650 --> 00:01:47.480
+Omar Mansour: Okay, very good. Let's get started. Today, well, I mean, we had a quiz, so I presume everybody, Brent last week's lecture, everybody
+
+21
+00:01:47.590 --> 00:01:49.260
+Omar Mansour: Repta Scheduling.
+
+22
+00:01:49.460 --> 00:01:54.950
+Omar Mansour: And the scheduling algorithms we talked about last week, so we're going to continue in that discussion, nice and fresh.
+
+23
+00:01:55.590 --> 00:01:59.230
+Omar Mansour: Stuff is still in our memory. Today, we're going to talk about thread scheduling.
+
+24
+00:01:59.690 --> 00:02:08.219
+Omar Mansour: So we've been scheduling threads in a single-threaded process. Today, we're going to be talking about, what if I have a multi-threaded process?
+
+25
+00:02:08.330 --> 00:02:10.989
+Omar Mansour: How is the scheduling going to happen?
+
+26
+00:02:11.860 --> 00:02:14.020
+Omar Mansour: I mean, so two choices here.
+
+27
+00:02:14.190 --> 00:02:25.599
+Omar Mansour: We may have every process allocated a certain bandwidth or priority, and threads within the process are going to compete only with other threads in the same process.
+
+28
+00:02:25.840 --> 00:02:35.340
+Omar Mansour: And that we're going to be referring to as process contention scope, or another option is to have every thread in the system
+
+29
+00:02:36.190 --> 00:02:51.470
+Omar Mansour: Whether I get 5 threads from a single process, or 1 thread from another process, or 20 threads from a whole different process, it doesn't matter. I see all the threads in my system, and all the threads in the system compete against each other.
+
+30
+00:02:51.580 --> 00:03:03.420
+Omar Mansour: or against one another, in a system-wide contention scope. So the scheduler is aware of all the threads. Clearly, the scheduler is inside the kernel.
+
+31
+00:03:03.840 --> 00:03:16.930
+Omar Mansour: So in order to have a system contentions code, I must be using the one-to-one model, in which every thread is a kernel-managed thread, and if you recall, we refer to that as the one-to-one model.
+
+32
+00:03:18.930 --> 00:03:23.869
+Omar Mansour: If I use a many-to-one model, then the kernel is completely unaware
+
+33
+00:03:23.920 --> 00:03:32.340
+Omar Mansour: of the multiple threads inside the processes, because we're using a many-to-one model. The thread is only aware of
+
+34
+00:03:32.340 --> 00:03:47.350
+Omar Mansour: the fact that every process is a single-threaded process, and then the contention would have to be the process contention scope. Now, every system is different, you just need to be aware of the scheduling, whether it is process contention scope or system contention scope.
+
+35
+00:03:47.510 --> 00:03:57.550
+Omar Mansour: And in Linux, I can tell you, Linux does not support the process contention scope. Linux only supports one scope, which is the system contention scope.
+
+36
+00:03:57.890 --> 00:04:00.269
+Omar Mansour: So that means every thread
+
+37
+00:04:01.240 --> 00:04:07.590
+Omar Mansour: Any process is gonna be competing with every other thread inside of every other process.
+
+38
+00:04:07.720 --> 00:04:16.489
+Omar Mansour: all threads compete against one another in a system contention group. That is what we have in Linux, and that's what we need to understand.
+
+39
+00:04:16.720 --> 00:04:18.280
+Omar Mansour: Let's take a look at this example.
+
+40
+00:04:19.130 --> 00:04:22.980
+Omar Mansour: Also, what happens? Well, actually, let's go through the example first, and then ask a question.
+
+41
+00:04:23.360 --> 00:04:26.740
+Omar Mansour: So, as always, as I promised you in the past.
+
+42
+00:04:27.590 --> 00:04:39.830
+Omar Mansour: We talked initially about an object, it's an instance of this struct, Pthread attributes, and we have default initialized it using the Pthread attribute init. That is what we did in the past.
+
+43
+00:04:40.070 --> 00:04:46.300
+Omar Mansour: Then I promise, step by step, we're going to be talking about the data members or the fields inside this attributes.
+
+44
+00:04:46.840 --> 00:04:47.640
+Omar Mansour: structural.
+
+45
+00:04:48.540 --> 00:04:52.680
+Omar Mansour: Or a previous object, which is an instance of the struct. So…
+
+46
+00:04:52.910 --> 00:04:56.630
+Omar Mansour: We have done a few things. One of them was the cancellation
+
+47
+00:04:57.570 --> 00:05:02.959
+Omar Mansour: setup, or the cancellation mode of a thread. We have learned that a thread can turn off the cancellation.
+
+48
+00:05:03.170 --> 00:05:14.550
+Omar Mansour: A thread can allow asynchronous cancellation, which when it gets the canceled, you know, message, it gets canceled immediately, and then we learn about deferred cancellation.
+
+49
+00:05:14.920 --> 00:05:18.029
+Omar Mansour: All of these were set up inside the thread attribute.
+
+50
+00:05:18.330 --> 00:05:23.410
+Omar Mansour: We've talked about that already. We're also going to be talking today about
+
+51
+00:05:23.830 --> 00:05:28.069
+Omar Mansour: The scope, the contention scope, for the scheduling of every threat.
+
+52
+00:05:28.950 --> 00:05:34.310
+Omar Mansour: We're gonna talk about more as well. So, for now, a thread.
+
+53
+00:05:35.910 --> 00:05:40.509
+Omar Mansour: Attribute is initialized to the default, and then we can get the score from the default initialization.
+
+54
+00:05:40.620 --> 00:05:53.920
+Omar Mansour: Clearly, the default might be different for different systems. We are running this in Linux, using the Pthreads library. If we inspect… so now we have to declare an integer. I'm gonna call that integer scope.
+
+55
+00:05:54.270 --> 00:05:55.660
+Omar Mansour: For lack of a better name.
+
+56
+00:05:55.990 --> 00:06:06.210
+Omar Mansour: And the integer value is going to tell us, but you don't need to memorize which value means what. We're going to be using macros already predefined to us in Pthread of age.
+
+57
+00:06:06.730 --> 00:06:15.439
+Omar Mansour: Those macros are P-thread scope, process, indicative that we have the process contention scope. If that is true, we're going to print that statement.
+
+58
+00:06:15.890 --> 00:06:30.830
+Omar Mansour: If it isn't, and we find out that the scope has an integer value that matches this macro, pthread system contention scope, then we print that to the scope, telling us that that's what it is. In Linux, it's always going to be the system contention scope. You may try to modify it.
+
+59
+00:06:31.340 --> 00:06:38.959
+Omar Mansour: In this particular example, we do set it to be a system contentions code. If you take this exact code, and you try to modify it.
+
+60
+00:06:39.120 --> 00:06:42.879
+Omar Mansour: to process contention scope, this function is gonna return
+
+61
+00:06:43.010 --> 00:06:46.049
+Omar Mansour: a negative value indicative of a failure. It's not going to turn a zero.
+
+62
+00:06:47.680 --> 00:06:54.800
+Omar Mansour: And then we can create the threads. In this case, we're creating 5 threads. All of them are using the same exact pivot object.
+
+63
+00:06:58.660 --> 00:06:59.860
+Omar Mansour: Any questions?
+
+64
+00:07:02.630 --> 00:07:09.150
+Omar Mansour: Okay, so the next topic… I wish to talk about is real-time scheduling. So, in the past.
+
+65
+00:07:09.470 --> 00:07:28.660
+Omar Mansour: We've talked about different scheduling algorithms. We've talked about first-come, first serve. First-come, first serve only works with non-preemptive systems. I think we talked about shortest job first. We have two versions of that, one for preemptive, one for non-preemptive. For preemptive, we call it shortest remaining time first. Then we talked about what else?
+
+66
+00:07:29.710 --> 00:07:33.999
+Omar Mansour: What else did we talk about? Round-driven scheduling, and then we talked about multi-level
+
+67
+00:07:34.370 --> 00:07:38.740
+Omar Mansour: You know, different queues and proportional shared scheduling of the different queues.
+
+68
+00:07:39.600 --> 00:07:46.260
+Omar Mansour: Today, we're going to be talking about a very important topic, which is real-time scheduling. It is actually
+
+69
+00:07:46.410 --> 00:07:59.350
+Omar Mansour: more and more important today than it was before, because many systems today, today, many systems today need to run with a real-time performance. For example, and actually that's the best example I can come up with.
+
+70
+00:07:59.550 --> 00:08:01.460
+Omar Mansour: In self-driving cars.
+
+71
+00:08:02.330 --> 00:08:10.409
+Omar Mansour: You typically have a main computer, and that main computer is running a process, and that process is a real-time process.
+
+72
+00:08:10.870 --> 00:08:19.370
+Omar Mansour: That process is controlling many of the self-driving aspects, such as hitting the gas, hitting the brakes, controlling the steering wheel.
+
+73
+00:08:20.550 --> 00:08:28.339
+Omar Mansour: And it gets information from a bunch of other computers. It depends on the car. Some cars have a bunch of other computers.
+
+74
+00:08:29.180 --> 00:08:32.690
+Omar Mansour: taking information from cameras. Others have cameras.
+
+75
+00:08:32.950 --> 00:08:35.180
+Omar Mansour: 76, or 7, or 8?
+
+76
+00:08:35.650 --> 00:08:42.410
+Omar Mansour: 4, others have cameras and radars, others have cameras, radars, LiDARs, and infrared cameras as well.
+
+77
+00:08:42.710 --> 00:08:46.089
+Omar Mansour: For night vision, because cameras by themselves are not going to be enough.
+
+78
+00:08:46.290 --> 00:08:54.350
+Omar Mansour: At night, you really need infrared cameras. So at the end of the day, you have computers processing information from cameras, detecting
+
+79
+00:08:54.810 --> 00:09:08.319
+Omar Mansour: They're typically using AI, detecting objects, and then feeding an object list into a central computer that is there to control the car, such that if you're about to hit a wall, the computer's gonna hit the brakes.
+
+80
+00:09:08.370 --> 00:09:15.260
+Omar Mansour: If you're getting too close to a car in front of you, you're gonna slow down. If you're about to hit a pedestrian, you hit the brakes again, and so on.
+
+81
+00:09:17.220 --> 00:09:22.280
+Omar Mansour: So this tells you that the main computer And every computer, actually.
+
+82
+00:09:22.470 --> 00:09:25.300
+Omar Mansour: That is relevant to self-driving must be
+
+83
+00:09:26.150 --> 00:09:34.740
+Omar Mansour: must have real-time performance. That means, from the time you receive a message from the network interface card.
+
+84
+00:09:36.100 --> 00:09:39.719
+Omar Mansour: A message here, we typically talk about packets.
+
+85
+00:09:39.930 --> 00:09:46.880
+Omar Mansour: If you haven't started computer networks yet, don't worry about it. A message is being received via the network interface card.
+
+86
+00:09:47.250 --> 00:09:52.820
+Omar Mansour: And what happens when you receive a message? We all have done assignment number 6.
+
+87
+00:09:55.130 --> 00:09:57.340
+Omar Mansour: We all did assignment number 6, didn't we?
+
+88
+00:09:58.260 --> 00:10:09.390
+Omar Mansour: Okay. In assignment number 6, we created a process that was able to read and receive a package. What was the system call we have used to receive a package? Who remembers?
+
+89
+00:10:10.000 --> 00:10:13.369
+Omar Mansour: Huh? Stockhead? The what?
+
+90
+00:10:13.480 --> 00:10:14.390
+Omar Mansour: Okay.
+
+91
+00:10:15.230 --> 00:10:28.379
+Omar Mansour: The socket is not a system call, I mean, you're gonna create a socket, but how did you receive a packet? You're gonna have to create a socket first, but that's not what I'm talking about. I'm talking about the actual reception of a packet. What is the system call to receive a packet?
+
+92
+00:10:28.490 --> 00:10:29.710
+Omar Mansour: Ready?
+
+93
+00:10:29.990 --> 00:10:37.449
+Omar Mansour: Huh? Read. Read is… it's not receive, it's read. Exactly. The system call to receive a packet is read.
+
+94
+00:10:37.590 --> 00:10:40.869
+Omar Mansour: Okay, and what happened if there was no packet?
+
+95
+00:10:44.050 --> 00:10:50.110
+Omar Mansour: The process is in a state of blocked waiting, where, in some wait queue.
+
+96
+00:10:50.260 --> 00:10:55.130
+Omar Mansour: Typically, it's a device queue, possibly, but in this case, it's not a device queue, it's a wait queue for the socket.
+
+97
+00:10:56.140 --> 00:10:57.340
+Omar Mansour: So…
+
+98
+00:10:57.530 --> 00:11:04.539
+Omar Mansour: When you issue a read, your process is blocked waiting. Keep that in mind, okay? Please keep that in mind, we're gonna talk about it.
+
+99
+00:11:06.420 --> 00:11:12.910
+Omar Mansour: Okay, now, when the packet happens, so your process was blocked, For a bit of time.
+
+100
+00:11:13.090 --> 00:11:16.410
+Omar Mansour: But when a packet arrives, your process is now ready.
+
+101
+00:11:16.560 --> 00:11:23.090
+Omar Mansour: The moment a packet arrives, your process moves from blocked to ready. What did we refer to that last week?
+
+102
+00:11:24.570 --> 00:11:25.690
+Omar Mansour: Arrival.
+
+103
+00:11:25.960 --> 00:11:30.089
+Omar Mansour: Arrival to the ready queue. That is the arrival time. Your arrival time is…
+
+104
+00:11:30.240 --> 00:11:40.429
+Omar Mansour: Arrival to the ready queue. Arrival to the ready queue is when you receive, and again, I'm still referring to the self-driving car. The main computer received a packet containing an object list.
+
+105
+00:11:40.540 --> 00:11:43.679
+Omar Mansour: Now, you have to respond, that means you arrived into the ready queue.
+
+106
+00:11:43.830 --> 00:11:45.440
+Omar Mansour: You have to respond.
+
+107
+00:11:45.830 --> 00:11:51.920
+Omar Mansour: Because you declared yourself to be a real-time process, you have to be able to respond to that message
+
+108
+00:11:52.100 --> 00:12:09.030
+Omar Mansour: to your arrival to a queue within a certain limited amount of time, or else you're gonna collide with the wall, or maybe you're gonna hit the pedestrian and kill them, or maybe you're gonna approach the car in front of you that's slowing down and collide with it, which we don't want. So you have to respond within a certain amount of time.
+
+109
+00:12:10.020 --> 00:12:13.490
+Omar Mansour: two implementations here. We can have real-time systems.
+
+110
+00:12:13.840 --> 00:12:18.139
+Omar Mansour: It guarantees a real-time process will be given the highest priority.
+
+111
+00:12:18.900 --> 00:12:31.699
+Omar Mansour: But that's a best-time approach, there's no guarantee. Alternatively, we can have a hard real-time system, which is the one we wish to use, actually, which we are guaranteed, 100% guaranteed, that
+
+112
+00:12:31.840 --> 00:12:42.580
+Omar Mansour: The task, and in this case, again, as I mentioned a number of times, a task is a process, it's a job. The task, meaning the process, must be serviced prior to its deadline that it declared.
+
+113
+00:12:43.210 --> 00:12:46.729
+Omar Mansour: Liz immediately tells us that every task
+
+114
+00:12:47.510 --> 00:12:49.759
+Omar Mansour: That wants to declare itself to be…
+
+115
+00:12:50.090 --> 00:12:57.939
+Omar Mansour: A real-time task must provide some parameters. One of them is how often are you going to be receiving packets? How often are you going to arrive?
+
+116
+00:12:58.680 --> 00:13:03.510
+Omar Mansour: And that's going to be by providing the period. And then, what is your deadline?
+
+117
+00:13:04.410 --> 00:13:09.110
+Omar Mansour: or after you arrived into the ready list? What is your deadline for servicing
+
+118
+00:13:09.280 --> 00:13:11.189
+Omar Mansour: You know, whatever you wish to service.
+
+119
+00:13:11.640 --> 00:13:14.609
+Omar Mansour: And there are things that may delay
+
+120
+00:13:15.980 --> 00:13:24.129
+Omar Mansour: you from executing your processing prior to the deadline. So we're going to take a look at the delays, and we're gonna take a look at them pictorially.
+
+121
+00:13:24.200 --> 00:13:36.200
+Omar Mansour: When an event happens, again, an arrival of a packet, you have already issued the re-in system call to receive a packet, you are blocked in a wait queue for the socket, and at some point.
+
+122
+00:13:36.360 --> 00:13:40.360
+Omar Mansour: the event happened, And you're gonna be taken out
+
+123
+00:13:40.590 --> 00:13:42.590
+Omar Mansour: Indeed, you're going to be taking out
+
+124
+00:13:43.420 --> 00:13:49.550
+Omar Mansour: of the wait queue. So the first thing prior to that happening, the operating system is going to have an interrupt service routine.
+
+125
+00:13:50.070 --> 00:13:53.130
+Omar Mansour: And we have explained in numerous cases how this works.
+
+126
+00:13:53.330 --> 00:13:56.260
+Omar Mansour: The CPU stops executing the running process.
+
+127
+00:13:57.590 --> 00:14:01.850
+Omar Mansour: I want to say stopped, but it will pause executing the running process.
+
+128
+00:14:02.180 --> 00:14:12.359
+Omar Mansour: And the CPU is gonna start executing an interrupt service routine, and we have talked about this before. The CPU figures out the correct interrupt service routine based on the interrupt vector table.
+
+129
+00:14:15.300 --> 00:14:17.260
+Omar Mansour: And the first thing
+
+130
+00:14:17.680 --> 00:14:25.239
+Omar Mansour: The interrupt service routine does, of course, is saving the CPU registers of the interrupted process.
+
+131
+00:14:25.980 --> 00:14:38.300
+Omar Mansour: And we have already elaborated why the CPU registers need to be saved, because any type of execution is going to be using CPU registers, so we don't want to be destroying the CPU registers of the interrupted process.
+
+132
+00:14:39.070 --> 00:14:44.039
+Omar Mansour: After that, the interrupt service routine now is going to try to unblock a process.
+
+133
+00:14:45.180 --> 00:14:50.930
+Omar Mansour: And this might have it go through some conflicts. For example, a process may be blocked.
+
+134
+00:14:51.140 --> 00:14:53.120
+Omar Mansour: on a music slot.
+
+135
+00:14:54.660 --> 00:14:58.350
+Omar Mansour: Maybe it is not the first process to be waiting on that packet.
+
+136
+00:14:58.460 --> 00:15:03.819
+Omar Mansour: So, some conflict resolution has to happen, and remember the priority inversion problem.
+
+137
+00:15:05.500 --> 00:15:09.760
+Omar Mansour: After the locks have been resolved, then we dispatch
+
+138
+00:15:10.100 --> 00:15:16.739
+Omar Mansour: the process of interest, the process that the scheduler has selected to be dispatched. How do we dispatch a process?
+
+139
+00:15:17.140 --> 00:15:22.670
+Omar Mansour: We take all of the CPU registers of the process, we load them into the CPU.
+
+140
+00:15:25.190 --> 00:15:26.200
+Omar Mansour: Okay.
+
+141
+00:15:26.550 --> 00:15:29.789
+Omar Mansour: Not only that, We're also going to be loading
+
+142
+00:15:29.890 --> 00:15:35.810
+Omar Mansour: The memory space of that process, because every process operates only on its memory space.
+
+143
+00:15:37.760 --> 00:15:41.799
+Omar Mansour: And then finally, we start executing the real-time process.
+
+144
+00:15:44.240 --> 00:15:48.160
+Omar Mansour: This is immediately after the read call has been unblocked.
+
+145
+00:15:48.450 --> 00:15:51.330
+Omar Mansour: Then the process can start running immediately after the read.
+
+146
+00:15:53.050 --> 00:15:55.320
+Omar Mansour: So you can see here, there's a lot of time involved.
+
+147
+00:15:55.660 --> 00:16:05.420
+Omar Mansour: But what we care about is exactly the time… we're going to assume all of this is overhead. In many cases, the overhead cannot be, removed.
+
+148
+00:16:05.940 --> 00:16:11.970
+Omar Mansour: But, we're gonna assume The most important part is the process that starts running.
+
+149
+00:16:12.150 --> 00:16:15.130
+Omar Mansour: It's given priority if it is every entire process.
+
+150
+00:16:16.410 --> 00:16:20.470
+Omar Mansour: So every process that declares itself to be a real time has to give us
+
+151
+00:16:20.930 --> 00:16:25.050
+Omar Mansour: a few numbers. The first number is the period of that process.
+
+152
+00:16:25.480 --> 00:16:28.240
+Omar Mansour: Which is the reciprocal of the rate.
+
+153
+00:16:28.880 --> 00:16:33.580
+Omar Mansour: The period is always the reciprocal of the rate. If the process needs to run at a frequency of
+
+154
+00:16:33.770 --> 00:16:35.630
+Omar Mansour: 10 times per second.
+
+155
+00:16:35.940 --> 00:16:41.040
+Omar Mansour: Then the period of that is 1 over 10, which is every 100 milliseconds.
+
+156
+00:16:43.030 --> 00:16:44.060
+Omar Mansour: And…
+
+157
+00:16:45.110 --> 00:16:50.829
+Omar Mansour: The process also needs to give us not only how often does it need to run, but what is the deadline.
+
+158
+00:16:51.070 --> 00:16:55.679
+Omar Mansour: Not only that, but it also needs to give us… to give us the length of the CPU burst.
+
+159
+00:16:56.950 --> 00:17:02.160
+Omar Mansour: The amount of processing The process needs to do before it is
+
+160
+00:17:02.630 --> 00:17:16.790
+Omar Mansour: done with this processing and moves or does an I.O. request that moves it back into a wait queue. This is the processing time, these are CPU operations at, like, additions, subtractions, multiplications, logical ORing.
+
+161
+00:17:17.000 --> 00:17:22.349
+Omar Mansour: branching, conditional branching, like an if statement, all of these are CPU operations.
+
+162
+00:17:22.720 --> 00:17:31.099
+Omar Mansour: What signifies the end of the CPU operation? You making a system call involving a request that's going to be taking a long time.
+
+163
+00:17:31.610 --> 00:17:35.609
+Omar Mansour: That's… signifies the end of your CPU worst. Burst.
+
+164
+00:17:36.950 --> 00:17:38.799
+Omar Mansour: So, the first…
+
+165
+00:17:39.080 --> 00:17:45.600
+Omar Mansour: algorithm we're going to be talking about. We're going to be talking about two of them today, for real time. One of them is called Rate Monotonic.
+
+166
+00:17:45.990 --> 00:17:49.890
+Omar Mansour: Breathe monotonic is actually a priority scheduler.
+
+167
+00:17:50.540 --> 00:17:54.170
+Omar Mansour: So, rate monotonic scheduler is a real-time scheduler.
+
+168
+00:17:54.960 --> 00:17:58.439
+Omar Mansour: That gives a static priority to every process.
+
+169
+00:17:58.840 --> 00:18:01.919
+Omar Mansour: A static priority suit is a priority scheduler.
+
+170
+00:18:03.080 --> 00:18:04.860
+Omar Mansour: What is that static priority?
+
+171
+00:18:06.370 --> 00:18:12.479
+Omar Mansour: Well… We look at the period of every process.
+
+172
+00:18:13.860 --> 00:18:17.109
+Omar Mansour: And we declare that to be the priority of the process.
+
+173
+00:18:17.370 --> 00:18:22.059
+Omar Mansour: So, the smaller the period, the higher the priority, as we always did with priority scheduling.
+
+174
+00:18:22.670 --> 00:18:33.289
+Omar Mansour: If you recall, we referred to in the past with something called the priority value. If the value is smaller, like a value of 0, an integer value of 0 would have given the process the highest priority.
+
+175
+00:18:33.420 --> 00:18:40.950
+Omar Mansour: An integer value of 1 would be a lower priority than 0. An integer value of 5 would be lower priority than 1.
+
+176
+00:18:41.430 --> 00:18:48.540
+Omar Mansour: So, the value is inverse to the priority of the process. By the same exact argument, we're going to be using the period.
+
+177
+00:18:48.810 --> 00:18:51.369
+Omar Mansour: The smaller the period, the higher the priority.
+
+178
+00:18:51.650 --> 00:19:00.520
+Omar Mansour: So, a process that needs to run very often gets a higher priority than a process that needs to run less often, which makes a lot of sense.
+
+179
+00:19:01.370 --> 00:19:04.939
+Omar Mansour: So this is mostly a priority scheduler.
+
+180
+00:19:05.430 --> 00:19:13.669
+Omar Mansour: And it still can provide guaranteed deadline that it can meet. So let's take a look at it using an example that is probably the best way.
+
+181
+00:19:14.390 --> 00:19:17.460
+Omar Mansour: In this example, We're gonna make…
+
+182
+00:19:18.410 --> 00:19:29.310
+Omar Mansour: for ease of explanation, we're going to actually make the deadline D, equal to the period V. So P and D are of the same value, meaning the deadline is at the end of the period for the process.
+
+183
+00:19:29.470 --> 00:19:43.039
+Omar Mansour: So the process only has to register its period and its processing time with the scheduler. This actually is implemented in Linux, by the way. Not this particular algorithm, but the one we're going to talk about after that. The earliest deadline first.
+
+184
+00:19:43.190 --> 00:19:46.009
+Omar Mansour: But let's talk about the red monotonic first.
+
+185
+00:19:46.640 --> 00:19:50.369
+Omar Mansour: Every process provides to the scheduler its period.
+
+186
+00:19:51.450 --> 00:19:59.509
+Omar Mansour: And the red line is the same as the period in this example, and then it provides the processing time T, the burst time, the CPU burst time.
+
+187
+00:20:00.940 --> 00:20:03.300
+Omar Mansour: And in this example, we have two processes.
+
+188
+00:20:03.470 --> 00:20:11.959
+Omar Mansour: For demonstration purposes, typically, of course, you have a lot more than two in your system, but for demonstration, we're going to say we have two processes, P1 and P2.
+
+189
+00:20:12.500 --> 00:20:25.080
+Omar Mansour: P1 has a period of 50 milliseconds, so it needs to run at time 0, time 50, time 100, time 150, time 200. And the deadline is 50, 100, 150, and 200.
+
+190
+00:20:25.750 --> 00:20:28.800
+Omar Mansour: P2… Also.
+
+191
+00:20:29.100 --> 00:20:42.220
+Omar Mansour: has a period, except that it's 100. So P2 runs half as fast, half as often, to be more accurate, than P1, and it has a CPU burst time of 85 milliseconds.
+
+192
+00:20:45.190 --> 00:20:48.860
+Omar Mansour: So, assuming they both arrived at time zero.
+
+193
+00:20:49.230 --> 00:20:51.140
+Omar Mansour: Which one has the higher priority?
+
+194
+00:20:51.500 --> 00:20:55.109
+Omar Mansour: If they both arrived, arrived where? Arrived to the ready list.
+
+195
+00:20:55.450 --> 00:21:04.099
+Omar Mansour: Meaning, they both receive, again, let's remember the example, a self-driving car. You have a process, two of them in this case, receiving packets.
+
+196
+00:21:04.420 --> 00:21:08.700
+Omar Mansour: messages from the network interface card. The moment the packets arrive.
+
+197
+00:21:08.850 --> 00:21:19.530
+Omar Mansour: That means you're taken off, you're not blocked no more, you're not in a wait queue, you arrived… so they both arrived into the ready queue at the same exact time zone.
+
+198
+00:21:20.020 --> 00:21:28.789
+Omar Mansour: Now I have two processes, both of them are real-time, and they both arrived, meaning unblocked, because they received the packets they were looking for.
+
+199
+00:21:28.990 --> 00:21:36.300
+Omar Mansour: At time zero. Which one has the higher priority here? P1 has the higher priority. Why is that? It has a smaller period.
+
+200
+00:21:36.550 --> 00:21:43.540
+Omar Mansour: The smaller the period, the higher the priority. So P1 is selected. So P1 runs, and it has a CPU burst of 20,
+
+201
+00:21:44.200 --> 00:21:47.269
+Omar Mansour: It runs from 0 to time 20 milliseconds.
+
+202
+00:21:48.600 --> 00:21:55.070
+Omar Mansour: And… when P1 is done, It means it moves away from the ready cube.
+
+203
+00:21:55.190 --> 00:22:02.120
+Omar Mansour: And at this point, there's only one process left, that is P2, and it wants to run for 35 milliseconds, so it's going to be trying to run from 20,
+
+204
+00:22:02.230 --> 00:22:11.700
+Omar Mansour: all the way to 55. Now, it's not gonna get a chance to run from 20 to 55, because at time unit 50, because that is the period of the first process.
+
+205
+00:22:12.660 --> 00:22:19.049
+Omar Mansour: P1 arrives again, arrives to the ready list again. So at this point, at times 50,
+
+206
+00:22:19.400 --> 00:22:23.940
+Omar Mansour: I still have 5 milliseconds of execution for P2,
+
+207
+00:22:24.250 --> 00:22:27.120
+Omar Mansour: Because it wants to execute from 20 to 55,
+
+208
+00:22:27.690 --> 00:22:30.279
+Omar Mansour: V2 still has 5 milliseconds left.
+
+209
+00:22:30.460 --> 00:22:37.669
+Omar Mansour: But P1 arrived, And project schedulers are… Going to be preemptive schedulers.
+
+210
+00:22:38.660 --> 00:22:46.430
+Omar Mansour: So, we preempt P2, Because P1 has the higher priority, and then P1 runs for its 20 millisecond burst.
+
+211
+00:22:46.620 --> 00:22:53.579
+Omar Mansour: And then, P2 gets a chance to finish its remaining 5 milliseconds. So at time unit 75, they both finished.
+
+212
+00:22:53.690 --> 00:23:00.960
+Omar Mansour: then nothing is selected until they both arrive again and repeat the same process again. So this is called rate monotonic scheduling.
+
+213
+00:23:01.170 --> 00:23:02.670
+Omar Mansour: Now, it fails.
+
+214
+00:23:04.270 --> 00:23:05.690
+Omar Mansour: In many cases.
+
+215
+00:23:07.040 --> 00:23:12.899
+Omar Mansour: And let's take a look at the second example. In the second example here, we can miss the deadline.
+
+216
+00:23:13.170 --> 00:23:15.750
+Omar Mansour: If the parameters are a little bit different.
+
+217
+00:23:18.110 --> 00:23:23.319
+Omar Mansour: If B1… Still has the same parameters, except that the processing time
+
+218
+00:23:23.490 --> 00:23:27.359
+Omar Mansour: Is now, instead of 20 milliseconds, it's now 25 milliseconds.
+
+219
+00:23:28.540 --> 00:23:32.089
+Omar Mansour: And P2 is gonna have a period and deadline.
+
+220
+00:23:32.270 --> 00:23:40.540
+Omar Mansour: That occurs every 80 milliseconds, so P2 now is more frequent. Instead of P2 arriving at time unit 100 and then 200,
+
+221
+00:23:40.690 --> 00:23:47.859
+Omar Mansour: P2's gonna arrive at time unit 80, And then time unit 160.
+
+222
+00:23:51.100 --> 00:23:59.100
+Omar Mansour: So in the first arrival of both, P1 is selected, it runs for 25, and then when it's out of the ready queue, the PU is selected.
+
+223
+00:24:01.770 --> 00:24:08.069
+Omar Mansour: Process number 2 wants to run for 35 milliseconds. It wants to run from time unit 25 all the way to 60.
+
+224
+00:24:08.550 --> 00:24:10.969
+Omar Mansour: It's not got a chance to… get a chance to do that.
+
+225
+00:24:11.630 --> 00:24:17.100
+Omar Mansour: It's only gonna get a chance to run for 25 milliseconds, so it has another 10 milliseconds to execute.
+
+226
+00:24:17.550 --> 00:24:21.760
+Omar Mansour: It wants to run for 35 milliseconds, but it only gets 25.
+
+227
+00:24:22.080 --> 00:24:28.230
+Omar Mansour: And then it gets preempted by P1 again, which arrives every 50 milliseconds, and P1 has the higher priority.
+
+228
+00:24:28.600 --> 00:24:37.200
+Omar Mansour: So what happens then is P1 executes for another 25 milliseconds from time unit 50 to time unit 75.
+
+229
+00:24:38.740 --> 00:24:51.760
+Omar Mansour: And when it's done with that, then P2 continues, or resumes, to be more accurate. P2 resumes for another 10 milliseconds from time unit 75 to time unit 85, but its deadline was 80.
+
+230
+00:24:52.240 --> 00:24:55.020
+Omar Mansour: So now P2 misses its deadline.
+
+231
+00:24:56.700 --> 00:24:58.120
+Omar Mansour: So that's not a good thing.
+
+232
+00:24:58.830 --> 00:25:11.660
+Omar Mansour: You know what this means? This means you've collided with a wall, if this is a self-driving car. Maybe you actually hit a pedestrian and killed them. Not a good idea, we don't want that to happen. We have to provide the deadline.
+
+233
+00:25:12.320 --> 00:25:19.870
+Omar Mansour: So what is the solution here? Can anyone see a way of solving this problem using a different scheduling algorithm?
+
+234
+00:25:20.380 --> 00:25:21.710
+Omar Mansour: Here's the deal.
+
+235
+00:25:22.720 --> 00:25:26.830
+Omar Mansour: Using these parameters, I can still meet both deadlines.
+
+236
+00:25:27.620 --> 00:25:31.859
+Omar Mansour: I can actually still guarantee that both deadlines are met.
+
+237
+00:25:32.030 --> 00:25:36.399
+Omar Mansour: If I just tweak the algorithm a little bit.
+
+238
+00:25:36.910 --> 00:25:39.419
+Omar Mansour: Instead of priority that is static.
+
+239
+00:25:40.450 --> 00:25:43.900
+Omar Mansour: We actually need to use a priority that is dynamic.
+
+240
+00:25:44.200 --> 00:25:48.900
+Omar Mansour: A dynamic priority, a priority that changes in every scheduling decision.
+
+241
+00:25:51.030 --> 00:25:58.780
+Omar Mansour: I'm gonna make the priority based on the deadline. I'm gonna look and see which process has the earliest deadline.
+
+242
+00:25:59.410 --> 00:26:01.919
+Omar Mansour: And that's the process that gets the highest priority.
+
+243
+00:26:02.990 --> 00:26:06.759
+Omar Mansour: So let's take a look. The first decision would be the same.
+
+244
+00:26:08.090 --> 00:26:09.350
+Omar Mansour: A few tool runs.
+
+245
+00:26:10.010 --> 00:26:13.069
+Omar Mansour: And at time unit 50, P1 arrived.
+
+246
+00:26:13.370 --> 00:26:14.930
+Omar Mansour: So let's examine this.
+
+247
+00:26:15.180 --> 00:26:20.009
+Omar Mansour: At time Unit 50, P1 arrived. When is the next deadline for P1?
+
+248
+00:26:21.060 --> 00:26:22.710
+Omar Mansour: 100? 100.
+
+249
+00:26:23.530 --> 00:26:25.520
+Omar Mansour: What about the deadline for P2?
+
+250
+00:26:25.930 --> 00:26:29.030
+Omar Mansour: 80. 80. So who has the higher priority?
+
+251
+00:26:29.640 --> 00:26:36.990
+Omar Mansour: P2 has the higher priority, because it's the earliest deadline first. That is what we're going to be using here. Earliest deadline first.
+
+252
+00:26:37.130 --> 00:26:41.670
+Omar Mansour: So, if P2 has the highest priority at this point, then P2 continues.
+
+253
+00:26:41.820 --> 00:26:45.490
+Omar Mansour: all the way until time unit 60, when it's done when it's CPU burst.
+
+254
+00:26:45.890 --> 00:26:50.199
+Omar Mansour: And that means if it finished at 60, that means it's met its deadline.
+
+255
+00:26:50.850 --> 00:26:53.830
+Omar Mansour: P1 then resumes from time unit 60,
+
+256
+00:26:54.320 --> 00:27:06.190
+Omar Mansour: till time unit 85, and it still met its deadline, because the deadline is at 100. That is exactly what we do here. So P1 continues to 60. From 60 to 85 is P2.
+
+257
+00:27:06.330 --> 00:27:13.130
+Omar Mansour: Sorry, P2 continues to 60. From 60 to 85 is P1. P1 met its deadline because it is 100.
+
+258
+00:27:13.420 --> 00:27:23.869
+Omar Mansour: and then P2 arrived again at 80. When a P2 arrives at 80, it's not going to be preempting P1. Why is it that P2 did not preempt P1 in here?
+
+259
+00:27:25.410 --> 00:27:30.279
+Omar Mansour: Because its next deadline is later than the P1. What is its next deadline?
+
+260
+00:27:31.030 --> 00:27:34.169
+Omar Mansour: 160. It's 160.
+
+261
+00:27:35.380 --> 00:27:39.249
+Omar Mansour: P2 arrives every 80 milliseconds. The next deadline.
+
+262
+00:27:40.790 --> 00:27:45.409
+Omar Mansour: Sorry, P2 arrives every 80 milliseconds, so the next deadline for P2 is 1 6th.
+
+263
+00:27:46.230 --> 00:27:54.220
+Omar Mansour: The next deadline for P1 is 100, and then 150. So P1 has a deadline, so these arrows actually talk about the deadlines.
+
+264
+00:27:55.320 --> 00:27:59.490
+Omar Mansour: And our rivals as well. So, it's actually both.
+
+265
+00:27:59.780 --> 00:28:00.690
+Omar Mansour: Cool.
+
+266
+00:28:00.850 --> 00:28:03.570
+Omar Mansour: At this point, P2 arrived.
+
+267
+00:28:03.760 --> 00:28:09.660
+Omar Mansour: But it's not gonna appear on P1. P1 has a deadline of 100, P1 continues, and then P2 starts executing.
+
+268
+00:28:09.900 --> 00:28:12.729
+Omar Mansour: The deadline for P2 is 1.60,
+
+269
+00:28:12.900 --> 00:28:16.130
+Omar Mansour: We're gonna be preempted when P1 arrives again at 100.
+
+270
+00:28:16.750 --> 00:28:28.200
+Omar Mansour: Because P1 has a deadline at 150, and P2 has a deadline of 160, P1 continues, and then we're on P2. So, if we do this, earliest deadline first, we guarantee that we can meet the timing.
+
+271
+00:28:29.090 --> 00:28:30.220
+Omar Mansour: And…
+
+272
+00:28:31.860 --> 00:28:38.999
+Omar Mansour: we can meet the timing in a more strict environment. So the question is, actually, the outcome here is that
+
+273
+00:28:40.180 --> 00:28:45.719
+Omar Mansour: Real-time processing, To guarantee the deadlines, we have to use earliest deadline first.
+
+274
+00:28:46.020 --> 00:28:57.439
+Omar Mansour: Not only that, but every process has to declare its parameter before it is admitted by the scheduler. If the scheduler sees that the parameters of the process is going to run this simulation.
+
+275
+00:28:57.880 --> 00:29:06.629
+Omar Mansour: And if the scheduler sees that the parameters cannot be met, the deadlines cannot be met, it is not going to accept the real-time process.
+
+276
+00:29:07.130 --> 00:29:09.730
+Omar Mansour: And it's gonna reject the scheduling for it.
+
+277
+00:29:10.670 --> 00:29:18.669
+Omar Mansour: And that's exactly what happens in Linux. If you wish to declare a real-time process, you have to actually, using earliest deadline first.
+
+278
+00:29:19.180 --> 00:29:21.909
+Omar Mansour: Then you would have to declare and provide some parameters.
+
+279
+00:29:23.040 --> 00:29:25.070
+Omar Mansour: So let's talk a little bit about Linux.
+
+280
+00:29:27.140 --> 00:29:29.369
+Omar Mansour: Any version above 2.6?
+
+281
+00:29:29.980 --> 00:29:33.430
+Omar Mansour: 1, 2, 3, plus meaning any version above that.
+
+282
+00:29:33.810 --> 00:29:38.100
+Omar Mansour: It has multiple scheduling classes. It has actually a default
+
+283
+00:29:38.220 --> 00:29:44.090
+Omar Mansour: And it uses something that is called the Completely Fear Scheduler, and then it has the real-time scheduling class.
+
+284
+00:29:45.970 --> 00:29:47.110
+Omar Mansour: Very good.
+
+285
+00:29:47.980 --> 00:29:55.050
+Omar Mansour: And let's talk first about the non-real time, the default for every process. Every process you create.
+
+286
+00:29:55.360 --> 00:29:57.860
+Omar Mansour: Get some non-real-time scheduling.
+
+287
+00:29:59.530 --> 00:30:04.340
+Omar Mansour: Every process you create is gonna get something that is called a nice value.
+
+288
+00:30:04.870 --> 00:30:10.470
+Omar Mansour: A nice value is a value that is between minus 20 to plus 19.
+
+289
+00:30:12.890 --> 00:30:17.759
+Omar Mansour: the default… For any process you create, gets a nice value of 0.
+
+290
+00:30:20.050 --> 00:30:21.010
+Omar Mansour: Okay.
+
+291
+00:30:21.330 --> 00:30:27.429
+Omar Mansour: The nice value… Who's opposite to the priority that the process gets?
+
+292
+00:30:31.650 --> 00:30:33.829
+Omar Mansour: And let's take a look at how this works.
+
+293
+00:30:35.150 --> 00:30:40.740
+Omar Mansour: Let's say I have 3 processes in my system, P1, You too.
+
+294
+00:30:40.950 --> 00:30:42.230
+Omar Mansour: and P3.
+
+295
+00:30:43.600 --> 00:30:49.960
+Omar Mansour: Now, we're gonna compute… Something that is called the runtime for every process.
+
+296
+00:30:50.520 --> 00:30:51.839
+Omar Mansour: every process.
+
+297
+00:30:53.040 --> 00:31:01.469
+Omar Mansour: ran for a certain amount of time. We keep track of the amount of time that the process ran. In fact, you can compute that, you can get that using a system call.
+
+298
+00:31:02.470 --> 00:31:05.720
+Omar Mansour: You'll get the system time, but you can get the runtime for your process.
+
+299
+00:31:06.810 --> 00:31:11.490
+Omar Mansour: And we're also gonna compute something that is called V runtime.
+
+300
+00:31:12.500 --> 00:31:18.460
+Omar Mansour: What does the V stand for? It stands for Virtual Runtime, which we're going to discuss very soon.
+
+301
+00:31:19.940 --> 00:31:26.199
+Omar Mansour: So, at the beginning, let's say all processes had a runtime of zero, but they never ran.
+
+302
+00:31:27.580 --> 00:31:34.099
+Omar Mansour: So the scheduler is going to be selecting one of them. Maybe the first one, if they all have the same runtime.
+
+303
+00:31:34.750 --> 00:31:41.979
+Omar Mansour: then maybe it doesn't matter how things got organized. Let's say I picked P1, and it stands for one-time quantum.
+
+304
+00:31:42.260 --> 00:31:48.579
+Omar Mansour: That is 10 milliseconds, and then after that, it picked P2, and it ran it for 8 milliseconds.
+
+305
+00:31:49.020 --> 00:31:55.319
+Omar Mansour: Because P2 had a CPU burst of 8 milliseconds only prior to… and then it requested an IO operation.
+
+306
+00:31:56.480 --> 00:32:01.289
+Omar Mansour: Let's say, at another scheduling event, all three processes are ready to run.
+
+307
+00:32:02.030 --> 00:32:15.390
+Omar Mansour: And I have P1 that had a runtime of 10 milliseconds, P2 that had a runtime of 8 milliseconds, P3 had a runtime of 0. This is how the scheduler works. It picks the process with the smallest runtime.
+
+308
+00:32:15.510 --> 00:32:22.720
+Omar Mansour: So we can argue that this is another dynamic priority scheduler, except that the priority is based on the runtime.
+
+309
+00:32:24.240 --> 00:32:37.010
+Omar Mansour: Why do we pick the process with the lowest runtime? Because it is called a completely fair scheduler. I'd say, you should agree, a process that ran already for 10 milliseconds.
+
+310
+00:32:37.390 --> 00:32:45.220
+Omar Mansour: and across the frame for 0 milliseconds, I would say it's unfair to select P1 again, and not allow P3 to run.
+
+311
+00:32:45.360 --> 00:32:58.999
+Omar Mansour: We're trying to establish fairness. I'd say I would pick P3 to run next. So, for fairness, we're going to pick the process with the smallest runtime. So, really, the priority value is the runtime.
+
+312
+00:32:59.110 --> 00:33:10.509
+Omar Mansour: And again, the smaller the priority value, the higher the priority. The process with the smallest runtime is the process that's going to be picked in the completely firm scheduler in Linux, okay?
+
+313
+00:33:11.050 --> 00:33:17.080
+Omar Mansour: Now, the problem is, it is slightly… there's a slight complication here, a slight twist.
+
+314
+00:33:17.490 --> 00:33:22.070
+Omar Mansour: We don't use the actual runtime, we're gonna be using the virtual runtime.
+
+315
+00:33:22.890 --> 00:33:30.649
+Omar Mansour: So the virtual runtime means we're gonna multiply the actual runtime by some factor, depending on the nicety of the profit.
+
+316
+00:33:30.980 --> 00:33:37.550
+Omar Mansour: If the process has an ICE value of zero, we're not going to keep its virtual runtime
+
+317
+00:33:37.770 --> 00:33:42.550
+Omar Mansour: Also, to the same exact value as the actual runtime.
+
+318
+00:33:43.190 --> 00:33:47.210
+Omar Mansour: Maybe the process has an ICE value that is lower.
+
+319
+00:33:47.640 --> 00:33:48.890
+Omar Mansour: And here's the deal.
+
+320
+00:33:49.220 --> 00:33:51.800
+Omar Mansour: The lower your nicety.
+
+321
+00:33:51.890 --> 00:34:10.179
+Omar Mansour: the more priority you get. Imagine you're trying to open the door. If you're a nice guy, you're opening the door, and suddenly people start getting in. Then you get in after them. So, the more nice you are, the less priority you get for entering into the classroom. This is how you remember. You don't want to be nice if you want to run fast, okay?
+
+322
+00:34:10.540 --> 00:34:14.130
+Omar Mansour: So, a process with less nicety.
+
+323
+00:34:15.090 --> 00:34:19.520
+Omar Mansour: Possibly can have its virtual runtime to…
+
+324
+00:34:23.550 --> 00:34:26.840
+Omar Mansour: because we ran P3 already. A process that is…
+
+325
+00:34:27.780 --> 00:34:34.880
+Omar Mansour: Less dice is going to decay its virtual runtime as compared to the actual runtime by quite a factor.
+
+326
+00:34:35.600 --> 00:34:37.920
+Omar Mansour: A process with a nice value.
+
+327
+00:34:40.320 --> 00:34:42.820
+Omar Mansour: Let's say with an ice value of 10,
+
+328
+00:34:43.060 --> 00:34:50.339
+Omar Mansour: It's actually going to appear like a trend for more Than the actual runtime.
+
+329
+00:34:51.530 --> 00:34:59.609
+Omar Mansour: So this means that priority, the dynamic priority, Of a less nice process.
+
+330
+00:35:00.210 --> 00:35:01.850
+Omar Mansour: It's going to be cranked up.
+
+331
+00:35:02.820 --> 00:35:07.760
+Omar Mansour: So this means, not only that it is not all that fair.
+
+332
+00:35:08.880 --> 00:35:24.289
+Omar Mansour: is completely unfair, actually, because the nicety enters into a good fact. So, it's only going to be a completely fair scheduler if everybody has the same nice value, the default nice value of zero, then it is a completely fair scheduler.
+
+333
+00:35:24.580 --> 00:35:29.689
+Omar Mansour: If different processes have a different nice value, then the process with the lowest
+
+334
+00:35:29.820 --> 00:35:36.949
+Omar Mansour: Nice value of minus 20 is going to get a chance to run a lot more than a process with a nice value of plus 19.
+
+335
+00:35:37.270 --> 00:35:39.829
+Omar Mansour: Any questions about this completely free schedule?
+
+336
+00:35:41.710 --> 00:35:50.040
+Omar Mansour: Okay, so the question is, what does the scheduler do? Well, it's going to organize processes, From the lowest.
+
+337
+00:35:50.920 --> 00:35:58.730
+Omar Mansour: virtual runtime to the next, until the highest. How does it organize them? It organizes them, typically in Linux.
+
+338
+00:35:59.580 --> 00:36:07.539
+Omar Mansour: The chosen algorithm is a binary search tree, a special type of a binary search tree that is balanced to use a red-black tree.
+
+339
+00:36:08.670 --> 00:36:16.190
+Omar Mansour: More or less, it guarantees that every branch is about the same size, because it is a balanced binary search tree.
+
+340
+00:36:16.450 --> 00:36:21.789
+Omar Mansour: And the one in the leftmost has the key. The key in this case is the virtual runtime.
+
+341
+00:36:22.430 --> 00:36:39.639
+Omar Mansour: the key of the leftmost node is the one with the smallest virtual runtime, and this is actually going to be also cached in a variable outside of the tree, so we can access it in order of one time instead of order of log n, where n is the number of processes.
+
+342
+00:36:40.210 --> 00:36:47.620
+Omar Mansour: The number of branches you have to traverse is logged, N being the number of processes when you have a binary search tree.
+
+343
+00:36:48.850 --> 00:36:50.200
+Omar Mansour: Any questions?
+
+344
+00:36:52.540 --> 00:36:57.150
+Omar Mansour: A common question some people ask, oh, why don't we just use a mint tree or a heap tree?
+
+345
+00:36:57.930 --> 00:37:03.690
+Omar Mansour: That's possible. A hip tree might also work, but Linux chose to actually use,
+
+346
+00:37:04.070 --> 00:37:11.609
+Omar Mansour: A binary search tree, a red-black binary search tree, to actually make sure for other usages that all the nodes are organized.
+
+347
+00:37:11.810 --> 00:37:13.210
+Omar Mansour: And sort it.
+
+348
+00:37:16.920 --> 00:37:23.580
+Omar Mansour: Very good. So, this picture kind of demonstrates what if… I don't want to have…
+
+349
+00:37:23.980 --> 00:37:31.260
+Omar Mansour: a completely fair scheduler, which pertains to non-real-time processing. How can I make a process a real-time process? Well.
+
+350
+00:37:32.220 --> 00:37:35.539
+Omar Mansour: With a nice value, you need to set the priority to zero.
+
+351
+00:37:36.280 --> 00:37:40.590
+Omar Mansour: If the process is non-real-time, the priority has to be set up to zero.
+
+352
+00:37:40.870 --> 00:37:48.540
+Omar Mansour: Zero means the process is not a real-time process. Now, if I set the priority of the process to anywhere from 1 to 100,
+
+353
+00:37:48.630 --> 00:38:02.470
+Omar Mansour: that declares the process to be a real-time process, and the nice value is ignored, and the scheduling that is being used for that process is absolutely not a completely fair scheduler, but instead.
+
+354
+00:38:02.700 --> 00:38:04.409
+Omar Mansour: It's a priority schedule.
+
+355
+00:38:05.010 --> 00:38:08.410
+Omar Mansour: So a process with a priority of 1 always runs
+
+356
+00:38:09.040 --> 00:38:15.479
+Omar Mansour: Prior to a process with a priority of 2. A process with a priority of 50 always runs
+
+357
+00:38:15.910 --> 00:38:20.110
+Omar Mansour: Completes its burst prior to a process with approaching 51.
+
+358
+00:38:21.540 --> 00:38:26.929
+Omar Mansour: What happens if I have 10 processes that I declare to be real-time with a priority of 1?
+
+359
+00:38:28.340 --> 00:38:29.690
+Omar Mansour: I have 10 of them.
+
+360
+00:38:31.610 --> 00:38:36.419
+Omar Mansour: which one do we run first? Well, then we go into
+
+361
+00:38:36.730 --> 00:38:40.569
+Omar Mansour: another setup. Then, for every priority.
+
+362
+00:38:41.650 --> 00:38:46.339
+Omar Mansour: We may have one of three different schedulers
+
+363
+00:38:46.760 --> 00:38:51.000
+Omar Mansour: for that particular approach. We might have a FIFO, first in, first out.
+
+364
+00:38:51.210 --> 00:38:56.659
+Omar Mansour: So, whenever multiple processes have the same priority, and they are real-time processes.
+
+365
+00:38:56.830 --> 00:39:05.770
+Omar Mansour: We can schedule the real-time processes using first in, first out, meaning the one that came in first executes first. Or, maybe we can do round robin.
+
+366
+00:39:06.840 --> 00:39:08.540
+Omar Mansour: First in, first out.
+
+367
+00:39:08.880 --> 00:39:15.770
+Omar Mansour: Probably not the best approach, because one process may just run for too long as a real-time process. Probably round-robin.
+
+368
+00:39:15.910 --> 00:39:23.920
+Omar Mansour: We give every process a chance to run. It maximizes the average response time. However.
+
+369
+00:39:24.300 --> 00:39:31.850
+Omar Mansour: We can instead, which is really what is recommended, is that when you are running with a real-time processes.
+
+370
+00:39:32.410 --> 00:39:50.210
+Omar Mansour: Whenever they have the same priority, we should use the deadline, meaning the earliest deadline first. This is… you have to use KED underscore deadline, and this allows Linux to use the earliest deadline first, which we have explained earlier, and in order to do that, you're going to have to provide some parameter.
+
+371
+00:39:51.300 --> 00:40:02.689
+Omar Mansour: So the question is, how do we change the priority? Again, Linux is always scheduling threads at the system priority scope, so every thread has to declare its priority.
+
+372
+00:40:03.340 --> 00:40:12.560
+Omar Mansour: Every thread can get its own policy, scheduling policy, and it can also set its own scheduling policy. Let's take a look at an example of how to do this in Linux.
+
+373
+00:40:14.430 --> 00:40:21.619
+Omar Mansour: I have to declare an integer value called policy, that's just a myriad integer. Gonna be creating 5 threads.
+
+374
+00:40:22.670 --> 00:40:25.210
+Omar Mansour: Default initialize the attributes.
+
+375
+00:40:25.450 --> 00:40:29.700
+Omar Mansour: The attributes object, I'm gonna be getting the scheduling policy.
+
+376
+00:40:29.860 --> 00:40:36.779
+Omar Mansour: I'm gonna be printing whatever the scheduling policy is, and then I can try to set the scheduling policy
+
+377
+00:40:36.910 --> 00:40:39.350
+Omar Mansour: into FIFO Scheduling.
+
+378
+00:40:39.740 --> 00:40:57.899
+Omar Mansour: Clearly, this assumes we already have a priority, for the process. And then, after that, I can then create the 10 threads using a for loop… sorry, the 5 threads using a for loop that creates the 5 threads, one at a time, using,
+
+379
+00:40:58.870 --> 00:41:01.569
+Omar Mansour: You know, where's the creeds,
+
+380
+00:41:03.510 --> 00:41:08.320
+Omar Mansour: One at a time, using the for loop, and using the single attribute object that I have used.
+
+381
+00:41:08.880 --> 00:41:12.849
+Omar Mansour: Alternatively, I may do something that is slightly more complex.
+
+382
+00:41:13.100 --> 00:41:27.470
+Omar Mansour: In this case, I'm going to create only one thread instead of five. Again, the same exact thing, but now I'm going to create another object, an instance of a struct. That struct is called scheduling parameters. Scheduling parameters are going to be needed
+
+383
+00:41:27.940 --> 00:41:33.659
+Omar Mansour: In case you want to provide the period, as well as the, the deadline.
+
+384
+00:41:34.370 --> 00:41:38.719
+Omar Mansour: and the CPU burst of the process. So now we need to provide scheduling parameters.
+
+385
+00:41:38.840 --> 00:41:45.099
+Omar Mansour: In this case, I'm gonna be doing something very similar, default initialize of the attributes.
+
+386
+00:41:46.180 --> 00:41:58.349
+Omar Mansour: disable inheriting attributes from the parent process. This is essential that you do. And then I'm going to be setting the scheduling policy to FIFO for that to work properly, again, FIFO
+
+387
+00:41:58.840 --> 00:42:13.780
+Omar Mansour: is only pertinent to real-time processes, and real-time processes must have a priority for 1 to 100. So I'm going to set it to 50. I'm going to set the priority to 50, for lack of anything better to do. I'm going to go to the scheduling parameters.
+
+388
+00:42:13.960 --> 00:42:16.390
+Omar Mansour: I'm gonna set the scheduling priority to fit.
+
+389
+00:42:17.860 --> 00:42:20.499
+Omar Mansour: Using Beneferet in the…
+
+390
+00:42:21.150 --> 00:42:26.500
+Omar Mansour: as a field in this object, and then I'm going to be passing this object using its address.
+
+391
+00:42:26.690 --> 00:42:30.100
+Omar Mansour: And, meaning the address of attributes, to this
+
+392
+00:42:30.270 --> 00:42:34.390
+Omar Mansour: pre-threads, library call, set, schedule, and correct.
+
+393
+00:42:34.760 --> 00:42:41.960
+Omar Mansour: And then I can create a real-time thread using createThread and passing whatever the attributes that I just created, right here.
+
+394
+00:42:42.700 --> 00:42:43.939
+Omar Mansour: Any questions?
+
+395
+00:42:44.450 --> 00:42:45.690
+Omar Mansour: Bottom line is.
+
+396
+00:42:45.850 --> 00:43:03.760
+Omar Mansour: For real-time scheduling of threads, you have to set up a couple things. You have to set up the priority for something between 1 and 100. If I set this one to a 0, that means it is not real-time, and when I don't have a real-time thread, I'm going to be using the completely fair scheduling. There's no other choice.
+
+397
+00:43:07.740 --> 00:43:14.009
+Omar Mansour: Alternatively, as a third example, actually it's example number 2B, the same as the prior example, I grayed out
+
+398
+00:43:14.390 --> 00:43:18.720
+Omar Mansour: you know, the setup here, and I'm gonna do it differently. I'm gonna create the thread first.
+
+399
+00:43:19.200 --> 00:43:21.589
+Omar Mansour: And after the Fed is already running.
+
+400
+00:43:21.880 --> 00:43:28.589
+Omar Mansour: That's different from the prior example, in which I set up the parameters, the scheduling parameters, and then I created the thread.
+
+401
+00:43:28.790 --> 00:43:34.710
+Omar Mansour: In here, I'm gonna create the thread first, Using the default initialization.
+
+402
+00:43:35.340 --> 00:43:43.169
+Omar Mansour: That means it's not real time. And after that, I'm going to be setting the priority to 50, and then I'm going to use the round drop-in schedule.
+
+403
+00:43:43.570 --> 00:43:48.019
+Omar Mansour: after the thread has been created. So yes, it is possible to create a thread first.
+
+404
+00:43:49.230 --> 00:43:56.400
+Omar Mansour: As a non-real-time, and then flip it to a real-time, move it to a real-time, schedule.
+
+405
+00:43:56.840 --> 00:43:58.030
+Omar Mansour: Any questions?
+
+406
+00:44:01.070 --> 00:44:06.630
+Omar Mansour: Okay, so we're going to talk about a brand new topic now. Let's talk about memory management.
+
+407
+00:44:07.430 --> 00:44:14.260
+Omar Mansour: So, before we talk about memory management, we need to examine How we create an executable.
+
+408
+00:44:14.710 --> 00:44:25.859
+Omar Mansour: Because then we can examine how the executable is loaded into our main memory, and then we can examine how do we allocate memory for every process, because if you recall, a program
+
+409
+00:44:26.300 --> 00:44:29.089
+Omar Mansour: It's a passive entity in secondary storage.
+
+410
+00:44:29.280 --> 00:44:41.350
+Omar Mansour: In order for a program to be a process, we have to allocate memory for the executable, we have to load it into memory, and after we load it into memory, we add an entry with the scheduler, then it becomes a process.
+
+411
+00:44:41.580 --> 00:44:47.029
+Omar Mansour: In order to learn how we allocate the memory, and then how we load
+
+412
+00:44:47.440 --> 00:44:52.979
+Omar Mansour: the executable into the memory. We need to study the executable a bit more than we did before.
+
+413
+00:44:54.300 --> 00:44:59.800
+Omar Mansour: We need to study, briefly, in the next 5 to 10 minutes, the process of compiling
+
+414
+00:45:00.440 --> 00:45:03.140
+Omar Mansour: And linking, and then loading.
+
+415
+00:45:04.120 --> 00:45:08.509
+Omar Mansour: Your executable into the main memory, thus making it into a process.
+
+416
+00:45:08.910 --> 00:45:20.399
+Omar Mansour: One step at a time. If you recall, we've talked about the fact that in compiled languages, we have a two-step process. First, you compile to create object files, and then you link
+
+417
+00:45:21.300 --> 00:45:33.110
+Omar Mansour: Meaning, you combine all of those object files to produce the executable. In Linux, the executable gets a default… an ugly default name of A.out, which we have never used.
+
+418
+00:45:33.110 --> 00:45:41.560
+Omar Mansour: Most of you, hopefully, have used the "-o option and modified the output file name into something more reasonable, like lab1, lab 2, lab 3.
+
+419
+00:45:42.680 --> 00:45:44.950
+Omar Mansour: Didn't you? Okay, good.
+
+420
+00:45:45.570 --> 00:45:49.989
+Omar Mansour: So… Most of you have read GCC,
+
+421
+00:45:50.680 --> 00:46:01.889
+Omar Mansour: without the dash t option, the dash t option would have told ZCC that I just want to compile only. Dash t means compile only. We didn't run it like that. We let it compile and link.
+
+422
+00:46:02.770 --> 00:46:07.020
+Omar Mansour: But you could have compiled each file individually with different options, stuff like that.
+
+423
+00:46:09.070 --> 00:46:18.769
+Omar Mansour: So let's study this. Why do… the first question is, if you recall, I answered that question before, maybe a couple of months ago, so maybe you don't remember. So I want to remind you.
+
+424
+00:46:19.520 --> 00:46:20.989
+Omar Mansour: What is the reason?
+
+425
+00:46:21.470 --> 00:46:26.039
+Omar Mansour: For compiled languages, why is it that they love.
+
+426
+00:46:26.310 --> 00:46:36.170
+Omar Mansour: to build an executable in two steps. First, we compile every source file completely individually, in complete isolation from all the other source files.
+
+427
+00:46:36.890 --> 00:46:39.239
+Omar Mansour: Into an object file, and then…
+
+428
+00:46:39.740 --> 00:46:47.699
+Omar Mansour: In a second step, step number two, combining all of the object files to produce executable. Why is that approach taken? Why not just
+
+429
+00:46:47.830 --> 00:46:52.350
+Omar Mansour: compile the whole thing into an executable in a single step. Who remembers the reason?
+
+430
+00:47:01.560 --> 00:47:03.150
+Omar Mansour: From our prior discussion.
+
+431
+00:47:08.860 --> 00:47:10.450
+Omar Mansour: But let me give you a hint.
+
+432
+00:47:11.480 --> 00:47:14.580
+Omar Mansour: It… it doesn't… yes, did you have an answer?
+
+433
+00:47:14.700 --> 00:47:15.550
+Omar Mansour: Nope.
+
+434
+00:47:16.040 --> 00:47:16.930
+Omar Mansour: low?
+
+435
+00:47:17.540 --> 00:47:26.349
+Omar Mansour: I mean, if I have multiple files, it's gonna be slow? Or fast? Let's say I have a thousand files. Let's put a number. I have a thousand source files.
+
+436
+00:47:26.690 --> 00:47:30.970
+Omar Mansour: Yeah, that is typical of production-type software. I have a thousand
+
+437
+00:47:32.310 --> 00:47:36.120
+Omar Mansour: source files. Why would I have this in a two-step process? Yes.
+
+438
+00:47:36.340 --> 00:47:44.390
+Omar Mansour: It's easier to debug. It tries to compile all of it at one time, and it gets stopped, it won't know… it knows that it stopped, so it's easier to debug.
+
+439
+00:47:47.680 --> 00:47:55.909
+Omar Mansour: I mean, you're almost there, but you're not there, because it's not really… the debugger can run just as fast either way. The debugger itself can run just as fast, but yes.
+
+440
+00:47:56.180 --> 00:48:07.569
+Omar Mansour: At times, you change a few files, and you don't want to compile all of them. Exactly, so that's… you're almost there, but… so if I want to modify a single line in one of the thousand files.
+
+441
+00:48:07.820 --> 00:48:18.730
+Omar Mansour: I have 1,000 source files. Let's take some numbers as an example. A thousand files, every one of them takes 20. In fact, let's say every one of them takes 10 seconds to compile.
+
+442
+00:48:19.140 --> 00:48:26.400
+Omar Mansour: 1,000 files by 10 seconds, that is 10,000 seconds. Every hour is 3,600 seconds, so that's about…
+
+443
+00:48:27.350 --> 00:48:28.299
+Omar Mansour: I don't know.
+
+444
+00:48:29.110 --> 00:48:30.579
+Omar Mansour: That's about 3 hours.
+
+445
+00:48:30.880 --> 00:48:35.780
+Omar Mansour: Let's say we have a better scenario. A thousand files, each one taking 1 second.
+
+446
+00:48:37.450 --> 00:48:41.590
+Omar Mansour: This is the best scenario, really. One second and a thousand files.
+
+447
+00:48:41.740 --> 00:48:44.029
+Omar Mansour: So, it takes a thousand seconds.
+
+448
+00:48:44.530 --> 00:48:55.860
+Omar Mansour: 3600 is about an hour, so this takes about 20 minutes to compile all my thousand files. And then the process of linking, really, takes another few seconds, maybe 10 seconds, okay?
+
+449
+00:48:56.590 --> 00:49:01.170
+Omar Mansour: So… If every time I change one line of code.
+
+450
+00:49:01.220 --> 00:49:20.199
+Omar Mansour: and I have to compile the whole thing, that would be nasty. That's 20 seconds, 20 minutes, every time I want to change a line of code, and that's the best case. In many cases, for example, if you try to compile Android, it takes, like, 3 hours the first time. 3 hours, I kid you not. If I have to change a line of code.
+
+451
+00:49:20.730 --> 00:49:22.479
+Omar Mansour: I'd take another 3 hours.
+
+452
+00:49:22.670 --> 00:49:24.490
+Omar Mansour: It'd be impossible to debug.
+
+453
+00:49:24.920 --> 00:49:29.929
+Omar Mansour: When you debug, you're gonna be changing code. One line here, one line there.
+
+454
+00:49:30.250 --> 00:49:32.769
+Omar Mansour: You don't want to be taking 3 hours to compile.
+
+455
+00:49:33.110 --> 00:49:36.500
+Omar Mansour: You don't want to be taking 20 minutes to move apart, you want to take a few seconds.
+
+456
+00:49:36.780 --> 00:49:49.209
+Omar Mansour: So the way to take a few seconds to compile after modifying just a single line of code, maybe I want to insert a printf statement, maybe I just want to change the initial value of a variable, just a single liner.
+
+457
+00:49:50.120 --> 00:49:51.510
+Omar Mansour: that I want to modify.
+
+458
+00:49:52.300 --> 00:49:57.469
+Omar Mansour: Then, I only compile this file. Best case, it takes a second to compile.
+
+459
+00:49:58.990 --> 00:50:10.689
+Omar Mansour: The remaining source file, so I compiled one file that I compiled, the remaining 999 source files aren't already compiled, and we have the object files for them.
+
+460
+00:50:11.180 --> 00:50:26.179
+Omar Mansour: So it takes a second to compile the modified file, and then maybe 20 seconds to link them all together. So it took 21 seconds. That's feasible, that is doable, I can debug like that, I can modify my code and try things out until I can find out a better solution.
+
+461
+00:50:26.410 --> 00:50:31.840
+Omar Mansour: So that is the reason why languages, compiled languages, like to have a two-step approach.
+
+462
+00:50:33.900 --> 00:50:34.880
+Omar Mansour: Okay.
+
+463
+00:50:36.210 --> 00:50:40.279
+Omar Mansour: So the question is, What's in the object file?
+
+464
+00:50:40.890 --> 00:50:47.449
+Omar Mansour: Well, the object file contains at least… well, within a few sections, at least four sections.
+
+465
+00:50:47.620 --> 00:50:59.609
+Omar Mansour: Could be more, you can create more, some compilers create more, but basically, there are at least 4 basic sections that every object's file contains. The first section is called the text section.
+
+466
+00:50:59.910 --> 00:51:01.929
+Omar Mansour: Who recalls what's in the text section?
+
+467
+00:51:11.720 --> 00:51:17.069
+Omar Mansour: It contains… Machine instructions. By the way, let me…
+
+468
+00:51:17.780 --> 00:51:20.439
+Omar Mansour: I just realized something here. Maybe.
+
+469
+00:51:36.180 --> 00:51:38.820
+Omar Mansour: Hmm, maybe I want to change the view a little bit.
+
+470
+00:51:56.140 --> 00:51:57.110
+Omar Mansour: Okay.
+
+471
+00:52:03.470 --> 00:52:04.590
+Omar Mansour: Well, maybe.
+
+472
+00:52:05.080 --> 00:52:09.439
+Omar Mansour: All the machine instructions are going to be placed in the text section.
+
+473
+00:52:09.570 --> 00:52:15.160
+Omar Mansour: That's why it has also another name. What is the other name for the text section? Who remembers?
+
+474
+00:52:17.050 --> 00:52:29.050
+Omar Mansour: We gave it another name as well. We called it the code section. So the code section is the same as the text section. Contains machine instructions. What are machine instructions? Where did they come from?
+
+475
+00:52:29.270 --> 00:52:37.430
+Omar Mansour: there are your compiled higher-level statements. Your compiled C or C++ code is compiled into machine instructions.
+
+476
+00:52:37.690 --> 00:52:41.029
+Omar Mansour: And all of those machine instructions are placed here.
+
+477
+00:52:41.910 --> 00:52:44.700
+Omar Mansour: All of them, yes. I mean, for the object file.
+
+478
+00:52:45.490 --> 00:52:50.070
+Omar Mansour: Not for the entire project. I have a bunch of object files, everyone is going to have
+
+479
+00:52:50.290 --> 00:52:56.710
+Omar Mansour: Every source file has a bunch of subroutines, And subroutines contain statements.
+
+480
+00:52:56.960 --> 00:53:03.360
+Omar Mansour: C or C++ statements, and those statements are converted into machine instruction. What else do we have?
+
+481
+00:53:04.300 --> 00:53:12.650
+Omar Mansour: We have the const section. What's in the const section? I have constants. Any variable you declare with the const keyword.
+
+482
+00:53:12.810 --> 00:53:15.359
+Omar Mansour: It's gonna be placed right in that section.
+
+483
+00:53:16.420 --> 00:53:20.370
+Omar Mansour: Not only that, any string literal that you have used
+
+484
+00:53:20.520 --> 00:53:34.809
+Omar Mansour: You don't really create a variable for a string literal. You can create a pointer to a string literal, we've done that before, a pointer to a string literal. A string literal is anything in between those double quotes. It's an immutable object, you cannot modify it.
+
+485
+00:53:35.890 --> 00:53:39.209
+Omar Mansour: It's not modifiable, so it goes to the const section.
+
+486
+00:53:39.460 --> 00:53:44.799
+Omar Mansour: So the string literals, If you have used the double quotes, With a string in them.
+
+487
+00:53:45.360 --> 00:53:49.220
+Omar Mansour: 10 times, you would have had 10 string literals right here.
+
+488
+00:53:50.360 --> 00:53:51.360
+Omar Mansour: Okay?
+
+489
+00:53:51.550 --> 00:53:56.350
+Omar Mansour: And then we have the data section. What's in the data section? Who remembers?
+
+490
+00:53:56.690 --> 00:54:01.650
+Omar Mansour: Is it just global variables? Some stating bar. Huh? Stating bar.
+
+491
+00:54:01.970 --> 00:54:03.500
+Omar Mansour: What? Stacey?
+
+492
+00:54:04.520 --> 00:54:06.830
+Omar Mansour: State, station? State?
+
+493
+00:54:07.290 --> 00:54:25.009
+Omar Mansour: That's static. Static. Static. Now I… okay. And some function? It doesn't… no, it doesn't… static or not is not the issue. It does contain, indeed, global variables, but there's some feature about global variables in the data section. What did you say? Function.
+
+494
+00:54:25.220 --> 00:54:32.500
+Omar Mansour: No, functions are not in the data section. Functions are in the text. Functions contain statements. Statements are compiled
+
+495
+00:54:33.040 --> 00:54:37.229
+Omar Mansour: into machine code. The variables inside the functions
+
+496
+00:54:37.470 --> 00:54:42.950
+Omar Mansour: Are gonna be either… well, okay, global variables are outside of every function.
+
+497
+00:54:43.150 --> 00:54:50.220
+Omar Mansour: This contains global variables, and what did we define? We said that global variables are variables outside of every function.
+
+498
+00:54:51.870 --> 00:54:54.190
+Omar Mansour: Global variables are not inside functions.
+
+499
+00:54:55.770 --> 00:54:56.959
+Omar Mansour: to the data.
+
+500
+00:54:57.190 --> 00:55:05.089
+Omar Mansour: section contains global variables, but it's not just global variables, it has to be codified with something else. Initialized global variables.
+
+501
+00:55:05.570 --> 00:55:11.710
+Omar Mansour: Initialized. Every time you say int X, Outside of every function.
+
+502
+00:55:12.150 --> 00:55:20.360
+Omar Mansour: That makes it it's a global variable. This goes to another BSS section. And Y equals to 17,
+
+503
+00:55:20.510 --> 00:55:22.160
+Omar Mansour: We'll put up data.
+
+504
+00:55:22.740 --> 00:55:23.630
+Omar Mansour: Excellent.
+
+505
+00:55:24.170 --> 00:55:26.730
+Omar Mansour: initialized global variables.
+
+506
+00:55:26.970 --> 00:55:42.420
+Omar Mansour: using the equal, or the, you know, assignment, that's an initialized global variable. It goes to the data section. Uninitialized global variables go to that BSS section. BSS stands for a block starting with a symbol.
+
+507
+00:55:43.650 --> 00:55:51.230
+Omar Mansour: Okay, so every object file contains at least, possibly more, but it contains at least four sections. Now.
+
+508
+00:55:52.030 --> 00:55:53.759
+Omar Mansour: We're gonna have to…
+
+509
+00:55:55.640 --> 00:56:01.790
+Omar Mansour: combine, because that's what we did here. We're going to combine a bunch of object files, Possibly a thousand.
+
+510
+00:56:02.110 --> 00:56:03.460
+Omar Mansour: In a big project.
+
+511
+00:56:04.620 --> 00:56:08.359
+Omar Mansour: to produce an executable with an ugly name of A.out.
+
+512
+00:56:09.900 --> 00:56:20.229
+Omar Mansour: How do we combine them? Do we just concatenate them? Okay, let's say for now, as a first initial step, we're gonna concatenate them. I'm gonna take the text from the first file.
+
+513
+00:56:20.420 --> 00:56:35.939
+Omar Mansour: Put that on the top, text from the second file, right after it, text from the third one, right after both of the other… of the first two. By the same argument, I'm going to concatenate the const sections to produce a single const in the executable file.
+
+514
+00:56:37.750 --> 00:56:43.170
+Omar Mansour: That is an initial step. I'm gonna do a few things more. A few more things. Very soon, we're gonna talk about.
+
+515
+00:56:44.810 --> 00:56:50.590
+Omar Mansour: But after I produce the executable file, I need to load it into memory.
+
+516
+00:56:51.620 --> 00:56:55.309
+Omar Mansour: The text section and the const sections
+
+517
+00:56:55.560 --> 00:57:07.190
+Omar Mansour: They both go into the text segment of the memory. Every process, when it's loaded in the memory, it has a bunch of memory segments.
+
+518
+00:57:08.110 --> 00:57:13.340
+Omar Mansour: One memory segment of a process is the text segment, as we have indicated before.
+
+519
+00:57:16.030 --> 00:57:24.429
+Omar Mansour: Of course, you are not loaded at the beginning of the memory, keep that in mind. At the beginning of the memory, assuming address number 0 is here, we have the operating system.
+
+520
+00:57:24.710 --> 00:57:30.489
+Omar Mansour: And you may be sandwiched in between two other processes. We may have a process here and a process there.
+
+521
+00:57:30.850 --> 00:57:39.439
+Omar Mansour: You are not at the beginning of the memory, you're not by yourself in the memory, you're probably going to be sandwiched between two other processes above you and below you.
+
+522
+00:57:40.270 --> 00:57:42.330
+Omar Mansour: So your segments are going to be sandwiched.
+
+523
+00:57:42.960 --> 00:57:48.460
+Omar Mansour: So the text and sections are going to be loaded into the text segment.
+
+524
+00:57:48.580 --> 00:57:57.090
+Omar Mansour: of your memory, of your process. And then the data and BSS are going to be both loaded together in the data segment of your process.
+
+525
+00:57:57.280 --> 00:58:08.600
+Omar Mansour: But we have emphasized in the past, every process also has an area of memory that is called the stack segment, another area of memory that is called the heap segment. Who remembers what the stack was used for?
+
+526
+00:58:09.530 --> 00:58:20.189
+Omar Mansour: a function call. It was used for function calls. Every time you make a function call, a stack frame is created for that function call, containing
+
+527
+00:58:21.070 --> 00:58:24.400
+Omar Mansour: Welcome variables, yes. What else? Pc.
+
+528
+00:58:25.110 --> 00:58:33.799
+Omar Mansour: all the CPU registers of the caller are saved as well, not just the PC, every CPU register. What else? Parameters.
+
+529
+00:58:33.950 --> 00:58:45.089
+Omar Mansour: Parameters are passed via the stack, yes? Yes, that's part of the CPU register. The return address, it's a very… it's actually an ultra-important thing, is the return address.
+
+530
+00:58:45.540 --> 00:58:52.660
+Omar Mansour: That is actually contained in the CPU… in one of the CPU registers. It is called… it's taken from the program counter.
+
+531
+00:58:52.820 --> 00:58:54.210
+Omar Mansour: And… yeah.
+
+532
+00:58:54.490 --> 00:58:58.949
+Omar Mansour: It is going to be… the value of the program counter is going to be your return address.
+
+533
+00:58:59.310 --> 00:59:00.180
+Omar Mansour: Okay?
+
+534
+00:59:00.430 --> 00:59:02.919
+Omar Mansour: The program counter of the caller.
+
+535
+00:59:03.210 --> 00:59:05.440
+Omar Mansour: The function that called the subroutine.
+
+536
+00:59:08.130 --> 00:59:09.250
+Omar Mansour: Very good.
+
+537
+00:59:09.900 --> 00:59:13.600
+Omar Mansour: What about the heap segment? What is the heap segment for?
+
+538
+00:59:15.770 --> 00:59:30.959
+Omar Mansour: For the dynamic malloc. For malloc, for dynamic memory allocation. Malloc if you're using C. What about if I'm using C++ or Java? The new. The new operator, okay? Very good. So now, let's…
+
+539
+00:59:31.090 --> 00:59:35.240
+Omar Mansour: dig deep into this. I just told you a few minutes ago.
+
+540
+00:59:36.120 --> 00:59:40.719
+Omar Mansour: That producing the executable is not just concatenating the
+
+541
+00:59:41.610 --> 00:59:48.219
+Omar Mansour: the different text sections. Why is it… why is it more complex than just concatenation? Well, let's take a look at an example.
+
+542
+00:59:48.520 --> 00:59:54.360
+Omar Mansour: In this example, I have a source file. One of those thousand source files. I'm going to take a look at one of them.
+
+543
+00:59:54.540 --> 00:59:56.330
+Omar Mansour: Not all of them, just one of them.
+
+544
+00:59:56.640 --> 00:59:58.520
+Omar Mansour: A very trivial one, really.
+
+545
+00:59:58.960 --> 01:00:01.519
+Omar Mansour: And the first thing I want to ask you is…
+
+546
+01:00:02.430 --> 01:00:05.079
+Omar Mansour: Honestly, I mean, routine. Is that legitimate?
+
+547
+01:00:08.370 --> 01:00:10.889
+Omar Mansour: Does every source file need to have a main routine?
+
+548
+01:00:12.150 --> 01:00:12.960
+Omar Mansour: Nope.
+
+549
+01:00:15.400 --> 01:00:17.660
+Omar Mansour: In fact, it is a big no.
+
+550
+01:00:18.590 --> 01:00:31.419
+Omar Mansour: only one of those 1,000 source files should have a main routine, and the remaining 999 source files will not, shall not, do not have a main routine. There's only one main routine
+
+551
+01:00:31.790 --> 01:00:33.599
+Omar Mansour: That entire program, okay?
+
+552
+01:00:34.060 --> 01:00:36.019
+Omar Mansour: So it is completely legitimate.
+
+553
+01:00:36.730 --> 01:00:38.890
+Omar Mansour: In fact, more likely than not.
+
+554
+01:00:39.010 --> 01:00:50.760
+Omar Mansour: In fact, the likelihood of finding a main routine in a source file should be 0.1% if I had a thousand files, only one of them, so that's a 0.1%, only one of the thousand source files will contain a main routine.
+
+555
+01:00:50.950 --> 01:00:53.160
+Omar Mansour: The remaining files do not have a main routine.
+
+556
+01:00:53.420 --> 01:00:56.569
+Omar Mansour: All I have here is a subroutine, it's called Truck A.
+
+557
+01:00:58.550 --> 01:01:02.560
+Omar Mansour: And I have a global variable called GVAR, for lack of a better name.
+
+558
+01:01:04.230 --> 01:01:13.770
+Omar Mansour: And these dots means it's a pseudocode. I have a bunch of statements here. Clearly, never gonna compile. Those dots will not compile, okay? It's a pseudocode.
+
+559
+01:01:14.080 --> 01:01:19.600
+Omar Mansour: Happily, to make sure you are aware that this is not just pseudocode, it's just a demonstration.
+
+560
+01:01:20.310 --> 01:01:26.480
+Omar Mansour: It means I have a bunch of statements, and then I'm assigning the global variable to a value of 7,
+
+561
+01:01:26.970 --> 01:01:28.909
+Omar Mansour: And then I'm making a call.
+
+562
+01:01:29.400 --> 01:01:33.009
+Omar Mansour: Because we have mentioned this before, the name of the function
+
+563
+01:01:33.350 --> 01:01:38.760
+Omar Mansour: Duels as an address to the function, but the moment you have parentheses, that means you're making a function call.
+
+564
+01:01:39.290 --> 01:01:47.629
+Omar Mansour: So I'm calling puts records, and I'm passing in an argument of 7. Where have I get… where's put record?
+
+565
+01:01:49.630 --> 01:01:51.589
+Omar Mansour: Books record is another function.
+
+566
+01:01:51.860 --> 01:01:55.679
+Omar Mansour: We don't have a stack yet, we're still producing the executable, we're not running.
+
+567
+01:01:55.780 --> 01:02:01.879
+Omar Mansour: So at this point, we don't have a stack, we're not running. Where is put record? It's not in the source file.
+
+568
+01:02:02.110 --> 01:02:10.750
+Omar Mansour: In another source file. So some other source file may be implementing this subroutine put record. But it's not here, I don't see it here.
+
+569
+01:02:12.720 --> 01:02:17.349
+Omar Mansour: Okay, let's take a look at how this code will be compiled.
+
+570
+01:02:19.150 --> 01:02:27.710
+Omar Mansour: The compiler is gonna place, is gonna keep some space, just some empty space, just some bytes, really, that are unused, and the compiler knows
+
+571
+01:02:27.880 --> 01:02:32.059
+Omar Mansour: Some of those unused bytes are going to be for this global variable.
+
+572
+01:02:32.880 --> 01:02:33.970
+Omar Mansour: Givar.
+
+573
+01:02:36.190 --> 01:02:42.770
+Omar Mansour: And… we're gonna assume… Some, also, global variables existed prior to GVAR,
+
+574
+01:02:43.010 --> 01:02:48.709
+Omar Mansour: 8 bytes, so we are in the 9th byte, because we have 0 through 7. This is the 9th byte.
+
+575
+01:02:49.480 --> 01:02:53.149
+Omar Mansour: And it's byte number 8, the 9th byte.
+
+576
+01:02:53.300 --> 01:02:54.280
+Omar Mansour: Okay?
+
+577
+01:02:54.720 --> 01:03:01.649
+Omar Mansour: So, in the object file, I'm going to be having a bunch of bytes. Now, I want to caution you, an object file is a binary file.
+
+578
+01:03:02.070 --> 01:03:08.209
+Omar Mansour: The information inside the object file are a bunch of bytes, Each byte contains 8 bits.
+
+579
+01:03:08.360 --> 01:03:10.770
+Omar Mansour: And H1 is either 1 or a 0.
+
+580
+01:03:12.490 --> 01:03:16.770
+Omar Mansour: So… This information to the left here.
+
+581
+01:03:18.310 --> 01:03:25.480
+Omar Mansour: The byte number is a function of my viewer. So I'm viewing the object file using a viewer.
+
+582
+01:03:25.660 --> 01:03:31.999
+Omar Mansour: Okay? That viewer is disassembling Every machine instruction.
+
+583
+01:03:32.210 --> 01:03:35.499
+Omar Mansour: Like this one here, is disassembled.
+
+584
+01:03:35.630 --> 01:03:44.449
+Omar Mansour: Because we know, we have learned, that assembly has a one-for-one match with machine instructions. So every machine instruction here is disassembled.
+
+585
+01:03:45.110 --> 01:03:59.600
+Omar Mansour: in my viewer, so I can actually visualize what's in it, because I'm not going to understand anything if I see 32 ones or 32 zeros. It doesn't make any sense to me. So I have a viewer. This is a relocatable object module, or object file.
+
+586
+01:03:59.750 --> 01:04:02.880
+Omar Mansour: It's a binary file, containing ones and zeros.
+
+587
+01:04:03.020 --> 01:04:13.599
+Omar Mansour: that I'm visualizing using a viewer. The viewer is nice to me, and is giving me the byte location of every byte in my object file, okay?
+
+588
+01:04:14.500 --> 01:04:22.600
+Omar Mansour: So, in the object file, the 9th byte, because I'm starting from zero, contains Jivar.
+
+589
+01:04:23.620 --> 01:04:27.060
+Omar Mansour: That is the location, the byte location in the object file, okay?
+
+590
+01:04:27.600 --> 01:04:32.349
+Omar Mansour: And, followed by that, I'm gonna be having this subroutine.
+
+591
+01:04:32.850 --> 01:04:48.479
+Omar Mansour: And this subroutine starts at byte number 37. I'm gonna say byte number 36, which is the 37th byte. So at byte number 36, I have proc A. That is the entry point, meaning the first instruction to execute in proc A. That is what entry point means.
+
+592
+01:04:49.610 --> 01:04:56.070
+Omar Mansour: And I have a bunch of statements occupying a bunch of bytes, and then at byte number 220,
+
+593
+01:04:56.540 --> 01:05:01.019
+Omar Mansour: Which means it's a 221st byte. At byte number 220,
+
+594
+01:05:01.680 --> 01:05:05.700
+Omar Mansour: There's a machine instruction. Again, in the file, this is…
+
+595
+01:05:06.070 --> 01:05:13.059
+Omar Mansour: a bunch of bytes, a bunch of row bytes. My viewer is translating them to disassembly.
+
+596
+01:05:13.380 --> 01:05:21.799
+Omar Mansour: It's disassembling those row bytes, it's translating them to assembly, and it's putting the byte location for every machine instruction.
+
+597
+01:05:21.960 --> 01:05:41.109
+Omar Mansour: get a disassembled. Disassemble meaning we take a machine instruction, we convert it into an assembly statement, so it's an opposite thing to assembly, okay? Disassembly is what it's called. You're going to exercise that in your next assignment. Sorry, the next, next assignment. The next assignment has been posted, and it's due in a week. It's a device driver.
+
+598
+01:05:41.570 --> 01:05:43.370
+Omar Mansour: Okay?
+
+599
+01:05:43.480 --> 01:05:47.730
+Omar Mansour: If you really are struggling, send me an email, maybe I can give you an extension.
+
+600
+01:05:49.130 --> 01:05:50.430
+Omar Mansour: But going back.
+
+601
+01:05:52.260 --> 01:06:00.769
+Omar Mansour: What am I moving here? I'm moving into CPU register R1, an immediate constant value of 7, followed by that, I'm storing
+
+602
+01:06:01.080 --> 01:06:04.959
+Omar Mansour: the information of R1 into, I hope you remember this.
+
+603
+01:06:05.490 --> 01:06:09.920
+Omar Mansour: A memory location specified to be at address number 8.
+
+604
+01:06:11.710 --> 01:06:19.240
+Omar Mansour: We have done this with the counter++ and the counter minus minus example, which was the gift that never stops giving, and it continues giving here.
+
+605
+01:06:19.880 --> 01:06:29.219
+Omar Mansour: And then we're going to be doing the function call, so we're going to be pushing the parameters into the stack, and then we're going to be calling put record.
+
+606
+01:06:30.530 --> 01:06:38.660
+Omar Mansour: The problem here is we don't know where is the record. Again, I'm compiling each source file in complete isolation.
+
+607
+01:06:39.340 --> 01:06:44.589
+Omar Mansour: put record is none of my source file. If it was, I would have been able to…
+
+608
+01:06:44.770 --> 01:06:46.629
+Omar Mansour: Call it using an address.
+
+609
+01:06:48.260 --> 01:06:52.389
+Omar Mansour: But we don't know what it is, so we're just going to be putting the name of foot traffic.
+
+610
+01:06:53.440 --> 01:06:54.880
+Omar Mansour: As a string literal.
+
+611
+01:06:55.250 --> 01:06:58.470
+Omar Mansour: A string literal inside the object line, okay?
+
+612
+01:07:00.870 --> 01:07:02.130
+Omar Mansour: Any questions?
+
+613
+01:07:03.770 --> 01:07:08.639
+Omar Mansour: To these two, Machine instructions, the move, and the store.
+
+614
+01:07:08.760 --> 01:07:10.440
+Omar Mansour: Pertain to this assignment.
+
+615
+01:07:11.370 --> 01:07:15.950
+Omar Mansour: This function call… putRecord pertains to these two machine instructions.
+
+616
+01:07:17.320 --> 01:07:27.810
+Omar Mansour: Now, the question is, When I build the executable, I'm gonna have to concatenate a bunch of… Object clients.
+
+617
+01:07:28.170 --> 01:07:33.569
+Omar Mansour: I may not be at the beginning of the executable, I may be sandwiched in between two other object files.
+
+618
+01:07:34.740 --> 01:07:39.540
+Omar Mansour: So my question to all of you, if I'm sandwiched between two other object files.
+
+619
+01:07:41.470 --> 01:07:47.920
+Omar Mansour: Would storing into byte number 8, storing the value 7 into byte number 8, is it going to work?
+
+620
+01:07:49.030 --> 01:07:53.299
+Omar Mansour: If I'm not at the beginning of the executable, the answer is no. So let's take a look.
+
+621
+01:07:54.370 --> 01:07:59.589
+Omar Mansour: This is the same… okay, this is the file I took from here, and I put it to the left.
+
+622
+01:08:00.630 --> 01:08:08.569
+Omar Mansour: two interesting… 15 instructions here that store, storing the value of R1 into memory location number 8,
+
+623
+01:08:09.820 --> 01:08:11.850
+Omar Mansour: Calling puts record.
+
+624
+01:08:13.230 --> 01:08:19.760
+Omar Mansour: Now, the executable is going to be produced by the linker, so the linker's gonna take my object file.
+
+625
+01:08:19.910 --> 01:08:23.189
+Omar Mansour: And 999 other object files.
+
+626
+01:08:23.670 --> 01:08:26.640
+Omar Mansour: And you're gonna put them all together, concatenate them all together.
+
+627
+01:08:26.760 --> 01:08:35.200
+Omar Mansour: So, there might be some object files before me, other object files after me, I'm sandwiched somewhere in the middle. Maybe up the 500th object file.
+
+628
+01:08:35.720 --> 01:08:37.799
+Omar Mansour: If that is the case, then…
+
+629
+01:08:37.979 --> 01:08:52.760
+Omar Mansour: the byte location of GVAR is not going to be 8 no more, because I have 4,000 bytes prior, or maybe 1,000 bytes prior to my object file, so my object file starts at byte number 1,000, so
+
+630
+01:08:52.950 --> 01:08:57.080
+Omar Mansour: What used to be item number 8 in my object file.
+
+631
+01:08:57.920 --> 01:09:02.089
+Omar Mansour: Now the executable is gonna be byte number 1008.
+
+632
+01:09:02.210 --> 01:09:08.010
+Omar Mansour: Why? Because the executable contains other object files before me, and other object files after me.
+
+633
+01:09:08.319 --> 01:09:18.159
+Omar Mansour: The executable is a concatenation of all of the object files, but it's not a simple concatenation. It's a concatenation, and then we had to convert
+
+634
+01:09:18.490 --> 01:09:22.370
+Omar Mansour: these relative Addresses?
+
+635
+01:09:23.609 --> 01:09:28.069
+Omar Mansour: From byte number 8, That used to be the location.
+
+636
+01:09:28.260 --> 01:09:33.709
+Omar Mansour: Into 1008, because now the object file starts at byte number 1000.
+
+637
+01:09:35.290 --> 01:09:36.630
+Omar Mansour: Not only that.
+
+638
+01:09:36.770 --> 01:09:43.290
+Omar Mansour: put record, now we know exactly what it is, because at this point, I have the full executable, And…
+
+639
+01:09:43.990 --> 01:09:45.160
+Omar Mansour: I have…
+
+640
+01:09:45.279 --> 01:09:57.190
+Omar Mansour: all of the source files, so somewhere in one of the source files, put record will indeed be defined. Just like I defined proc underscore A, somebody is going to define put record.
+
+641
+01:09:57.190 --> 01:10:07.930
+Omar Mansour: And let's say it is in the object file immediately after me. So boot record now is located… so this, this module, this object file started at byte 2000.
+
+642
+01:10:07.980 --> 01:10:12.470
+Omar Mansour: put record is at byte 2334, so now I can convert
+
+643
+01:10:12.960 --> 01:10:16.710
+Omar Mansour: From a name of the function into an actual address.
+
+644
+01:10:18.120 --> 01:10:29.780
+Omar Mansour: These new conversions, we're gonna convert from a relative location within the object file into an absolute location in the executable. We're gonna convert the function name
+
+645
+01:10:30.330 --> 01:10:34.200
+Omar Mansour: into an address. These two are called binding.
+
+646
+01:10:35.610 --> 01:10:37.260
+Omar Mansour: They're called binding.
+
+647
+01:10:38.910 --> 01:10:45.870
+Omar Mansour: But I can use another term for them. I can also call them compile time binding. They both mean the same exact thing.
+
+648
+01:10:46.640 --> 01:10:47.870
+Omar Mansour: Any questions?
+
+649
+01:10:48.220 --> 01:10:52.760
+Omar Mansour: I think it all makes sense, because clearly, I have to modify the locations.
+
+650
+01:10:53.940 --> 01:10:58.960
+Omar Mansour: Now, before I move on, I want to talk about a couple of other things. The object file…
+
+651
+01:10:59.060 --> 01:11:02.750
+Omar Mansour: Doesn't just contain… variables.
+
+652
+01:11:04.400 --> 01:11:07.080
+Omar Mansour: And, meaning, it doesn't just contain sections.
+
+653
+01:11:07.400 --> 01:11:10.419
+Omar Mansour: Variables are contained in a section, in a data section.
+
+654
+01:11:10.530 --> 01:11:14.630
+Omar Mansour: Global variables are, and it doesn't just contain a data section.
+
+655
+01:11:14.780 --> 01:11:19.949
+Omar Mansour: and, a text section, and so on, it contains more. It contains a bunch of tables.
+
+656
+01:11:20.540 --> 01:11:22.789
+Omar Mansour: These tables are important for the linker.
+
+657
+01:11:22.900 --> 01:11:29.790
+Omar Mansour: They make the job of the linker so much easier. What are these tables? The first table is called the external reference table.
+
+658
+01:11:30.340 --> 01:11:34.439
+Omar Mansour: This means every function That you're trying to call.
+
+659
+01:11:35.100 --> 01:11:49.060
+Omar Mansour: in the object file is going to have to be listed in the external reference table. So the only function I'm calling is putRecord, so putRecord has to be in the external reference table. So it is a table containing any external reference that I am making.
+
+660
+01:11:50.020 --> 01:11:51.970
+Omar Mansour: Reference me in calling.
+
+661
+01:11:52.100 --> 01:11:53.220
+Omar Mansour: Possibly.
+
+662
+01:11:54.890 --> 01:11:56.410
+Omar Mansour: Breathing, maybe.
+
+663
+01:11:56.580 --> 01:12:10.609
+Omar Mansour: I can be reading a variable, writing a variable, or calling a function. That is referencing. So, I'm referencing a function because I'm calling a function that is put record. I'm going to put that in the external reference table. So, what is that number here, 232?
+
+664
+01:12:10.780 --> 01:12:13.690
+Omar Mansour: What is that number next to put record?
+
+665
+01:12:13.970 --> 01:12:17.719
+Omar Mansour: The address of, call, push for a call.
+
+666
+01:12:18.750 --> 01:12:19.790
+Omar Mansour: What do you think?
+
+667
+01:12:20.830 --> 01:12:26.610
+Omar Mansour: the address of the foot record in that? The address of the machine instruction.
+
+668
+01:12:26.720 --> 01:12:29.809
+Omar Mansour: That is referencing puts Rakuten. Right here.
+
+669
+01:12:30.070 --> 01:12:32.099
+Omar Mansour: This machine instruction called…
+
+670
+01:12:32.290 --> 01:12:40.830
+Omar Mansour: is using put record, so I'm gonna say… I'm not gonna say using. The more correct term is to say referencing. It is referencing put record.
+
+671
+01:12:41.190 --> 01:12:44.970
+Omar Mansour: at byte number 232, so I'm gonna put that here, okay?
+
+672
+01:12:47.320 --> 01:12:53.019
+Omar Mansour: Not only that, I'm gonna actually define a second table. It's called the external definition table.
+
+673
+01:12:53.930 --> 01:12:54.890
+Omar Mansour: Not…
+
+674
+01:12:55.120 --> 01:13:11.140
+Omar Mansour: external functions that I'm referencing, but rather functions that I am defining for other source files. Because just like I'm using a function in another source file, maybe my function proc A, it is there for a reason, it is there to be used.
+
+675
+01:13:11.380 --> 01:13:13.999
+Omar Mansour: I'm not using it. Somebody has to use it.
+
+676
+01:13:14.620 --> 01:13:16.269
+Omar Mansour: So I need to export it.
+
+677
+01:13:16.990 --> 01:13:20.619
+Omar Mansour: I need to tell the linker, hey, I'm defining PROC A,
+
+678
+01:13:21.100 --> 01:13:27.740
+Omar Mansour: Even though I'm defining PROC A, I'm going to put it in the external definition table.
+
+679
+01:13:28.790 --> 01:13:30.499
+Omar Mansour: Because I'm defining this function.
+
+680
+01:13:30.980 --> 01:13:37.200
+Omar Mansour: And… The function name is going to be here, and what is this 36? It's the entry point.
+
+681
+01:13:38.440 --> 01:13:47.090
+Omar Mansour: I'm gonna put the entry point in this table. And where is it? Where does this table start? It starts at byte 500. Where does that table start? At byte 400.
+
+682
+01:13:48.170 --> 01:13:49.050
+Omar Mansour: Okay?
+
+683
+01:13:50.440 --> 01:13:51.700
+Omar Mansour: Very good.
+
+684
+01:13:51.810 --> 01:13:55.990
+Omar Mansour: Finally, there's an optional symbol table.
+
+685
+01:13:57.340 --> 01:13:59.730
+Omar Mansour: That optional symbol table.
+
+686
+01:14:01.430 --> 01:14:03.669
+Omar Mansour: It's going to have every symbol
+
+687
+01:14:04.470 --> 01:14:10.009
+Omar Mansour: A symbol could be one of two things. A symbol could be a variable, a global variable, that is.
+
+688
+01:14:10.460 --> 01:14:15.909
+Omar Mansour: function. Could be a function. That is a symbol, a variable or a function. Every symbol
+
+689
+01:14:16.200 --> 01:14:17.940
+Omar Mansour: That would be listed here.
+
+690
+01:14:18.040 --> 01:14:20.320
+Omar Mansour: Where it is being referenced as well.
+
+691
+01:14:20.810 --> 01:14:25.679
+Omar Mansour: In the symbol table. Now, where it's being defined, sorry, where the symbol is being defined.
+
+692
+01:14:26.510 --> 01:14:32.229
+Omar Mansour: So in here, the symbol is being defined. I can say GIVAR is in the symbol table.
+
+693
+01:14:32.480 --> 01:14:37.429
+Omar Mansour: And then… I can say, where it's being defined.
+
+694
+01:14:37.600 --> 01:14:41.860
+Omar Mansour: The moment you use static, It means you're taking things off
+
+695
+01:14:42.430 --> 01:15:00.490
+Omar Mansour: of the external definition table. So if I remove the static, then GVAR would be in the external definition table. That's why the external definition table contains prop A, but it does not contain GVAR. That is why, when you're doing your Linux modules.
+
+696
+01:15:01.120 --> 01:15:06.310
+Omar Mansour: You're producing an object file, That's why every global variable
+
+697
+01:15:06.620 --> 01:15:12.329
+Omar Mansour: and your kernel module needs to use the static, because I don't want it in the external definition table.
+
+698
+01:15:12.540 --> 01:15:23.850
+Omar Mansour: The rest of the kernel doesn't want to see that variable. Unless you intend to export that variable and have it being used, you're corrupting the namespace for the kernel, so don't do it. Every variable
+
+699
+01:15:23.970 --> 01:15:30.280
+Omar Mansour: In your module, in your kernel module for Assignment 8, as well as assignment 3, needs to be static.
+
+700
+01:15:30.680 --> 01:15:32.530
+Omar Mansour: It means it doesn't go.
+
+701
+01:15:32.640 --> 01:15:40.350
+Omar Mansour: You're saying do not go into the external definition table. This is not exported to outside my module, okay?
+
+702
+01:15:41.170 --> 01:15:45.979
+Omar Mansour: Because actually, what you produced in Assignment 3 was an object module.
+
+703
+01:15:47.050 --> 01:15:52.710
+Omar Mansour: And what you're gonna produce Tonight, and tomorrow, and all this week.
+
+704
+01:15:52.990 --> 01:15:56.040
+Omar Mansour: There's gonna be another kernel module for assignment number 8.
+
+705
+01:15:56.410 --> 01:15:59.530
+Omar Mansour: A very entertaining assignment, in my opinion, okay?
+
+706
+01:16:01.520 --> 01:16:03.369
+Omar Mansour: I hope you will like it. You should.
+
+707
+01:16:03.930 --> 01:16:05.480
+Omar Mansour: Very educational as well.
+
+708
+01:16:06.230 --> 01:16:10.779
+Omar Mansour: Alright, so… But the symbol table, really, is optional.
+
+709
+01:16:12.160 --> 01:16:18.129
+Omar Mansour: If you use GCC, you would have to use the "-g option to produce a symbol table.
+
+710
+01:16:18.310 --> 01:16:22.749
+Omar Mansour: Now, what is the function of the symbol table? It's optional.
+
+711
+01:16:22.950 --> 01:16:31.289
+Omar Mansour: But it's very useful and very important if you're going to be using a debugger. What does a debugger allow you? It allows you to watch variables.
+
+712
+01:16:32.140 --> 01:16:38.689
+Omar Mansour: In order to watch variables, By the debugger, it needs to know where they are, what address.
+
+713
+01:16:38.880 --> 01:16:40.330
+Omar Mansour: Do they reside on?
+
+714
+01:16:40.580 --> 01:16:48.229
+Omar Mansour: But all their addresses, The definition of the variable has the address, Where the variable is.
+
+715
+01:16:49.340 --> 01:16:52.769
+Omar Mansour: it has to be in the symbol table. So if you wish to debug.
+
+716
+01:16:53.590 --> 01:16:56.150
+Omar Mansour: you would have to have to use that SG option.
+
+717
+01:16:56.600 --> 01:17:01.700
+Omar Mansour: So then, you can use a debugger to debug your process and put a breakpoint
+
+718
+01:17:02.980 --> 01:17:07.979
+Omar Mansour: Find where the functions are, find out where the variables are, and be able to watch those variables.
+
+719
+01:17:08.180 --> 01:17:09.480
+Omar Mansour: Any questions?
+
+720
+01:17:11.620 --> 01:17:13.599
+Omar Mansour: Okay, so moving on.
+
+721
+01:17:14.260 --> 01:17:18.959
+Omar Mansour: local variables Do not need to be relocated.
+
+722
+01:17:20.460 --> 01:17:24.619
+Omar Mansour: the way we did with global variables. So global variables need to be
+
+723
+01:17:26.090 --> 01:17:35.009
+Omar Mansour: need to go through the process of binding. Local variables are in the stack. They are always going to be in an offset from the start of the stack phrase.
+
+724
+01:17:36.010 --> 01:17:37.919
+Omar Mansour: Doesn't matter where they are.
+
+725
+01:17:38.170 --> 01:17:39.870
+Omar Mansour: You don't really exist.
+
+726
+01:17:40.340 --> 01:17:45.809
+Omar Mansour: They don't exist in your object file. Local variables exist in the stack segment.
+
+727
+01:17:47.820 --> 01:17:53.410
+Omar Mansour: Local variables exist here. They don't exist in any of the object files.
+
+728
+01:17:53.950 --> 01:18:02.579
+Omar Mansour: Okay? So you don't have to worry about local variables, they do not need to be relocated, after you concatenate all the object files.
+
+729
+01:18:03.280 --> 01:18:07.970
+Omar Mansour: By the same argument, Every conditional branch
+
+730
+01:18:08.200 --> 01:18:15.150
+Omar Mansour: doesn't really need to be remapped either. Conditional branches are always relative to the location of the if statement.
+
+731
+01:18:15.340 --> 01:18:18.259
+Omar Mansour: So you don't need to worry about debating.
+
+732
+01:18:19.420 --> 01:18:32.710
+Omar Mansour: Very good. So, now we have separate formats, we have different formats for the object modules, as well as the absolute modules. In fact, they can use the same exact format. What is the formats we have?
+
+733
+01:18:34.040 --> 01:18:40.080
+Omar Mansour: One format is for very small computers called Common object file format.
+
+734
+01:18:40.540 --> 01:18:44.420
+Omar Mansour: That is cost. That is only used in microcontrollers and embedded systems.
+
+735
+01:18:45.250 --> 01:18:52.420
+Omar Mansour: Okay? Another format… is using Windows. It's called Portable and Executable Format, PE format.
+
+736
+01:18:53.130 --> 01:18:56.089
+Omar Mansour: None of that is of interest to us.
+
+737
+01:18:56.360 --> 01:19:05.089
+Omar Mansour: Our case study is Linux, so the third one is the important one to us, ELF, ELF, Executable and Linkable Format.
+
+738
+01:19:05.250 --> 01:19:13.630
+Omar Mansour: That is the one that is used in Linux, that is the one, because Linux is our case study, that is the one we care about, that is the one you're going to have to deal with in assignment number 8.
+
+739
+01:19:14.060 --> 01:19:15.819
+Omar Mansour: I'm gonna give you the header.
+
+740
+01:19:17.920 --> 01:19:24.899
+Omar Mansour: that you have in this file, that is ELF. I'm gonna give you an executable. The executable has an ELF format.
+
+741
+01:19:25.030 --> 01:19:28.740
+Omar Mansour: There's a header at the beginning, Really?
+
+742
+01:19:29.430 --> 01:19:32.459
+Omar Mansour: You got a header at the beginning, and then a bunch of tables.
+
+743
+01:19:33.460 --> 01:19:39.829
+Omar Mansour: So not just the machine code, a bunch of tables, you also have a header at the beginning in the ELF format.
+
+744
+01:19:40.540 --> 01:19:42.400
+Omar Mansour: Any of the various sections.
+
+745
+01:19:43.730 --> 01:19:44.900
+Omar Mansour: Very good.
+
+746
+01:19:45.820 --> 01:19:49.870
+Omar Mansour: Now, let's talk about loading. So, so far, we have built an executable.
+
+747
+01:19:50.020 --> 01:19:55.389
+Omar Mansour: That's what we did here. An executable is what we have. I want to load this executable into memo.
+
+748
+01:19:55.660 --> 01:19:58.480
+Omar Mansour: So every byte location in the executable
+
+749
+01:19:58.770 --> 01:20:02.340
+Omar Mansour: Is with reference to the beginning of the executable, so…
+
+750
+01:20:02.600 --> 01:20:04.860
+Omar Mansour: what happens if I don't load
+
+751
+01:20:05.640 --> 01:20:13.350
+Omar Mansour: the executable at memory location 0. Now, when I'm trying to store, when the CPU is executing the store instruction.
+
+752
+01:20:13.950 --> 01:20:15.000
+Omar Mansour: thinking…
+
+753
+01:20:15.340 --> 01:20:23.519
+Omar Mansour: We're trying to store into byte location 1008, right here, but the executable is not going to be loaded at memory location 0.
+
+754
+01:20:23.770 --> 01:20:34.530
+Omar Mansour: So, pictorially, the executable is going to be, again, sandwiched between two other processes. It's going to be a process before me, and a bunch of processes after me.
+
+755
+01:20:34.960 --> 01:20:40.610
+Omar Mansour: And of course, the operating system is going to be at the beginning. So the executable is absolutely
+
+756
+01:20:42.730 --> 01:20:49.029
+Omar Mansour: Your process is absolutely sandwiched between two other processes. Your process is not going to start at address number 0.
+
+757
+01:20:50.260 --> 01:20:56.259
+Omar Mansour: So now… If I take the addresses, the byte locations in the executable.
+
+758
+01:20:56.990 --> 01:21:04.349
+Omar Mansour: I'm gonna refer to the byte location of the variable, for example, GVAR is at byte location 1008 in the executable.
+
+759
+01:21:05.600 --> 01:21:10.839
+Omar Mansour: So the byte location in the executable, I'm going to refer to that as the logical address.
+
+760
+01:21:11.490 --> 01:21:14.589
+Omar Mansour: So I'm loading, or I'm storing.
+
+761
+01:21:14.820 --> 01:21:23.439
+Omar Mansour: 7 into logical address 1008. That is the byt location within the executable file. Now, the problem is.
+
+762
+01:21:23.550 --> 01:21:28.809
+Omar Mansour: Your process is not going to be loaded at memory location… starting at memory location zero.
+
+763
+01:21:28.920 --> 01:21:35.500
+Omar Mansour: It's gonna be sandwiched between other processes. It may be loaded at… starting at memory location 4000.
+
+764
+01:21:36.980 --> 01:21:43.079
+Omar Mansour: So what used to be the location of Grivar, Used to be 1008.
+
+765
+01:21:44.190 --> 01:21:48.379
+Omar Mansour: Now that my process is loaded, starting at memory location 4000,
+
+766
+01:21:48.670 --> 01:21:54.160
+Omar Mansour: Now, the actual, the physical address is gonna be… have to be 5008.
+
+767
+01:21:55.290 --> 01:21:58.800
+Omar Mansour: By the same argument, the function put record
+
+768
+01:22:00.360 --> 01:22:03.370
+Omar Mansour: That used to be at location 2334,
+
+769
+01:22:04.180 --> 01:22:07.860
+Omar Mansour: Now, when I load the executable into my memory.
+
+770
+01:22:08.230 --> 01:22:11.119
+Omar Mansour: Starting at 4,000, at Bite 4000,
+
+771
+01:22:12.050 --> 01:22:23.080
+Omar Mansour: put record, I'm going to have to add 4,000 to that, because we're not within the executable, we're actually in the main memory. This is going to be 6334, because I'm adding 4,000.
+
+772
+01:22:23.520 --> 01:22:25.700
+Omar Mansour: And that's going to be the physical location.
+
+773
+01:22:26.050 --> 01:22:28.830
+Omar Mansour: So now we have two different things.
+
+774
+01:22:29.490 --> 01:22:37.270
+Omar Mansour: We have the byte location of every variable, we have the byte location of every function within the executable.
+
+775
+01:22:37.400 --> 01:22:42.609
+Omar Mansour: But unfortunately, when I load it into the physical memory, it's gonna be very different.
+
+776
+01:22:42.750 --> 01:22:47.610
+Omar Mansour: I'm gonna refer to the byte location in the executable as the logical address.
+
+777
+01:22:48.450 --> 01:22:51.429
+Omar Mansour: The byte location in the memory as the physical address.
+
+778
+01:22:52.100 --> 01:22:58.379
+Omar Mansour: I'm gonna give you a second name. Virtual address as well. So this is either a logical address.
+
+779
+01:22:58.650 --> 01:23:01.509
+Omar Mansour: For G4, the logical address is 1008.
+
+780
+01:23:01.910 --> 01:23:09.580
+Omar Mansour: But I'm going to use another term. I'm also going to call it the virtual address. So the virtual address is exactly the same as the logical address of this group.
+
+781
+01:23:10.390 --> 01:23:13.320
+Omar Mansour: Has anyone heard the term virtual address before?
+
+782
+01:23:14.990 --> 01:23:17.869
+Omar Mansour: Has anyone never heard the term virtual address before?
+
+783
+01:23:18.210 --> 01:23:20.130
+Omar Mansour: You all have heard about it before?
+
+784
+01:23:20.460 --> 01:23:21.629
+Omar Mansour: You never heard them.
+
+785
+01:23:22.000 --> 01:23:24.900
+Omar Mansour: Okay, now you do. Okay.
+
+786
+01:23:25.070 --> 01:23:28.780
+Omar Mansour: You heard it 10 seconds ago, okay? Okay, good.
+
+787
+01:23:29.010 --> 01:23:34.670
+Omar Mansour: So the virtual address, that is the definition of the virtual address. It's the byte location.
+
+788
+01:23:34.830 --> 01:23:38.939
+Omar Mansour: within the executable. The byte location of what? Of a variable?
+
+789
+01:23:39.770 --> 01:23:42.349
+Omar Mansour: Not only a variable, the right location of a function.
+
+790
+01:23:43.780 --> 01:23:57.309
+Omar Mansour: byte locations within the executable are called logical or virtual addresses, they both mean the same thing. However, the locations of variables in the actual physical memory is called the physical address. All right, so let's move on.
+
+791
+01:24:00.260 --> 01:24:06.270
+Omar Mansour: So now you've noticed… before I move on, that I have to do a second
+
+792
+01:24:07.720 --> 01:24:10.540
+Omar Mansour: binding. I'm gonna call that rebinding.
+
+793
+01:24:11.620 --> 01:24:18.330
+Omar Mansour: Okay? So I did binding at the beginning, because the object module was sandwiched the object module.
+
+794
+01:24:18.870 --> 01:24:21.350
+Omar Mansour: The byte locations of the variable.
+
+795
+01:24:21.860 --> 01:24:36.139
+Omar Mansour: was within the object module, and now we got sandwiched, so the object module has a starting byte location. Now I had to do binding. Also, binding involved converting a function name into a function address, into an actual address.
+
+796
+01:24:36.360 --> 01:24:44.130
+Omar Mansour: So I did binding, and now I did rebinding, but I'm gonna give you another term for rebinding. I'm gonna call it rebinding.
+
+797
+01:24:44.500 --> 01:24:46.529
+Omar Mansour: But also, I'm gonna call it.
+
+798
+01:24:47.420 --> 01:24:52.329
+Omar Mansour: load time, because I'm loading the executable into the main memory.
+
+799
+01:24:52.730 --> 01:25:00.499
+Omar Mansour: Thus making it into a process. So I'm gonna call it either rebinding, or I'm gonna call it load time binding.
+
+800
+01:25:00.730 --> 01:25:04.950
+Omar Mansour: This means that, and that means this. Okay?
+
+801
+01:25:05.270 --> 01:25:11.970
+Omar Mansour: That is the conversion from a logical address, also known as a virtual address, into a physical address.
+
+802
+01:25:12.310 --> 01:25:14.450
+Omar Mansour: So now I have binding.
+
+803
+01:25:14.810 --> 01:25:19.190
+Omar Mansour: that happens at link time, but I'm going to refer to it as compile time.
+
+804
+01:25:20.010 --> 01:25:23.559
+Omar Mansour: It is done by the linker, but it's called compile time.
+
+805
+01:25:23.900 --> 01:25:25.959
+Omar Mansour: It is what it is, okay?
+
+806
+01:25:26.170 --> 01:25:32.080
+Omar Mansour: The name might be confusing, it is done at compile time, that is what it's called, but it's done by the link.
+
+807
+01:25:33.500 --> 01:25:34.659
+Omar Mansour: That is binding.
+
+808
+01:25:34.890 --> 01:25:47.699
+Omar Mansour: Rebinding, or load time binding, is done by the loader. The loader is this program that is going to be loading your program into the main memory, thus making it into a process.
+
+809
+01:25:47.700 --> 01:26:00.819
+Omar Mansour: Because remember, a program… this is a program. The executable is your program. It is a passive entity. Once it gets loaded into memory, and an entry is added with the scheduler, and a process control block is created, now it becomes a process.
+
+810
+01:26:02.530 --> 01:26:10.239
+Omar Mansour: Very good. So… people said, okay, this takes a long time. If I had
+
+811
+01:26:11.340 --> 01:26:14.330
+Omar Mansour: In my, you know, 100 megabyte process.
+
+812
+01:26:16.230 --> 01:26:24.139
+Omar Mansour: The loader would have had to parse machine instruction by machine instruction, and anytime it sees a store.
+
+813
+01:26:24.710 --> 01:26:31.629
+Omar Mansour: instruction into the memory, it says, oh, okay, okay, okay, I'm gonna add the starting address of the process to this.
+
+814
+01:26:32.310 --> 01:26:37.390
+Omar Mansour: If I had 100 megabytes, then…
+
+815
+01:26:38.420 --> 01:26:40.080
+Omar Mansour: That would take a long time.
+
+816
+01:26:41.070 --> 01:26:48.130
+Omar Mansour: Because… The loader would have to go through every load machine instruction, every store machine instruction, find it.
+
+817
+01:26:48.480 --> 01:26:53.279
+Omar Mansour: Find the memory address, translate the memory address, or rebind it.
+
+818
+01:26:55.200 --> 01:26:59.580
+Omar Mansour: It takes an awfully long time. By the same argument, it has to go to every function call.
+
+819
+01:27:00.100 --> 01:27:02.000
+Omar Mansour: Find out the address you're calling.
+
+820
+01:27:02.790 --> 01:27:06.850
+Omar Mansour: The logical address, translate the logical address into a physical address.
+
+821
+01:27:07.120 --> 01:27:11.569
+Omar Mansour: This has to be done by the loader. Every time you load the process, it just takes a long time.
+
+822
+01:27:13.200 --> 01:27:20.629
+Omar Mansour: So gladly for all of us, the hardware can do it at runtime. So now, instead of rebinding at load time.
+
+823
+01:27:20.960 --> 01:27:22.289
+Omar Mansour: We're gonna do something else.
+
+824
+01:27:22.650 --> 01:27:23.470
+Omar Mansour: Okay?
+
+825
+01:27:23.740 --> 01:27:28.459
+Omar Mansour: Typically, in every modern system today, we do not do rebinding.
+
+826
+01:27:29.520 --> 01:27:38.299
+Omar Mansour: In fact, we do something that is called a virtual to physical address translation. I'm gonna call it translation at this time.
+
+827
+01:27:39.730 --> 01:27:45.759
+Omar Mansour: And it's done by the hardware, and that hardware is called Relocation hardware, or Relocation registers.
+
+828
+01:27:45.970 --> 01:27:48.970
+Omar Mansour: So now, every time you load a process.
+
+829
+01:27:49.330 --> 01:27:59.780
+Omar Mansour: into your main memory. It is sandwiched between other processes. I have one process before me, one process after me, so I'm sandwiched between two other processes. There's a kernel somewhere.
+
+830
+01:28:00.420 --> 01:28:07.939
+Omar Mansour: I find out the starting address of my process, in this example is 300,040. I take that address.
+
+831
+01:28:08.720 --> 01:28:13.889
+Omar Mansour: This is the job of the loader, the kernel, Takes the address, and
+
+832
+01:28:14.150 --> 01:28:18.000
+Omar Mansour: Writes it into some register that is called the relocation register.
+
+833
+01:28:18.500 --> 01:28:27.069
+Omar Mansour: This allows the hardware to them, This allows the CPU, specifically.
+
+834
+01:28:27.190 --> 01:28:29.500
+Omar Mansour: To then use the logical address
+
+835
+01:28:29.720 --> 01:28:38.990
+Omar Mansour: in your executable, this is your executable, it gets loaded into memory, we do not do the load time binding, we do not do the rebinding.
+
+836
+01:28:39.240 --> 01:28:44.330
+Omar Mansour: Instead, We keep the addresses without the reminder.
+
+837
+01:28:44.950 --> 01:28:47.030
+Omar Mansour: And then, at runtime.
+
+838
+01:28:47.140 --> 01:28:53.859
+Omar Mansour: The CPU produces the logical addresses, for example, if you're trying to load a variable from location 346,
+
+839
+01:28:54.130 --> 01:29:00.909
+Omar Mansour: Then this relocation logic It's gonna add the starting address to whichever logical address that you have.
+
+840
+01:29:02.050 --> 01:29:06.729
+Omar Mansour: And then the physical address, It's produced, and this happened…
+
+841
+01:29:07.050 --> 01:29:20.489
+Omar Mansour: at runtime, by the hardware, instead of it happening by the kernel software that is called the loader. So the loader, in modern computers today, the loader never does the rebinding. The rebinding
+
+842
+01:29:20.640 --> 01:29:27.579
+Omar Mansour: is now going to be called logical or virtual to physical address translation. It's going to be called translation.
+
+843
+01:29:28.790 --> 01:29:31.839
+Omar Mansour: And it requires, at this point.
+
+844
+01:29:32.140 --> 01:29:37.809
+Omar Mansour: a base register, meaning the starting address of your process. It's also called a relocation register.
+
+845
+01:29:38.060 --> 01:29:39.640
+Omar Mansour: Any questions about that?
+
+846
+01:29:43.970 --> 01:29:46.400
+Omar Mansour: Not only that, in fact.
+
+847
+01:29:47.200 --> 01:29:54.129
+Omar Mansour: Those same exact registers, the base register, and we also have a limits register containing the size of your process.
+
+848
+01:29:54.970 --> 01:29:57.959
+Omar Mansour: So, we can check and make sure every
+
+849
+01:29:58.940 --> 01:30:03.589
+Omar Mansour: Physical address produced has to be bigger than the base address for your process.
+
+850
+01:30:03.660 --> 01:30:20.510
+Omar Mansour: But it also has to be bigger or equal… it has to be also smaller than the base plus limit address, which is the end address for your process. It has to be smaller than that. What happens if it isn't? Then you get an exception. That exception
+
+851
+01:30:20.950 --> 01:30:28.310
+Omar Mansour: Exception in discourse also means an interrupt. You end up getting a software interrupt because of an illegal operation.
+
+852
+01:30:29.740 --> 01:30:31.390
+Omar Mansour: It's an illegal operation.
+
+853
+01:30:32.170 --> 01:30:36.129
+Omar Mansour: An illegal operation, because you're infringing
+
+854
+01:30:36.560 --> 01:30:40.240
+Omar Mansour: On some address that is outside of your memory space.
+
+855
+01:30:40.660 --> 01:30:42.579
+Omar Mansour: So, the base register.
+
+856
+01:30:42.780 --> 01:30:49.750
+Omar Mansour: Has the starting address of your process, the base plus limit has the end address of your process.
+
+857
+01:30:50.170 --> 01:30:56.520
+Omar Mansour: And every physical address that is being produced, every physical address produced, has to be checked.
+
+858
+01:30:57.050 --> 01:30:58.649
+Omar Mansour: I guess these two limits.
+
+859
+01:30:58.950 --> 01:31:03.229
+Omar Mansour: And this enforces The memory space of every process.
+
+860
+01:31:03.340 --> 01:31:06.139
+Omar Mansour: This is how the operating system ensures
+
+861
+01:31:06.270 --> 01:31:14.969
+Omar Mansour: That every process cannot access variables in another process, cannot access subroutines in another process, At all.
+
+862
+01:31:15.510 --> 01:31:33.100
+Omar Mansour: Which is a very important… which is one of the important jobs of an operating system, because every operating system has two jobs. Number one, providing an environment for applications. Number two, managing resources, and the memory is an important resource. Managing resources efficiently and securely.
+
+863
+01:31:33.260 --> 01:31:34.870
+Omar Mansour: Securely means
+
+864
+01:31:35.550 --> 01:31:49.749
+Omar Mansour: You are not going to be able… you're going to be contained in this memory here. You're not going to be able to jump on and inspect variables in another process. You're not going to be calling subroutines in another process. You're going to be banned and disallowed from doing that completely.
+
+865
+01:31:50.060 --> 01:31:53.590
+Omar Mansour: Any questions about memory protection?
+
+866
+01:31:55.990 --> 01:31:58.330
+Omar Mansour: No single question, no question at all.
+
+867
+01:31:58.940 --> 01:32:06.429
+Omar Mansour: Okay, very good. So now… There's a question that we haven't addressed. The question is.
+
+868
+01:32:06.550 --> 01:32:10.780
+Omar Mansour: We kept saying, okay, the process was loaded at some location in memory.
+
+869
+01:32:11.200 --> 01:32:26.310
+Omar Mansour: So this dictates that some location in the memory has to be allocated to the process first. So the question is, how do we allocate memory to processes? And that is the discussion we need to do. How do we allocate memory to processes?
+
+870
+01:32:28.210 --> 01:32:29.420
+Omar Mansour: The first…
+
+871
+01:32:33.000 --> 01:32:34.620
+Omar Mansour: In fact, let's take a break.
+
+872
+01:32:34.950 --> 01:32:41.050
+Omar Mansour: Because I'm seeing some people want to do well in the bathroom. Let's take a 5-minute break. It is 7.40, we still have a lot to cover.
+
+873
+01:32:41.410 --> 01:32:46.710
+Omar Mansour: This reconvene at 7.45. We can talk about how we allocate memory to our process.
+
+874
+01:33:10.600 --> 01:33:12.449
+Omar Mansour: Can you register for one online class?
+
+875
+01:33:14.360 --> 01:33:15.689
+Omar Mansour: They used to be practicing.
+
+876
+01:33:16.530 --> 01:33:18.170
+Omar Mansour: Huh?
+
+877
+01:33:18.290 --> 01:33:19.460
+Omar Mansour: Daniel.
+
+878
+01:33:20.990 --> 01:33:22.070
+Omar Mansour: What is going to?
+
+879
+01:33:24.310 --> 01:33:25.060
+Omar Mansour: Thank you.
+
+880
+01:33:35.260 --> 01:33:35.990
+Omar Mansour: You know.
+
+881
+01:34:00.050 --> 01:34:04.090
+Omar Mansour: I asked you…
+
+882
+01:34:04.910 --> 01:34:14.790
+Omar Mansour: Pardon? Two weeks later, I asked you about a teaching assistantship, and then I forgot to ask you, what criteria? Who to take?
+
+883
+01:34:15.060 --> 01:34:15.920
+Omar Mansour: Beginning.
+
+884
+01:34:16.360 --> 01:34:20.080
+Omar Mansour: I got a good friend, I met a Navy Corpus as well. Huh?
+
+885
+01:34:20.210 --> 01:34:28.689
+Omar Mansour: So, at the end of the semester, I'm going to look at the A students and ask them to,
+
+886
+01:34:28.970 --> 01:34:30.429
+Omar Mansour: Possibly do a form.
+
+887
+01:34:30.700 --> 01:34:31.850
+Omar Mansour: Oh, okay.
+
+888
+01:34:32.170 --> 01:34:34.149
+Omar Mansour: But I'm not part of things about you.
+
+889
+01:34:35.220 --> 01:34:47.290
+Omar Mansour: And of course, monthly is going to be for next, next September, because I already have a lot of students who are not graduating until May, but next September, but they're all going to graduate, so I'm going to have a lot of all.
+
+890
+01:34:48.320 --> 01:34:49.100
+Omar Mansour: Boston.
+
+891
+01:34:49.460 --> 01:34:51.839
+Omar Mansour: instruction. How do you value?
+
+892
+01:34:52.670 --> 01:34:54.910
+Omar Mansour: Look at things, you know.
+
+893
+01:34:55.750 --> 01:34:57.389
+Omar Mansour: They've studied what they're…
+
+894
+01:34:58.190 --> 01:35:12.839
+Omar Mansour: grade for this course, it's for other courses, the background that they studied, a lot of different things. So the most important thing is to get a good grade in this course. Again, A. Okay? Okay, that's good. Yeah, everything from there. Okay, all right, thank you.
+
+895
+01:35:36.080 --> 01:35:36.940
+Omar Mansour: Oh, rarely.
+
+896
+01:35:38.580 --> 01:35:48.680
+Omar Mansour: Would you like to read, so I can take the question, so can everybody? A technical question, I want to answer it to everybody. So I'm going to ask you, okay?
+
+897
+01:39:29.330 --> 01:39:33.529
+Omar Mansour: All right, let us reconvene, because we still have a lot of things to cover.
+
+898
+01:39:34.620 --> 01:39:37.060
+Omar Mansour: How do we allocate memory? So…
+
+899
+01:39:37.730 --> 01:39:42.859
+Omar Mansour: We're gonna talk about a couple of methods today. We're gonna start talking about the third one.
+
+900
+01:39:43.500 --> 01:39:49.730
+Omar Mansour: So, we're gonna talk about, first of all, fixed or static partitioning.
+
+901
+01:39:50.850 --> 01:40:00.339
+Omar Mansour: This means… We're gonna partition our memory. Partitioning in general means you're gonna partition our memory
+
+902
+01:40:01.120 --> 01:40:05.959
+Omar Mansour: Such that we have contiguous memory areas.
+
+903
+01:40:06.760 --> 01:40:10.469
+Omar Mansour: And reallocate that area into our process.
+
+904
+01:40:11.070 --> 01:40:15.500
+Omar Mansour: So the first method we're going to talk about is Static.
+
+905
+01:40:15.740 --> 01:40:16.680
+Omar Mansour: partition.
+
+906
+01:40:17.790 --> 01:40:22.830
+Omar Mansour: I'm gonna… Divide my memory, clearly, into different partitions.
+
+907
+01:40:23.010 --> 01:40:26.889
+Omar Mansour: What partition has to be kept for the operating system kernel?
+
+908
+01:40:28.790 --> 01:40:35.739
+Omar Mansour: That is partition 0B. That is the partition that is kept for the operating system kernel.
+
+909
+01:40:36.370 --> 01:40:43.020
+Omar Mansour: And then we're gonna have 4 other partitions, partition BC for process 1,
+
+910
+01:40:43.610 --> 01:40:53.360
+Omar Mansour: partition CE for process 3, partition EV for process 0, and then G all the way to the end for process number.
+
+911
+01:40:53.830 --> 01:40:56.370
+Omar Mansour: Now, you would notice here a few things.
+
+912
+01:41:00.790 --> 01:41:05.750
+Omar Mansour: For the process to be loaded in a partition, which is a continuous block of 3,
+
+913
+01:41:06.060 --> 01:41:10.849
+Omar Mansour: The partition clearly has to be bigger than or equal to the size of the process.
+
+914
+01:41:12.260 --> 01:41:26.289
+Omar Mansour: If the partition is smaller, then clearly you cannot load the process in a smaller area of memory than what it needs. Now, I'm talking about the entire area of memory for the process, including all of the four segments.
+
+915
+01:41:29.260 --> 01:41:38.589
+Omar Mansour: Miraculously, For Process 1, it was an exact match for the partition size. Now, this is…
+
+916
+01:41:39.120 --> 01:41:44.710
+Omar Mansour: usually going to be incredibly unlikely. Typically, the process will be smaller.
+
+917
+01:41:44.870 --> 01:41:48.639
+Omar Mansour: It could be smaller than equal, but the typical scenario is that the process
+
+918
+01:41:48.780 --> 01:41:52.060
+Omar Mansour: Size is going to be smaller than the partition size.
+
+919
+01:41:54.490 --> 01:42:00.779
+Omar Mansour: So this means… The partition has an area, for example, process 3, that is used by process 3,
+
+920
+01:42:00.880 --> 01:42:04.730
+Omar Mansour: Some area of the memory partition is used by the process.
+
+921
+01:42:05.020 --> 01:42:11.040
+Omar Mansour: But another area of the memory partition, shown here to be DE, Is unused at all.
+
+922
+01:42:12.400 --> 01:42:15.680
+Omar Mansour: That area here is a hole, we're gonna call that…
+
+923
+01:42:15.800 --> 01:42:20.230
+Omar Mansour: a fragment. In that case, we're going to call it an internal fragment.
+
+924
+01:42:20.860 --> 01:42:25.160
+Omar Mansour: Why are we calling it an internal fragment? Because it is inside the partition.
+
+925
+01:42:25.530 --> 01:42:29.670
+Omar Mansour: We have static partitioning, meaning the size of the partition doesn't change.
+
+926
+01:42:30.110 --> 01:42:39.770
+Omar Mansour: The size of all… the sizes of the partitions have been fixed prior to loading any of the processes, and they're not going to be changed. They are not dynamic, they are static sizes.
+
+927
+01:42:40.690 --> 01:42:45.570
+Omar Mansour: So… The process has to be smaller than equal.
+
+928
+01:42:45.680 --> 01:43:02.620
+Omar Mansour: unlikely to be equal, that's a miraculous thing, typically it's going to be smaller, the size of the process will typically be smaller than the size of the partition, and we're always going to be left with an internal fragment. So this allocation method suffers from internal fragmentation.
+
+929
+01:43:03.380 --> 01:43:05.569
+Omar Mansour: Okay? Not only that.
+
+930
+01:43:05.980 --> 01:43:15.200
+Omar Mansour: It also suffers from limiting the degree of multiprogramming. Who remembers what the degree of multiprogramming is? We talked about it before.
+
+931
+01:43:15.420 --> 01:43:18.519
+Omar Mansour: All processes that have been reached by the…
+
+932
+01:43:19.600 --> 01:43:31.999
+Omar Mansour: So, it's the number of processes admitted into the system, meaning number of processes with the short term, as well as a swap scheduler. Who remembers what the swap scheduler was?
+
+933
+01:43:32.000 --> 01:43:40.070
+Omar Mansour: We gave it another name, what's that other name? Medium-term scheduler. So the swap scheduler is the medium-term scheduler. Indeed.
+
+934
+01:43:41.030 --> 01:43:53.140
+Omar Mansour: So the degree of multi-programming, assuming we don't have swapping at this point, assuming swapping is turned off, and the degree of multi-programming in this particular example, just an example.
+
+935
+01:43:53.430 --> 01:43:55.130
+Omar Mansour: It's limited by 4.
+
+936
+01:43:55.650 --> 01:44:00.090
+Omar Mansour: Why? Because that is the number of partitions. So this is the number of processes I can load.
+
+937
+01:44:00.580 --> 01:44:07.699
+Omar Mansour: And unless I can load a process, it cannot be scheduled for execution, because the CPU can only fetch instructions.
+
+938
+01:44:08.340 --> 01:44:09.840
+Omar Mansour: From the main memory.
+
+939
+01:44:09.980 --> 01:44:16.340
+Omar Mansour: So the process has to be loaded into the main memory, so I can schedule The process for running.
+
+940
+01:44:17.500 --> 01:44:26.500
+Omar Mansour: So, if I'm limited by 4 partitions, then I'm limited by 4 processes, and without swapping, the degree of autoprogramming is 4.
+
+941
+01:44:26.860 --> 01:44:30.149
+Omar Mansour: That's a limitation. Degree of multi-program, so that's a second.
+
+942
+01:44:30.560 --> 01:44:31.690
+Omar Mansour: Downsides.
+
+943
+01:44:31.920 --> 01:44:40.780
+Omar Mansour: Internal fragmentation is the first issue. Degree of multiprogramming is the second issue, so we have two issues here. We're going to try to solve them step by step.
+
+944
+01:44:41.310 --> 01:44:43.069
+Omar Mansour: Until we address all of them.
+
+945
+01:44:43.460 --> 01:44:50.990
+Omar Mansour: Yes. The problem with internal fragmentation is that it's a waste of memory. Yes, it's a waste of memory, absolutely.
+
+946
+01:44:52.160 --> 01:44:56.250
+Omar Mansour: Okay, now… So, some processes.
+
+947
+01:44:58.040 --> 01:45:02.670
+Omar Mansour: You double-click, and they're not gonna run, they're just gonna wait for an available partition.
+
+948
+01:45:03.150 --> 01:45:05.780
+Omar Mansour: You're gonna be weighed in one of two ways.
+
+949
+01:45:06.530 --> 01:45:08.840
+Omar Mansour: Either in a single queue.
+
+950
+01:45:09.670 --> 01:45:17.459
+Omar Mansour: Trying to be loaded, so the loader is just gonna keep them, not admit them into the system until there's a partition that they can be loaded into.
+
+951
+01:45:17.880 --> 01:45:32.600
+Omar Mansour: Or, maybe they're going to be waiting in one queue per partition. If I had 4 available partitions, I would have 4 queues and a process that is waiting for admission. You double-clicked, but the loader
+
+952
+01:45:32.740 --> 01:45:37.060
+Omar Mansour: He's unable to find a partition for you. You're gonna be kept in a queue.
+
+953
+01:45:37.600 --> 01:45:42.270
+Omar Mansour: And we can have a single queue for the entire system, or we can have one queue for each partition.
+
+954
+01:45:42.450 --> 01:45:44.399
+Omar Mansour: And you can wait in one of the queues.
+
+955
+01:45:44.770 --> 01:45:56.399
+Omar Mansour: And the queue selection would be based on balancing the queues, such that every queue has an equal number of processes waiting on it, or
+
+956
+01:45:56.500 --> 01:46:01.079
+Omar Mansour: the queues… Or, actually, you can be placed in a queue
+
+957
+01:46:01.280 --> 01:46:07.910
+Omar Mansour: that has a partition that is best fit… best fit for the side of the process. What is a best fit?
+
+958
+01:46:09.200 --> 01:46:13.409
+Omar Mansour: The best fit for the size of your process is a partition.
+
+959
+01:46:13.910 --> 01:46:22.209
+Omar Mansour: Clearly, that minimizes, meaning if I have 4 partitions here, they are static, but they could be of different sizes.
+
+960
+01:46:22.720 --> 01:46:25.330
+Omar Mansour: Static, yes, means you don't change over time.
+
+961
+01:46:25.600 --> 01:46:36.800
+Omar Mansour: But they could be of different sizes. The partitions are not of the same size. Clearly, process 1 is in a partition that is smaller than process 0. So the partitions are not of the same size.
+
+962
+01:46:37.270 --> 01:46:41.679
+Omar Mansour: So maybe a best-fit partition is one that minimizes
+
+963
+01:46:42.090 --> 01:46:46.109
+Omar Mansour: The difference between the size of the process and the size of the partition.
+
+964
+01:46:46.420 --> 01:46:49.039
+Omar Mansour: Minimizes meaning it could be a minimum of a zero.
+
+965
+01:46:49.960 --> 01:46:52.689
+Omar Mansour: That would be the option, the best fit.
+
+966
+01:46:54.420 --> 01:47:07.410
+Omar Mansour: Okay, very good. Now, let's try to fix the two problems one at a time. So the first issue here, we're going to attempt to fix it, which is the internal fragmentation, which is like what your colleague said, it's just memory that is not being utilized.
+
+967
+01:47:07.560 --> 01:47:11.920
+Omar Mansour: So what did we say? The job of the operating system is to manage the resources.
+
+968
+01:47:12.300 --> 01:47:18.570
+Omar Mansour: efficiently and securely. It is not all that efficient to have a bunch of internal fragments.
+
+969
+01:47:18.950 --> 01:47:34.189
+Omar Mansour: Because maybe I can collect them all, 1, 2, 3, and 4, into a bigger chunk, and I can place a process there. So I'd say that is kind of deviating from the goal of having an operating system. So maybe I should improve on that. So the second…
+
+970
+01:47:34.560 --> 01:47:40.860
+Omar Mansour: allocation strategy, We're going to talk about today is called dynamic partitioning.
+
+971
+01:47:41.260 --> 01:47:52.229
+Omar Mansour: Dynamic meaning changing over time. That's what dynamic means, something that changes over time. Static doesn't change over time. So dynamic partitioning, I'm gonna start with only an operating system and no partitions.
+
+972
+01:47:52.930 --> 01:47:58.849
+Omar Mansour: and a process arrived, P0. I'm gonna create a partition
+
+973
+01:47:59.130 --> 01:48:04.249
+Omar Mansour: Dynamically on the fly, that matches exactly the size of the process.
+
+974
+01:48:05.200 --> 01:48:09.729
+Omar Mansour: So the partition for P0 is going to be exactly the size of P0,
+
+975
+01:48:10.010 --> 01:48:20.760
+Omar Mansour: the starting address, the base address is going to be here, and the size would match the price, the size of P0. And then P1 arrived, we give it, we create, dynamically.
+
+976
+01:48:21.990 --> 01:48:30.769
+Omar Mansour: a partition for P1 that starts at that memory address here, has the same exact size as P1, and we do the same for P2, 3, and 4, and 5, and 6.
+
+977
+01:48:31.630 --> 01:48:37.570
+Omar Mansour: So now, we are left only with a very small Fragment at the end.
+
+978
+01:48:39.070 --> 01:48:47.939
+Omar Mansour: And it looks like things are really working out very well, compared to having that many fragments as we did before. Which is true.
+
+979
+01:48:48.190 --> 01:48:51.390
+Omar Mansour: With a little bit of a hurdle that we have to deal with.
+
+980
+01:48:51.930 --> 01:48:53.780
+Omar Mansour: What is that hurdle? Well.
+
+981
+01:48:54.020 --> 01:49:01.630
+Omar Mansour: you know, processes exit, and other processes come in. So, in this particular piece, let's say
+
+982
+01:49:02.530 --> 01:49:05.940
+Omar Mansour: P5 exited, and P7 came in. Now.
+
+983
+01:49:06.250 --> 01:49:11.760
+Omar Mansour: P7, it's another process from another program, from another executable.
+
+984
+01:49:11.980 --> 01:49:20.710
+Omar Mansour: It is not going to be, I mean, two executables are not always going to match in size. More likely, incredibly more likely than not, they're going to be having different sizes.
+
+985
+01:49:20.810 --> 01:49:27.310
+Omar Mansour: To be able to load P7, it has to be smaller than the space available. So now, I have a hole.
+
+986
+01:49:29.090 --> 01:49:43.189
+Omar Mansour: That hole, because I'm creating a partition dynamically, so I would have created a partition dynamically to match the exact size of process B7. That hole is outside the partition, so we can still suffer
+
+987
+01:49:43.900 --> 01:50:02.799
+Omar Mansour: from, in this case, external fragmentation. And this would happen again when Process 1 exits, and I load process 8, I create a partition dynamically that fits the same exact size as process 8, and now I'm left with an external fragment. The same thing, I do that,
+
+988
+01:50:03.890 --> 01:50:10.900
+Omar Mansour: Process 3 leaves, I bring in process 9, and then I bring in process 10, and now I have a bunch of external fragments.
+
+989
+01:50:12.570 --> 01:50:23.290
+Omar Mansour: So, am I back to square one? No, I'm not. I'm still better off than I had before. Why? Because now I can run another subroutine that is called compaction.
+
+990
+01:50:23.730 --> 01:50:29.920
+Omar Mansour: Compaction means I'm going to actually try to consolidate all of those external fragments.
+
+991
+01:50:30.890 --> 01:50:32.160
+Omar Mansour: Yes.
+
+992
+01:50:32.440 --> 01:50:39.059
+Omar Mansour: I'm gonna consolidate all the compaction… Sorry, all the external fragments, which is confusing me. So, what do we do here?
+
+993
+01:50:39.190 --> 01:50:41.539
+Omar Mansour: We're gonna move Process 10 up.
+
+994
+01:50:41.800 --> 01:50:43.310
+Omar Mansour: How do we move it up?
+
+995
+01:50:43.810 --> 01:50:44.910
+Omar Mansour: Two steps.
+
+996
+01:50:45.120 --> 01:50:47.749
+Omar Mansour: The first step, I copy byte by byte.
+
+997
+01:50:47.950 --> 01:50:51.390
+Omar Mansour: Every process has 4, at least 4 segments.
+
+998
+01:50:51.790 --> 01:50:54.139
+Omar Mansour: We, we mentioned that before, a text.
+
+999
+01:50:54.400 --> 01:50:58.260
+Omar Mansour: Data for global variables, stack, and heap.
+
+1000
+01:50:58.650 --> 01:51:12.749
+Omar Mansour: I'm gonna move them byte by byte, all four segments, the entire process, process 10, byte by byte, from the old location into the new location, the second byte, from the old location to the new location, the third byte, from the old location to the new location. That's the first step.
+
+1001
+01:51:13.010 --> 01:51:14.539
+Omar Mansour: And what else do I have to do?
+
+1002
+01:51:15.630 --> 01:51:19.609
+Omar Mansour: Change the base address? Change the base address, exactly, thank you so much.
+
+1003
+01:51:19.940 --> 01:51:25.129
+Omar Mansour: the base address, And the limit registers have to be modified.
+
+1004
+01:51:25.770 --> 01:51:34.120
+Omar Mansour: Why? Because the new location is different. The limits register is going to be the size of the process, that would be the same, so I have to change the base address.
+
+1005
+01:51:34.300 --> 01:51:37.470
+Omar Mansour: From the old location here, to the new location there.
+
+1006
+01:51:38.060 --> 01:51:40.969
+Omar Mansour: two-step process. It's not that difficult.
+
+1007
+01:51:41.400 --> 01:51:46.209
+Omar Mansour: You go through a loop of copying byte by byte, And then you reprogram.
+
+1008
+01:51:47.350 --> 01:51:52.209
+Omar Mansour: the relocation registers for process P10. You do the same for P9.
+
+1009
+01:51:52.900 --> 01:51:55.150
+Omar Mansour: And the P4, and the P7,
+
+1010
+01:51:55.480 --> 01:52:03.520
+Omar Mansour: and then P6. And now, we're back again to the original Method of having only one
+
+1011
+01:52:04.810 --> 01:52:18.930
+Omar Mansour: call that then we can actually use to load the process. So, we are, we have advanced, we have improved in the prior method. Why is that? Because now, I don't have a lot of fragments, I only have one fragment. Only thing is.
+
+1012
+01:52:18.930 --> 01:52:24.869
+Omar Mansour: Compaction has to be done every few seconds, which is okay. It brings you back to more efficiency.
+
+1013
+01:52:26.060 --> 01:52:30.240
+Omar Mansour: for some time, and then you run compaction. So compaction has to be run periodically.
+
+1014
+01:52:31.500 --> 01:52:36.520
+Omar Mansour: Any questions? So periodically, we have to do compaction, okay? Yes?
+
+1015
+01:52:36.760 --> 01:52:45.250
+Omar Mansour: So, because we're using CPU resources to do the compaction, is there a trade-off between using Dynamic.
+
+1016
+01:52:45.710 --> 01:52:46.590
+Omar Mansour: Yes.
+
+1017
+01:52:46.980 --> 01:52:54.750
+Omar Mansour: Yeah, yeah, of course, it's gonna take some CPU time, it's going to be kernel time, but it could be run, you know, I mean, the kernel…
+
+1018
+01:52:55.220 --> 01:52:57.679
+Omar Mansour: You could argue it's an overhead.
+
+1019
+01:52:57.920 --> 01:53:02.200
+Omar Mansour: But it could be run in the background, really, you know, I mean, with the lowest priority, you know?
+
+1020
+01:53:02.660 --> 01:53:06.750
+Omar Mansour: Like you mostly do with compaction in general. Even for the hard disk, you can do compaction.
+
+1021
+01:53:07.080 --> 01:53:08.970
+Omar Mansour: As something with a low priority.
+
+1022
+01:53:10.760 --> 01:53:14.040
+Omar Mansour: But yes, it's gonna eat up some CPU time, of course, yes.
+
+1023
+01:53:14.990 --> 01:53:19.070
+Omar Mansour: Okay, the question is…
+
+1024
+01:53:20.520 --> 01:53:25.120
+Omar Mansour: How does the kernel keep track of those holes? I have one, like, prior to compassion.
+
+1025
+01:53:25.950 --> 01:53:30.020
+Omar Mansour: Because in order to do the compaction, I need to keep track of where the holes are.
+
+1026
+01:53:30.220 --> 01:53:35.270
+Omar Mansour: These are external fragments. I have 1, 2, 3, 4, and 5.
+
+1027
+01:53:35.570 --> 01:53:41.920
+Omar Mansour: In a typical system, I have a lot more than that. Maybe I have a thousand of them. How do I keep… how do I keep track
+
+1028
+01:53:42.680 --> 01:53:45.860
+Omar Mansour: of those. Answer is, we can use a linked list.
+
+1029
+01:53:47.040 --> 01:53:54.470
+Omar Mansour: In which every fragment, every, in this case, external fragment, We're gonna have a pointer.
+
+1030
+01:53:54.700 --> 01:54:05.639
+Omar Mansour: to the next fragment, and the next fragment is going to have a pointer to the next, next fragment, and the next, next, next fragment, and so on. So every fragment has a pointer to the next, and every fragment contains also a data
+
+1031
+01:54:06.230 --> 01:54:10.159
+Omar Mansour: Meaning the size of the fragment. So I can keep a linked list.
+
+1032
+01:54:10.280 --> 01:54:15.590
+Omar Mansour: Of all the fragments, using a pointer to the next, as well as the size of the fragment.
+
+1033
+01:54:15.920 --> 01:54:24.849
+Omar Mansour: until the time for compaction, and when the time for compaction comes, then I can use that to actually, do the compaction.
+
+1034
+01:54:25.510 --> 01:54:33.470
+Omar Mansour: So what happens if a process comes in, There are… A bunch of external fragments.
+
+1035
+01:54:34.430 --> 01:54:38.700
+Omar Mansour: And the external fragments aren't big enough To fit the process.
+
+1036
+01:54:39.590 --> 01:54:42.390
+Omar Mansour: let's say I'm still in this state here.
+
+1037
+01:54:43.070 --> 01:54:47.409
+Omar Mansour: state number C, and I have a bunch of fragments, but I have a small process.
+
+1038
+01:54:47.610 --> 01:54:51.109
+Omar Mansour: That may be able to fit in this fragment, or maybe that fragment.
+
+1039
+01:54:51.430 --> 01:54:53.130
+Omar Mansour: Which one do I select?
+
+1040
+01:54:54.510 --> 01:54:57.590
+Omar Mansour: I can actually optimize for either
+
+1041
+01:54:58.500 --> 01:55:01.650
+Omar Mansour: Efficiency of the memory, like a colleague said.
+
+1042
+01:55:02.390 --> 01:55:04.060
+Omar Mansour: or CPU…
+
+1043
+01:55:04.890 --> 01:55:15.849
+Omar Mansour: processing time, because anytime I'm running the kernel, all of that memory allocation happens by the kernel, that is eating up some CPU time, and when the kernel is running, that's an overhead.
+
+1044
+01:55:15.860 --> 01:55:25.440
+Omar Mansour: We don't want to… we also want to minimize the overhead on the CPU, as we have mentioned before when we talked about scheduling. So the question is, well.
+
+1045
+01:55:25.510 --> 01:55:34.230
+Omar Mansour: One approach is to traverse The entire linked list, or fragments.
+
+1046
+01:55:35.650 --> 01:55:42.459
+Omar Mansour: and find out… The smallest fragment that still is bigger than the size of the process.
+
+1047
+01:55:42.960 --> 01:55:45.920
+Omar Mansour: For that, I have to traverse the entire linked list.
+
+1048
+01:55:47.070 --> 01:55:53.859
+Omar Mansour: So that's going to be called the best fit. I keep track of the difference between the size of the fragment and the size of the process.
+
+1049
+01:55:54.550 --> 01:56:00.590
+Omar Mansour: I do it for every fragment until I find the fragment with the smallest difference that's gonna be the best fit.
+
+1050
+01:56:01.310 --> 01:56:09.439
+Omar Mansour: The hole that has… that is just larger than the process, with the smallest difference in sizes between the hole and the process.
+
+1051
+01:56:10.680 --> 01:56:17.529
+Omar Mansour: Alternatively, you may actually choose to run the worst fit, because if the process is small enough.
+
+1052
+01:56:17.590 --> 01:56:33.349
+Omar Mansour: then I can choose the biggest hole, because now I'm going to be left with another hole that may fit another process. So it depends on the benchmark. Some benchmarks are going to be finding this approach to be better, the other benchmarks are going to be finding this to be better. I have a bunch, a number of small processes.
+
+1053
+01:56:33.860 --> 01:56:40.149
+Omar Mansour: that is my test scenario, then this might be better. If I have a bunch of big processes, this scenario might be better.
+
+1054
+01:56:40.650 --> 01:56:53.479
+Omar Mansour: Both of these require that you traverse the entire linked list, and either find the one with the smallest difference that is the best fit, or the fragment with the biggest difference, and that would be the worst fit.
+
+1055
+01:56:53.620 --> 01:56:56.549
+Omar Mansour: They both require CPU time, because they have to traverse
+
+1056
+01:56:56.730 --> 01:56:59.450
+Omar Mansour: An entire linked list, possibly 100 times.
+
+1057
+01:57:00.950 --> 01:57:09.550
+Omar Mansour: So alternatively, there's another approach to optimize the CPU processing time, in which you're going to find the first bins.
+
+1058
+01:57:10.020 --> 01:57:14.530
+Omar Mansour: The first fragment that fits, I take it. I'm not trying to optimize the difference.
+
+1059
+01:57:15.440 --> 01:57:16.590
+Omar Mansour: AutoCare.
+
+1060
+01:57:17.260 --> 01:57:19.240
+Omar Mansour: I find a fragment, I take it.
+
+1061
+01:57:19.880 --> 01:57:25.839
+Omar Mansour: to minimize, so I don't have to traverse the entire list and see what is the best fit.
+
+1062
+01:57:26.130 --> 01:57:28.280
+Omar Mansour: So that improves on CPU time.
+
+1063
+01:57:28.560 --> 01:57:34.390
+Omar Mansour: However, you're always biased towards using the fragments at the beginning of the linked list.
+
+1064
+01:57:35.670 --> 01:57:50.849
+Omar Mansour: So, I can slightly improve on that by saying, I'm going to look for the next bit. So, if I took this fragment this time, another process comes in, I start searching from here. I'm not going to start searching from the beginning of the linked list, rather, from the next fragment.
+
+1065
+01:57:50.870 --> 01:57:58.560
+Omar Mansour: that is called the next bit. It still optimizes the CPU processing, but it also kind of circles
+
+1066
+01:57:58.620 --> 01:58:03.659
+Omar Mansour: Kind of, does a circular search, if you would, instead of always searching from the beginning.
+
+1067
+01:58:04.060 --> 01:58:05.330
+Omar Mansour: Any questions?
+
+1068
+01:58:07.840 --> 01:58:13.519
+Omar Mansour: Okay, so today, the next topic I want to talk about is swapping. So we just…
+
+1069
+01:58:13.640 --> 01:58:21.039
+Omar Mansour: Talked about the fact that the degree of multi-programming is affected and limited By the number of partitions.
+
+1070
+01:58:21.400 --> 01:58:24.709
+Omar Mansour: So maybe I can increase the degree of multi-programming.
+
+1071
+01:58:24.990 --> 01:58:28.170
+Omar Mansour: Meaning, admitting more processes into my system.
+
+1072
+01:58:28.320 --> 01:58:45.459
+Omar Mansour: if I can include the concept of swapping, which we have talked about before, we talked about it in the context of the medium-term scheduler, and now we're going to talk about it further in the context of memory management. So, it allows me to admit more processes.
+
+1073
+01:58:45.620 --> 01:58:48.880
+Omar Mansour: than I have for the number of partitions.
+
+1074
+01:58:51.240 --> 01:58:56.920
+Omar Mansour: So… For example, if I only had 4 partitions, maybe I could admit 5 processes.
+
+1075
+01:58:57.490 --> 01:59:02.819
+Omar Mansour: And the scheduler can drop it between the first four, and then…
+
+1076
+01:59:03.730 --> 01:59:06.170
+Omar Mansour: He's gonna need to swap one of them out.
+
+1077
+01:59:06.330 --> 01:59:14.359
+Omar Mansour: and swap the fifth process in, so I can then run the fifth process. So it allows me… swapping allows me to kind of…
+
+1078
+01:59:14.550 --> 01:59:15.500
+Omar Mansour: you know.
+
+1079
+01:59:15.830 --> 01:59:29.259
+Omar Mansour: increase the degree of multi-programming, but a process that is swapped out has to be swapped back in for us to be able to run it, because again, I would like to remind you, for the 17th hundredth time, the CPU can only
+
+1080
+01:59:29.970 --> 01:59:41.350
+Omar Mansour: execute, meaning fetch, and then execute machine instructions from the main memory. The CPU cannot execute instructions in a process that is in secondary storage.
+
+1081
+01:59:41.530 --> 01:59:51.100
+Omar Mansour: So anytime I want to run a process, meaning convert the state of the process to be running, meaning the CPU is fetching instructions for that process, I have to load it into memory.
+
+1082
+01:59:52.360 --> 01:59:54.630
+Omar Mansour: So if I'm consuming all the partitions.
+
+1083
+01:59:54.810 --> 01:59:57.240
+Omar Mansour: This means I have to invoke swapping.
+
+1084
+01:59:58.000 --> 02:00:03.089
+Omar Mansour: At this point, I'm talking about standard swapping. So I have to swap a process out.
+
+1085
+02:00:03.270 --> 02:00:09.540
+Omar Mansour: bring another process in, then now I can increase the number of processes admitted into my system.
+
+1086
+02:00:10.200 --> 02:00:13.140
+Omar Mansour: And not be limited by the number of partitions.
+
+1087
+02:00:13.790 --> 02:00:18.080
+Omar Mansour: I'm still gonna be limited, but at least I increased beyond the number of partitions.
+
+1088
+02:00:19.570 --> 02:00:22.430
+Omar Mansour: So the question is, how do we swap out a process?
+
+1089
+02:00:23.110 --> 02:00:24.370
+Omar Mansour: a process.
+
+1090
+02:00:24.610 --> 02:00:31.479
+Omar Mansour: that was running needs to be swapped out. It means global variables have been modified. Not only that.
+
+1091
+02:00:32.280 --> 02:00:35.590
+Omar Mansour: the stack… Probably is growing.
+
+1092
+02:00:35.800 --> 02:00:41.659
+Omar Mansour: dynamic memory allocation appeared, so I actually need to take every segment of the process.
+
+1093
+02:00:41.870 --> 02:00:48.120
+Omar Mansour: Byte by byte, and save it into the secondary storage, which we're going to be referring to as the backing store.
+
+1094
+02:00:48.990 --> 02:00:58.729
+Omar Mansour: Byte by byte, a process has to be taken from memory, and byte by byte, saves it to secondary storage, and vice versa, the process that is swapped back in
+
+1095
+02:00:59.050 --> 02:01:05.310
+Omar Mansour: It's going to be taken from secondary storage and placed into that partition in place of the first process, okay?
+
+1096
+02:01:08.230 --> 02:01:09.880
+Omar Mansour: Goodness.
+
+1097
+02:01:11.380 --> 02:01:25.350
+Omar Mansour: And of course, I need to maintain how many processes are being swapped out, and I have to keep them in a linked list, so I can select which one to swap back in by the scheduler, and which one to swap back out.
+
+1098
+02:01:26.640 --> 02:01:29.409
+Omar Mansour: Transfer time has to be taken into account.
+
+1099
+02:01:30.310 --> 02:01:34.070
+Omar Mansour: I like to use a typical size for a process of 100 megabytes.
+
+1100
+02:01:34.510 --> 02:01:42.509
+Omar Mansour: a typical storage bandwidth would be 50 megabytes per second. In fact, I can never achieve that on my PC. My PC normally runs
+
+1101
+02:01:42.950 --> 02:01:51.320
+Omar Mansour: When I'm copying, for example, from a hard disk to an external drive, it usually hits, like, 10 megabytes per second. But let's say it is 50 megabytes per second.
+
+1102
+02:01:52.150 --> 02:01:56.980
+Omar Mansour: So it's gonna take me 2 seconds, not 2 milliseconds, 2 seconds.
+
+1103
+02:01:57.400 --> 02:02:02.449
+Omar Mansour: It was 50 megabytes per second, the process is 100 megabytes. It's gonna take me 2,000 milliseconds.
+
+1104
+02:02:02.660 --> 02:02:03.829
+Omar Mansour: Which is 2 seconds.
+
+1105
+02:02:04.330 --> 02:02:07.860
+Omar Mansour: To swap a process out and swap a process in.
+
+1106
+02:02:08.700 --> 02:02:10.470
+Omar Mansour: So I have to swap out first.
+
+1107
+02:02:10.910 --> 02:02:14.329
+Omar Mansour: To clear up some partition, and then swap back in.
+
+1108
+02:02:15.290 --> 02:02:25.070
+Omar Mansour: 4 seconds, so clearly, it takes a long time, and the context switching, including the swapping component, now is going to be taking time, so if I want to…
+
+1109
+02:02:25.290 --> 02:02:28.800
+Omar Mansour: The scheduler selects a process that is swapped out.
+
+1110
+02:02:29.450 --> 02:02:38.900
+Omar Mansour: a process that is swapped out. If it gets selected by the scheduler, we're gonna have a 4-second delay before the process gets a chance to run.
+
+1111
+02:02:40.320 --> 02:02:44.069
+Omar Mansour: So swapping is not a good thing. And not only that.
+
+1112
+02:02:47.130 --> 02:02:57.240
+Omar Mansour: In order to do swapping, you need to have double buffering. What is double buffering? If a process is blocked waiting on some I.O. operation.
+
+1113
+02:02:57.610 --> 02:03:04.310
+Omar Mansour: For example, you issued the read system call to read a packet, or maybe reading a file.
+
+1114
+02:03:04.520 --> 02:03:11.339
+Omar Mansour: That means your process is blocked in that state. You're blocked waiting until the I.O. is complete. Now.
+
+1115
+02:03:12.030 --> 02:03:14.530
+Omar Mansour: To swap a process that is blocked.
+
+1116
+02:03:16.070 --> 02:03:18.389
+Omar Mansour: To swap out a process that is blocked.
+
+1117
+02:03:18.700 --> 02:03:24.919
+Omar Mansour: You need to have double buffering, meaning if the process was waiting for an I.O. operation, like a read or a write.
+
+1118
+02:03:25.380 --> 02:03:27.969
+Omar Mansour: It has to happen such that
+
+1119
+02:03:28.500 --> 02:03:32.759
+Omar Mansour: First, the read happens into the kernel memory, that is the first buffer.
+
+1120
+02:03:32.900 --> 02:03:38.509
+Omar Mansour: and then from the kernel memory into the process. So the process is waiting for an IO operation.
+
+1121
+02:03:38.650 --> 02:03:44.279
+Omar Mansour: a read from a file, or a read from a packet. The read has to happen to the kernel memory first.
+
+1122
+02:03:44.820 --> 02:03:49.709
+Omar Mansour: And then, so does transfer from the kernel memory to the process happen second?
+
+1123
+02:03:52.120 --> 02:03:57.240
+Omar Mansour: This is the only way to be able to swap out a process that is waiting for an IO operation.
+
+1124
+02:03:58.270 --> 02:04:02.939
+Omar Mansour: Because the process memory is not available, so with double buffering.
+
+1125
+02:04:03.020 --> 02:04:20.490
+Omar Mansour: die operation goes into the kernel, and then you bring the process in, you swap it back in, and then from the kernel to the process address space at the second step. That's why double buffering definitely has to be enabled if you wish to be able to swap out a process that is blocked waiting.
+
+1126
+02:04:21.750 --> 02:04:27.120
+Omar Mansour: And a process that is blocked waiting and then swapped, It's gonna be suspended.
+
+1127
+02:04:27.690 --> 02:04:33.689
+Omar Mansour: But it's gonna be weight suspended. A process that was ready to run, that gets swapped out, is going to be ready suspended.
+
+1128
+02:04:34.830 --> 02:04:37.190
+Omar Mansour: So I can have 5 core…
+
+1129
+02:04:37.360 --> 02:04:43.029
+Omar Mansour: states for processes now. The three core states we talked about, running, ready, and blocked.
+
+1130
+02:04:43.360 --> 02:04:46.629
+Omar Mansour: Or… I can have also ready suspended.
+
+1131
+02:04:47.230 --> 02:05:01.290
+Omar Mansour: As well as wait suspended. Wait suspended is a process that was blocked, that was waiting, that got swapped out. Ready suspended is a process that was ready to run, but it got swapped out. We're gonna call that Ready Suspend.
+
+1132
+02:05:03.780 --> 02:05:08.000
+Omar Mansour: Modified swapping is what is common with operating systems today.
+
+1133
+02:05:08.110 --> 02:05:10.800
+Omar Mansour: You start the system with swapping tiered off.
+
+1134
+02:05:10.940 --> 02:05:24.729
+Omar Mansour: you start running out of memory, let's say you hit a 90% utilization of your memory, then swapping is enabled. So the moment swapping is enabled, you know that you are in trouble, because you know you're running out of memory, and…
+
+1135
+02:05:24.860 --> 02:05:26.060
+Omar Mansour: the Colonel.
+
+1136
+02:05:26.380 --> 02:05:32.559
+Omar Mansour: the modern terminals are going to be using modified swapping. Only when you cross that threshold that swapping is going to be enabled.
+
+1137
+02:05:32.760 --> 02:05:45.080
+Omar Mansour: And I don't know if you've ever experienced swapping, but I did, and it does really slow down your system in a very bad way. You don't want to be running swapping. It will be turned on automatically, because there's no other way.
+
+1138
+02:05:45.220 --> 02:05:46.639
+Omar Mansour: But when it happens.
+
+1139
+02:05:47.130 --> 02:05:54.139
+Omar Mansour: you're gonna feel that your system is running very slowly, but it's still going to be running. That's the whole idea, is to still keep running the system.
+
+1140
+02:05:54.290 --> 02:06:02.729
+Omar Mansour: Even when you're running out of memory. Even when you have less memory than the sum of all processes require.
+
+1141
+02:06:05.100 --> 02:06:12.950
+Omar Mansour: Very good. And we all are aware of the swap scheduler, as we've talked about before. It's also called a medium-term scheduler.
+
+1142
+02:06:16.040 --> 02:06:17.290
+Omar Mansour: Any questions?
+
+1143
+02:06:27.840 --> 02:06:30.329
+Omar Mansour: If you have no questions, then we can move on.
+
+1144
+02:06:33.300 --> 02:06:35.409
+Omar Mansour: Because I want to talk about paging as well.
+
+1145
+02:06:47.420 --> 02:06:50.050
+Omar Mansour: Talk a little bit about paging. What about that?
+
+1146
+02:06:58.180 --> 02:07:08.019
+Omar Mansour: Okay, swapping… well, actually, sorry, partitioning, be it static partitioning or the improved dynamic partitioning, It's still problematic.
+
+1147
+02:07:08.630 --> 02:07:16.609
+Omar Mansour: Because in either case, I'll remind you, in static partitioning, I had fragments.
+
+1148
+02:07:18.310 --> 02:07:23.639
+Omar Mansour: dynamic partitioning, I had fragments for a period of time, and then I had a single hole.
+
+1149
+02:07:24.580 --> 02:07:26.370
+Omar Mansour: So, in both cases.
+
+1150
+02:07:27.860 --> 02:07:32.410
+Omar Mansour: you know, would be… I don't know about you, but I think it would be very beautiful
+
+1151
+02:07:32.660 --> 02:07:34.670
+Omar Mansour: If I can dig a process.
+
+1152
+02:07:34.910 --> 02:07:44.180
+Omar Mansour: That has the size of all of those fragments, maybe a process that has the size of 1, 2, 3 fragments, and maybe loaded in three different fragments.
+
+1153
+02:07:44.540 --> 02:07:47.119
+Omar Mansour: Meaning, if I can load a process.
+
+1154
+02:07:48.210 --> 02:07:51.670
+Omar Mansour: Into 3 or 4 separate memory blocks.
+
+1155
+02:07:52.160 --> 02:07:57.489
+Omar Mansour: That are not contiguous, Maybe that'd be a fantastic thing. Maybe then…
+
+1156
+02:07:57.770 --> 02:08:01.229
+Omar Mansour: The problem of fragmentation is not really a problem anymore.
+
+1157
+02:08:01.760 --> 02:08:17.740
+Omar Mansour: Now, wouldn't it be nice, wouldn't you all agree that it would be nice and a fantastic advantage to be able to take a process, and instead of loading the process in a continuous chunk of memory, if I can just load it into some fragments, that would be a good thing to have, wouldn't you agree?
+
+1158
+02:08:18.240 --> 02:08:21.629
+Omar Mansour: Because then I wouldn't care about compaction in the first place.
+
+1159
+02:08:22.300 --> 02:08:33.030
+Omar Mansour: The problem is, how do you do it? Is that even a possibility? And the answer is yes, it is possible. Not only that, every computer that is running today has it.
+
+1160
+02:08:33.500 --> 02:08:43.399
+Omar Mansour: Every big computer, every full-fledged computer. I'm not talking about smaller computers, like Internet of Things, not the computer you have in your fridge.
+
+1161
+02:08:43.580 --> 02:08:55.459
+Omar Mansour: Not the computer, you know, like, some computers in the car are even smaller than that. I'm talking about a full-fledged computer. All of them have it today. They have that ability. That ability is facilitated
+
+1162
+02:08:55.510 --> 02:09:04.569
+Omar Mansour: Meaning, the ability of loading a process into a bunch of chunks of memory, a bunch of fragments of memory that are not contiguous.
+
+1163
+02:09:06.210 --> 02:09:16.540
+Omar Mansour: Every modern system, every large enough computer has it today, and it's facilitated using paging. So let's talk a little bit about paging. I'm gonna say, okay.
+
+1164
+02:09:16.990 --> 02:09:24.770
+Omar Mansour: I'm gonna take my process, I'm gonna divide my process, Into equal chunks.
+
+1165
+02:09:25.180 --> 02:09:28.960
+Omar Mansour: equal, sized trunks.
+
+1166
+02:09:29.090 --> 02:09:31.269
+Omar Mansour: I'm gonna call them pages.
+
+1167
+02:09:31.950 --> 02:09:39.289
+Omar Mansour: I'm gonna take my process, trumpet, meaning trumpet, divided, And to equal size pages.
+
+1168
+02:09:40.580 --> 02:09:48.130
+Omar Mansour: And I'm gonna do the same for my memory. Clearly, my memory, at this point, at this point, my memory is a lot bigger than my process. That's my memory.
+
+1169
+02:09:50.260 --> 02:09:54.789
+Omar Mansour: And I'm gonna also chop my memory into equal-sized frames.
+
+1170
+02:09:55.040 --> 02:10:05.239
+Omar Mansour: So the process is divided into pages, the main memory is divided into frames. Now, here's the deal. The size of the frame is exactly the same as the size of the page.
+
+1171
+02:10:05.910 --> 02:10:06.780
+Omar Mansour: Okay?
+
+1172
+02:10:06.970 --> 02:10:21.589
+Omar Mansour: Now, I'm gonna tell you, I have a bunch of fragments, a bunch of frames laying around, free and unused, and I'm gonna take my process and load it into a bunch of frames that are not contiguous. In fact.
+
+1173
+02:10:22.280 --> 02:10:40.400
+Omar Mansour: Page 0 is gonna go to frame 8, and page 1 is gonna go behind it into frame 4. So I'm gonna load it into a bunch of frames that are not continuous, not even monotonic. It's not even that when I go with the next page, I'm gonna go forward with the frame. I'm gonna go backwards to another frame.
+
+1174
+02:10:42.120 --> 02:10:52.740
+Omar Mansour: So this… presents a dilemma. The question is, we have learned already today that… The process is using
+
+1175
+02:10:53.570 --> 02:10:58.169
+Omar Mansour: A byte location for variables, for global variables, and for functions.
+
+1176
+02:10:58.360 --> 02:11:08.099
+Omar Mansour: using the byte location within the process, we call that the virtual address, or the logical address. Now, I'm gonna load them into some physical addresses
+
+1177
+02:11:08.830 --> 02:11:10.809
+Omar Mansour: That just looks so different.
+
+1178
+02:11:11.560 --> 02:11:16.659
+Omar Mansour: How does… how do we… Let's figure out how do we translate
+
+1179
+02:11:17.230 --> 02:11:23.570
+Omar Mansour: Then a logical address, which is the address within the executable, How do we translate
+
+1180
+02:11:23.910 --> 02:11:28.250
+Omar Mansour: a logical address into a physical address. Is it even possible?
+
+1181
+02:11:29.990 --> 02:11:33.810
+Omar Mansour: You probably wouldn't understand the question as good as…
+
+1182
+02:11:34.120 --> 02:11:42.739
+Omar Mansour: You know, as just a question, a vague question like that, as opposed to giving an intent. So let's use an example and start talking about it, okay?
+
+1183
+02:11:46.220 --> 02:11:51.559
+Omar Mansour: Let's say, because sometimes an example is worth a thousand words, let's say I have…
+
+1184
+02:11:51.960 --> 02:11:57.199
+Omar Mansour: a process with 4 pages. Let's say the page size is 1200 bytes.
+
+1185
+02:11:57.420 --> 02:11:59.530
+Omar Mansour: All the pages are of the same size.
+
+1186
+02:12:00.050 --> 02:12:10.360
+Omar Mansour: 1200, 1200, 1200, and then 1200. And let's say the frames must match the page sizes, so let's say they're also all 1200 bytes.
+
+1187
+02:12:13.090 --> 02:12:20.280
+Omar Mansour: And let's take at a specific memory location. Let's say memory location 2532.
+
+1188
+02:12:21.620 --> 02:12:22.490
+Omar Mansour: Okay?
+
+1189
+02:12:24.630 --> 02:12:29.870
+Omar Mansour: So that would be the logical address, also referred to as the Virtual address.
+
+1190
+02:12:30.590 --> 02:12:45.699
+Omar Mansour: Let's say there's a load instruction or a store instruction that uses this address. So the executable is based on a logical address, such that the logical address is the byte address, or the byte location within the executable file.
+
+1191
+02:12:46.250 --> 02:12:50.860
+Omar Mansour: The executable file has byte locations starting at 0.
+
+1192
+02:12:51.500 --> 02:12:57.690
+Omar Mansour: But now, page 0 is loaded, Field number 8.
+
+1193
+02:12:58.400 --> 02:13:04.080
+Omar Mansour: Okay, so the first thing I need to establish here Is how to convert
+
+1194
+02:13:04.300 --> 02:13:11.300
+Omar Mansour: An address within the executable into a physical address within my main memory, because that is, at the end of the day.
+
+1195
+02:13:11.810 --> 02:13:18.560
+Omar Mansour: is gonna be for fetching machine instructions. The program counter is gonna be using the logical address.
+
+1196
+02:13:19.270 --> 02:13:25.079
+Omar Mansour: The load and store machine instructions are going to be using logical addresses, and somehow.
+
+1197
+02:13:25.370 --> 02:13:30.259
+Omar Mansour: They need to properly be converted into physical addresses.
+
+1198
+02:13:30.880 --> 02:13:38.929
+Omar Mansour: So, if I'm loading a variable from version address 2530, first of all, where is 25T? Was it in page 0?
+
+1199
+02:13:39.710 --> 02:13:42.830
+Omar Mansour: Yeah? Okay, huh?
+
+1200
+02:13:43.480 --> 02:13:45.279
+Omar Mansour: Do you disagree with her?
+
+1201
+02:13:45.410 --> 02:13:47.240
+Omar Mansour: I disagree with her.
+
+1202
+02:13:47.930 --> 02:13:53.659
+Omar Mansour: Okay, of course you do. So you're saying page 2, but you're saying page 0? Why do you think it's page 0?
+
+1203
+02:13:54.150 --> 02:14:01.889
+Omar Mansour: Because it's the… I think it's the beginning of this, process. Yes, but the page size is only 1200 bytes.
+
+1204
+02:14:02.000 --> 02:14:04.580
+Omar Mansour: And the byte address is 2532.
+
+1205
+02:14:04.780 --> 02:14:11.580
+Omar Mansour: Oh, maybe Paige… Paige talked about it, maybe I just talked about. Oh, so you agree with him? Yeah, I agree with him. Do you agree with them?
+
+1206
+02:14:12.470 --> 02:14:15.269
+Omar Mansour: You're gonna take the majority rule, you're probably gonna agree.
+
+1207
+02:14:15.650 --> 02:14:17.170
+Omar Mansour: Anyone disagrees?
+
+1208
+02:14:17.730 --> 02:14:19.100
+Omar Mansour: Anyone agrees?
+
+1209
+02:14:20.390 --> 02:14:24.989
+Omar Mansour: You agree, anyone agrees. So if you did not agree, that means you disagree.
+
+1210
+02:14:25.420 --> 02:14:32.149
+Omar Mansour: So if you didn't raise your hand, it means you disagree, so I should have the right to ask you why you disagree. Anyone agrees with them?
+
+1211
+02:14:32.610 --> 02:14:34.169
+Omar Mansour: So why do you disagree?
+
+1212
+02:14:34.480 --> 02:14:35.949
+Omar Mansour: Well, you didn't raise your hand.
+
+1213
+02:14:36.450 --> 02:14:37.620
+Omar Mansour: Yes, yes.
+
+1214
+02:14:37.920 --> 02:14:45.209
+Omar Mansour: You never raised your hand, I didn't see you raise your hand. I said, who agrees? You didn't raise your hand, that means you disagree. Why do you disagree with them?
+
+1215
+02:14:45.430 --> 02:14:50.339
+Omar Mansour: I… I'm just, like, I'm also trying to, like, understand what's happening. Okay.
+
+1216
+02:14:51.100 --> 02:14:54.700
+Omar Mansour: I'll go to another slide. What about you? Why do you disagree?
+
+1217
+02:14:57.160 --> 02:14:59.450
+Omar Mansour: You didn't raise your hand, that means you disagree.
+
+1218
+02:14:59.560 --> 02:15:09.650
+Omar Mansour: Because I notice you guys are passive, so I'm going to have to ask you every question in reverse. So if you don't raise your hand, I can come and ask you why you disagree. Why did you disagree?
+
+1219
+02:15:11.820 --> 02:15:17.340
+Omar Mansour: Okay, what about, why did you disagree? You didn't raise your hand, did you?
+
+1220
+02:15:17.560 --> 02:15:20.080
+Omar Mansour: Why did he disagree? He said.
+
+1221
+02:15:20.180 --> 02:15:23.230
+Omar Mansour: That virtual address there is in page 2.
+
+1222
+02:15:23.610 --> 02:15:25.679
+Omar Mansour: And her friend said the same thing.
+
+1223
+02:15:26.570 --> 02:15:28.309
+Omar Mansour: And you disagreed with both of them.
+
+1224
+02:15:31.470 --> 02:15:32.420
+Omar Mansour: Okay.
+
+1225
+02:15:33.170 --> 02:15:34.210
+Omar Mansour: Who else?
+
+1226
+02:15:34.720 --> 02:15:38.589
+Omar Mansour: Who else disagreed? You did not raise your hand, you disagreed.
+
+1227
+02:15:38.720 --> 02:15:40.449
+Omar Mansour: Why do you disagree with them?
+
+1228
+02:15:42.220 --> 02:15:46.100
+Omar Mansour: Okay, well, they are correct, and you should not disagree. You should have raised your hand.
+
+1229
+02:15:46.230 --> 02:15:48.850
+Omar Mansour: So that teaches you not to be passive.
+
+1230
+02:15:49.890 --> 02:15:50.790
+Omar Mansour: Okay?
+
+1231
+02:15:50.970 --> 02:15:52.779
+Omar Mansour: So the question is…
+
+1232
+02:15:53.490 --> 02:16:01.090
+Omar Mansour: Why is it in page 2? Well, okay, so page 0 is the first 1200 addresses, the first 1200 bytes.
+
+1233
+02:16:01.420 --> 02:16:03.469
+Omar Mansour: But we are in 2532.
+
+1234
+02:16:04.170 --> 02:16:15.600
+Omar Mansour: So, what is the last bias in page 1? Every page is 1,200 bytes. What is the last bias in page 1? Ask the people who disagree. No, no, ask the people who disagree. What is the last address of page…
+
+1235
+02:16:15.860 --> 02:16:16.970
+Omar Mansour: Number one.
+
+1236
+02:16:18.820 --> 02:16:34.339
+Omar Mansour: 2400 minus 1. 2399, okay? Okay. Is $2399 bigger or smaller than 2532? Smaller. Smaller. So we're not in page 1 either. What about page 2? Starts at 2400, where does it end?
+
+1237
+02:16:34.340 --> 02:16:40.589
+Omar Mansour: 20… okay, it ends at $35.99. Whoa!
+
+1238
+02:16:40.969 --> 02:16:50.159
+Omar Mansour: It starts at 2400, ends at 3599, so I say the virtual address is in page number 2. I say that, okay?
+
+1239
+02:16:50.400 --> 02:16:52.040
+Omar Mansour: Who disagrees?
+
+1240
+02:16:53.070 --> 02:16:54.370
+Omar Mansour: Who agrees?
+
+1241
+02:16:54.850 --> 02:17:01.200
+Omar Mansour: Now, everyone is raising their hands now. Good. Good. Okay, so we are in agreement.
+
+1242
+02:17:01.719 --> 02:17:03.260
+Omar Mansour: Now, the thing is.
+
+1243
+02:17:03.600 --> 02:17:17.599
+Omar Mansour: that's… we did this by looking at, okay, let's look at the page size and this and this. There has to be a better way, because at some point, we have to do this programmatically. So I want to come up with a method. Let's do… come up with a mathematical formula first.
+
+1244
+02:17:17.680 --> 02:17:27.340
+Omar Mansour: then we can do… execute this mathematical form, okay? So what mathematics did I use here? How did I know it's in page 2? What kind of mathematics can I use?
+
+1245
+02:17:29.190 --> 02:17:31.799
+Omar Mansour: Not quite, but you're getting closer.
+
+1246
+02:17:32.150 --> 02:17:38.339
+Omar Mansour: I'm actually gonna divide… the address by 1200.
+
+1247
+02:17:38.780 --> 02:17:40.269
+Omar Mansour: What would I get?
+
+1248
+02:17:41.490 --> 02:17:47.620
+Omar Mansour: I'm not gonna get 2, I'm gonna get 2 point something, okay? So I'm gonna take the integer value of that division.
+
+1249
+02:17:48.020 --> 02:17:51.959
+Omar Mansour: Which also means the floor of that division, because
+
+1250
+02:17:52.360 --> 02:17:58.190
+Omar Mansour: 2532 divided by 1200 is gonna give me 2.6-something, okay?
+
+1251
+02:17:58.780 --> 02:18:02.779
+Omar Mansour: Not 2.6, yeah, 2.3 or something. Okay, so that's not…
+
+1252
+02:18:03.780 --> 02:18:07.950
+Omar Mansour: It's not exactly 2, so if I take the integer value, meaning the floor.
+
+1253
+02:18:08.680 --> 02:18:12.260
+Omar Mansour: Of that division is gonna give me exactly the page number.
+
+1254
+02:18:13.080 --> 02:18:15.609
+Omar Mansour: Okay, if I can get the page number.
+
+1255
+02:18:16.150 --> 02:18:28.350
+Omar Mansour: That's gonna tell me what the frame number is, because page number 2, I'm gonna tell you how we do this mapping. Right now, I'm using arrows. So I'm telling you page 2 is gonna go into which frame? Level.
+
+1256
+02:18:28.510 --> 02:18:29.459
+Omar Mansour: Okay.
+
+1257
+02:18:30.030 --> 02:18:34.139
+Omar Mansour: The question is, What is the starting address of page 11?
+
+1258
+02:18:34.530 --> 02:18:37.360
+Omar Mansour: 1, 3, 2, -oh.
+
+1259
+02:18:38.500 --> 02:18:49.449
+Omar Mansour: Okay, so we're gonna… how did we… how… okay, let's actually convert that into mathematics. How do I get the starting address, the first byte, in the physical memory.
+
+1260
+02:18:49.930 --> 02:18:53.660
+Omar Mansour: page starts.
+
+1261
+02:18:53.950 --> 02:18:56.699
+Omar Mansour: Okay, multiply the page size.
+
+1262
+02:18:57.200 --> 02:19:03.179
+Omar Mansour: by how many frames are before frame number 11? How many frames are before frame number 11?
+
+1263
+02:19:03.600 --> 02:19:04.940
+Omar Mansour: Only 10?
+
+1264
+02:19:06.629 --> 02:19:08.609
+Omar Mansour: Okay, if you…
+
+1265
+02:19:08.930 --> 02:19:23.579
+Omar Mansour: 11? Some of you are saying 10, others are saying 11. 10 or 11? 11. 11. You don't have to count them all. Always… okay, here's a trick. Always give yourself a small example. If I say, frame number 2,
+
+1266
+02:19:24.080 --> 02:19:37.240
+Omar Mansour: That means I have 0 and 1, so I have 2 frames before. Instead of taking a big example like 11, always when you're confused in counting, counting, by the way, counting is the mother of all buds, okay?
+
+1267
+02:19:37.420 --> 02:19:40.210
+Omar Mansour: Always… Starts with a small example.
+
+1268
+02:19:40.850 --> 02:19:44.139
+Omar Mansour: to derive the answer. So the answer is, I have 11 claims before.
+
+1269
+02:19:44.340 --> 02:19:46.620
+Omar Mansour: There are bytes here, the first byte.
+
+1270
+02:19:47.059 --> 02:19:50.170
+Omar Mansour: It's gonna have 11 multiplied by 1200.
+
+1271
+02:19:50.800 --> 02:19:54.390
+Omar Mansour: Okay, so I can multiply 10 by 200, and then add 1200.
+
+1272
+02:19:54.970 --> 02:19:56.490
+Omar Mansour: 10 by 2… 10?
+
+1273
+02:19:56.680 --> 02:20:07.460
+Omar Mansour: by 1200 is 12,000, and another 1,200, that is 13,200. That is the starting address. 13,200, okay? Fantastic.
+
+1274
+02:20:08.230 --> 02:20:10.839
+Omar Mansour: No, because it's actually the first address.
+
+1275
+02:20:11.960 --> 02:20:14.730
+Omar Mansour: It is exactly $13,200.
+
+1276
+02:20:15.170 --> 02:20:19.180
+Omar Mansour: Because I have exactly 1,200 by 11.
+
+1277
+02:20:20.720 --> 02:20:23.400
+Omar Mansour: It is exactly $13,200, okay?
+
+1278
+02:20:24.940 --> 02:20:27.329
+Omar Mansour: The last bite is going to be…
+
+1279
+02:20:27.610 --> 02:20:29.960
+Omar Mansour: Right. Okay, so very good. So…
+
+1280
+02:20:30.330 --> 02:20:32.239
+Omar Mansour: Is this the raw item number?
+
+1281
+02:20:34.000 --> 02:20:34.840
+Omar Mansour: No.
+
+1282
+02:20:35.910 --> 02:20:36.820
+Omar Mansour: No, isn't.
+
+1283
+02:20:37.220 --> 02:20:43.610
+Omar Mansour: It is 1300… 13,200. 13200. 13200.
+
+1284
+02:20:43.880 --> 02:20:46.000
+Omar Mansour: Okay, let's move on.
+
+1285
+02:20:46.260 --> 02:20:50.730
+Omar Mansour: So the question is, now I have a formula for computing the first address.
+
+1286
+02:20:50.870 --> 02:21:00.730
+Omar Mansour: So the first address of page 2 is going to go to the first byte of page… of frame 11. The second byte of page 2 goes to the second byte of frame 11.
+
+1287
+02:21:01.030 --> 02:21:02.350
+Omar Mansour: What about…
+
+1288
+02:21:02.770 --> 02:21:08.860
+Omar Mansour: How do I get the offset? So now I know the page, where it goes, I know where I am in the page.
+
+1289
+02:21:09.280 --> 02:21:12.970
+Omar Mansour: So this address, what is the option from the start of page 2?
+
+1290
+02:21:15.430 --> 02:21:22.780
+Omar Mansour: Okay, if you… agree, To you… to what your colleague just said, raise your hand.
+
+1291
+02:21:26.250 --> 02:21:36.120
+Omar Mansour: It is 132. People are learning the lesson. Okay, it is 132. Why? Because 2400 is the first byte of page 2,
+
+1292
+02:21:36.290 --> 02:21:39.510
+Omar Mansour: 2532 minus 2400 is 132.
+
+1293
+02:21:40.580 --> 02:21:44.120
+Omar Mansour: So, this virtual address has an offset
+
+1294
+02:21:44.740 --> 02:21:47.370
+Omar Mansour: An offset from the start of the page.
+
+1295
+02:21:47.710 --> 02:21:50.390
+Omar Mansour: There is 132 bytes from the start of the page.
+
+1296
+02:21:51.170 --> 02:21:56.669
+Omar Mansour: Oh, so I can add 132, because that is the offset from the start of page 2.
+
+1297
+02:21:57.220 --> 02:21:59.000
+Omar Mansour: I can add that to the…
+
+1298
+02:21:59.150 --> 02:22:02.930
+Omar Mansour: Offset from the start of the frame is going to be exactly the same.
+
+1299
+02:22:03.420 --> 02:22:15.449
+Omar Mansour: The offset from the page is the same as the offset from the start of the frame, so I can add 132 to the 13,200, so it becomes 13,332 is the actual virtual address.
+
+1300
+02:22:15.610 --> 02:22:26.430
+Omar Mansour: I calculate that. Oh, you were talking about the actual virtual address, but I was asking that about the starting byte. Okay, okay. So you're answering a very separate question that I never asked. -Oh. Now I asked it. Okay.
+
+1301
+02:22:27.260 --> 02:22:29.470
+Omar Mansour: So now I know how to convert
+
+1302
+02:22:30.360 --> 02:22:37.459
+Omar Mansour: the virtual address into a logical address. First of all, I find the page number, then I find the mapping.
+
+1303
+02:22:38.270 --> 02:22:40.280
+Omar Mansour: And I'm gonna tell you how we do the mapping.
+
+1304
+02:22:40.810 --> 02:22:44.619
+Omar Mansour: The mapping tells me which page goes to which frame.
+
+1305
+02:22:44.900 --> 02:23:00.849
+Omar Mansour: The mapping is going to be using something that's called the page table, which we're going to be discussing next week. Once I find the mapping, then I can find the starting address of the frame, then I can add the offset from the page, and that becomes also the offset from the start of the frame.
+
+1306
+02:23:01.570 --> 02:23:17.240
+Omar Mansour: And voila. So two things. I need to compute the offset from the page and the page number. We computed the page number already. We used that for the mapping. How do I compute the offset from the page? A few different things. One of them is using modular. I can use modular arithmetic.
+
+1307
+02:23:17.380 --> 02:23:25.769
+Omar Mansour: 2532 modulo 1200 is gonna give me 132. That is the offset from the start of the page.
+
+1308
+02:23:25.950 --> 02:23:28.920
+Omar Mansour: So that is precisely what we're going to be doing here.
+
+1309
+02:23:31.740 --> 02:23:40.310
+Omar Mansour: The page number is the floor, that is what this symbol means, the floor of the virtual address divided by the page size, the offset.
+
+1310
+02:23:40.770 --> 02:23:45.820
+Omar Mansour: Within the page, D is the virtual address, module, the page size.
+
+1311
+02:23:46.380 --> 02:23:47.540
+Omar Mansour: Okay?
+
+1312
+02:23:49.940 --> 02:23:58.979
+Omar Mansour: Alright, so actually, I'm gonna… oh, you've run out of time… yeah, I'm gonna be stopping here today, actually, I'm not gonna stay… not gonna make you stay late tonight.
+
+1313
+02:23:59.200 --> 02:24:10.789
+Omar Mansour: But we might next week. Next week, by the way, is going to be a pre-recorded lecture, so that way, if you're traveling for Thanksgiving, hopefully it should be an easy ride. You can travel on Tuesday, if you wish.
+
+1314
+02:24:11.230 --> 02:24:16.470
+Omar Mansour: Or Monday, or whatever. But 2 weeks from now, we're gonna have a quiz.
+
+1315
+02:24:16.890 --> 02:24:27.009
+Omar Mansour: There's going to be a pre-recorded lecture for next week, which is going to be a part of the quiz. The quiz is going to cover this week and next week, okay?
+
+1316
+02:24:27.270 --> 02:24:30.350
+Omar Mansour: Thank you so much, and I'll see you after Thanksgiving.
+
+1317
+02:24:43.970 --> 02:24:45.310
+Omar Mansour: That's a company.
+
+1318
+02:24:45.710 --> 02:24:47.020
+Omar Mansour: Vanessa.
+
